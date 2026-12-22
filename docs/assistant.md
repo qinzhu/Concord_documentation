@@ -9,7 +9,7 @@ One skill covers setup, examples in Python and R, and analysis of your own data.
 [Download the CONCORD skill](downloads/concord.zip){ .md-button .md-button--primary }
 [Installation instructions](#skill){ .md-button }
 
-The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). It works with [CONCORD 1.1.0](quickstart.md) and the [v1.1.1 preview](release.md#v111). [Start with your own dataset →](#dataset)
+The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). It works with [CONCORD 1.1.0](quickstart.md) and [v1.1.1](release.md#v111). [Start with your own dataset →](#dataset)
 
 ## Copy an example prompt { #prompts }
 
@@ -105,7 +105,7 @@ python scripts/project_cells.py --run baseline --input query.h5ad \
 
 **Why 15 epochs?** This matches the Python default. Small datasets can benefit from longer fits, but cell count alone cannot determine training length. If technical separation remains within shared cell types, compare a longer fit across the same seeds and check rare populations and continuous structure. Use the observed update counts. The sampler allocates batches by domain and removes duplicate cells.
 
-**Scope.** The scripts were checked on CPU with small simulations and a PBMC3k fit. Fitting and projection load the chosen count matrix into RAM. See [loader choices](quickstart.md#choosing-a-loader) for disk-backed data. GPU and cluster execution remain unverified for this preview.
+**Scope.** The scripts were checked on CPU with small simulations and a PBMC3k fit. Fitting and projection load the chosen count matrix into RAM. See [loader choices](quickstart.md#choosing-a-loader) for disk-backed data. GPU and cluster execution remain unverified for this workflow.
 
 ## Choose parameters { #parameters }
 

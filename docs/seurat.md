@@ -9,9 +9,9 @@ Fit **2,638 PBMCs** from one sample, then see what changes when a technical effe
 [Download the R example](downloads/CONCORD-Seurat.zip){ .md-button .md-button--primary }
 [Get RunCONCORD.R only](downloads/RunCONCORD.R){ .md-button download }
 
-**R interface preview · Seurat 5 · CPU**
+**R interface · Seurat 5 · CPU**
 
-The R script runs [CONCORD 1.1.0](https://pypi.org/project/concord-sc/1.1.0/) or the [v1.1.1 preview](release.md#v111) in a separate local Python process. The ZIP includes the R function, PBMC3k tutorial and an offline check. You can stay in R after setup. No manual AnnData export, `reticulate` or `rpy2` is required.
+The R script runs [CONCORD 1.1.0](https://pypi.org/project/concord-sc/1.1.0/) or [v1.1.1](release.md#v111) in a separate local Python process. The ZIP includes the R function, PBMC3k tutorial and an offline check. You can stay in R after setup. No manual AnnData export, `reticulate` or `rpy2` is required.
 
 ## Set up once { #setup }
 
@@ -219,7 +219,7 @@ system2(py, c("-I", "-c", shQuote(
 )))
 ```
 
-**Memory and privacy.** In-memory sparse `dgCMatrix` input stays sparse during transfer. Dense numeric matrices also work. R and Python need memory for the selected data. The script uses a private temporary folder for selected values, identifiers, optional batch labels, settings and results. It cleans up on return or handled errors. For data that exceed RAM, see the [Python loader options](quickstart.md#choosing-a-loader). This R preview does not stream disk-backed layers.
+**Memory and privacy.** In-memory sparse `dgCMatrix` input stays sparse during transfer. Dense numeric matrices also work. R and Python need memory for the selected data. The script uses a private temporary folder for selected values, identifiers, optional batch labels, settings and results. It cleans up on return or handled errors. For data that exceed RAM, see the [Python loader options](quickstart.md#choosing-a-loader). The R interface does not stream disk-backed layers.
 
 **Check the offline example against Python.** Run `source("validate.R")` in a fresh R session after setting the Python path. On macOS with R 4.4.2, Seurat 5.3.0, Python 3.12.2 and CPU PyTorch 2.5.1, all 1,280 coordinates matched a direct Python fit on the same 80 cells. Other platforms and dependency versions can yield small numerical differences.
 

@@ -2,7 +2,7 @@
 
 CONCORD now supports **R and Seurat 5** through the downloadable [RunCONCORD() interface](seurat.md). Start with the [R tutorial](seurat.md#setup) to keep your Seurat object and fit PBMC3k with and without a simulated technical effect. The [Python notebook](notebooks/pbmc_tutorial.ipynb) follows the same two runs.
 
-For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or download the CONCORD skill](assistant.md). The skill and the R interface work with the current PyPI release. The [v1.1.1 preview](release.md#v111) also bundles these files in the wheel.
+For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or download the CONCORD skill](assistant.md). The skill and the R interface work with the current PyPI release. [Version 1.1.1](release.md#v111) also bundles these files in the wheel.
 
 ## Installation
 
@@ -56,12 +56,12 @@ ccd.pl.plot_embedding(adata, basis="Concord_UMAP", color_by=["louvain"], ncols=1
 
 For a reference with a complete `obs["batch"]` column, make two independent choices.
 
-- Pass `batch_key="batch"` to `select_features` to combine within-batch gene rankings. By default both 1.1.0 and 1.0.13 pool cells. Only 1.1.0 accepts a batch key.
+- Pass `batch_key="batch"` to `select_features` to combine within-batch gene rankings. CONCORD 1.1.x pools cells by default and accepts an optional batch key. Version 1.0.13 always uses pooled ranking.
 - Pass `domain_key="batch"` to `Concord` to control which cells the model samples together during training. This still applies if gene selection falls back to pooling.
 
-If a small or nearly constant batch prevents a Seurat v3 variance fit, 1.1.0 warns and retries once on the same filtered sample with pooled cells. Set `batch_fallback="raise"` to require batch-aware ranking. Check the warning and save the returned feature list for reproducibility.
+If a small or nearly constant batch prevents a Seurat v3 variance fit, CONCORD 1.1.x warns and retries once on the same filtered sample with pooled cells. Set `batch_fallback="raise"` to require batch-aware ranking. Check the warning and save the returned feature list for reproducibility.
 
-Version 1.1.0 also filters genes detected in fewer than ten sampled cells by default. Set `min_cells=0` to disable this filter. For inputs above 100,000 cells 1.0.13 automatically samples 50,000. Version 1.1.0 uses all cells unless you set `subsample_frac`. The published positional argument order is preserved. Pass the new options by keyword.
+CONCORD 1.1.x also filters genes detected in fewer than ten sampled cells by default. Set `min_cells=0` to disable this filter. For inputs above 100,000 cells 1.0.13 automatically samples 50,000. CONCORD 1.1.x uses all cells unless you set `subsample_frac`. The published positional argument order is preserved. Pass the new options by keyword.
 
 ## Train and reuse an encoder offline
 

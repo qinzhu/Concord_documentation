@@ -1,13 +1,13 @@
 # CONCORD release notes
 
-## v1.1.1 preview · R support and the CONCORD skill { #v111 }
+## v1.1.1 { #v111 }
 
-This patch adds the [Seurat 5 interface](seurat.md) and a [single AI skill](assistant.md) to the distribution. The encoder, training code and default 15 epochs are unchanged from v1.1.0.
+The Python package now includes [R support for Seurat 5](seurat.md) and [one CONCORD skill for AI assistants](assistant.md). The encoder, training code and default 15 epochs are unchanged from v1.1.0.
 
 - **R and Seurat.** Use `RunCONCORD()` to add a reduction to a Seurat object. The [R example](downloads/CONCORD-Seurat.zip) and [Python notebook](notebooks/pbmc_tutorial.ipynb) both fit the original PBMC3k sample and integrate simulated batches. They compare mixing with cell-type preservation. The 80-cell Seurat example remains available offline as `smoke_test.R`.
 - **AI workflows.** [Download the CONCORD skill](downloads/concord.zip) once. Use `$concord` to install the package, run Python and R examples, inspect counts, fit your data, check neighborhoods or project new cells.
 
-The downloads work with the current PyPI release, v1.1.0. In a virtual environment with the [v1.1.1 preview](https://github.com/Gartner-Lab/Concord/tree/20ad90105323e4f9449df192a01d5103b50b8ace), the same files are also available under `share/concord-sc/`. The [CPU benchmark](#cpu-benchmark) below compares the measured v1.1.0 and v1.0.13 installations.
+The R and skill downloads work with [v1.1.0 on PyPI](https://pypi.org/project/concord-sc/1.1.0/). The [v1.1.1 source](https://github.com/Gartner-Lab/Concord/tree/f1b2ad29b6f78b99b8b4603ca21d9c8ec0f24b21) is ready for review. Its wheel installs the same files under `share/concord-sc/`. The [CPU benchmark](#cpu-benchmark) below compares the measured v1.1.0 and v1.0.13 installations.
 
 ## v1.1.0 · AI-assisted acceleration
 

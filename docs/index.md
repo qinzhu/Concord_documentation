@@ -9,7 +9,7 @@ hide:
 <div class="cc-start">
 <section class="cc-hero" aria-labelledby="welcome">
 <div class="cc-intro">
-<a class="cc-tag" href="release/#v111"><strong>v1.1.1 preview</strong> R support and one AI skill <span aria-hidden="true">→</span></a>
+<a class="cc-tag" href="release/#v111"><strong>v1.1.1</strong> R and the CONCORD skill <span aria-hidden="true">→</span></a>
 <h1 id="welcome">Map cell states<br><em>across datasets.</em></h1>
 <p>CONCORD brings single-cell experiments into a shared space. Work in Python with AnnData or try our new <a href="seurat/">R support for Seurat</a>.</p>
 <div class="cc-actions">
@@ -28,7 +28,7 @@ hide:
 <div><strong>11.8%</strong><span>less peak memory</span></div>
 <div><strong>5/5</strong><span>identical embeddings</span></div>
 </section>
-<p class="cc-note">Median of five paired runs · 4,096 simulated cells × 2,000 features · Apple silicon · One CPU thread · Dense preload<br>The v1.1.1 preview uses the same training code as v1.1.0.</p>
+<p class="cc-note">Median of five paired runs · 4,096 simulated cells × 2,000 features · Apple silicon · One CPU thread · Dense preload<br>Version 1.1.1 uses the same training code as v1.1.0.</p>
 <section class="cc-first" id="demo" aria-labelledby="start-title">
 <div class="cc-path">
 <h2 id="start-title">Run your first example</h2>

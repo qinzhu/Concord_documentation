@@ -1,6 +1,6 @@
 # CONCORD documentation
 
-The [public site](https://qinzhu.github.io/Concord_documentation/) describes the deployed version. CONCORD now supports R and Seurat 5 through the [RunCONCORD() preview](https://qinzhu.github.io/Concord_documentation/seurat/). See [Run with AI](https://qinzhu.github.io/Concord_documentation/assistant/) for example prompts and parameter guidance. The editable pages are in `docs/`. The API pages read signatures and docstrings from the adjacent [CONCORD checkout](https://github.com/Gartner-Lab/Concord) at `../Concord/src`.
+The [public site](https://qinzhu.github.io/Concord_documentation/) describes the deployed version. CONCORD now supports R and Seurat 5 through [RunCONCORD()](https://qinzhu.github.io/Concord_documentation/seurat/). See [Run with AI](https://qinzhu.github.io/Concord_documentation/assistant/) for example prompts and parameter guidance. The editable pages are in `docs/`. The API pages read signatures and docstrings from the adjacent [CONCORD checkout](https://github.com/Gartner-Lab/Concord) at `../Concord/src`.
 
 ## Build and check a preview
 
