@@ -1,77 +1,93 @@
-site_name: CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery
+site_name: CONCORD
+site_url: https://qinzhu.github.io/Concord_documentation/
+exclude_docs: |
+  .*
+  **/.*
+  **/*.Rproj
+site_description: Learn shared single-cell embeddings across experiments with CONCORD.
 theme:
   name: material
-  logo: 'images/logo.png'
+  custom_dir: overrides
+  font: false
+  logo: images/logo.png
+  favicon: images/logo.png
+  language: en
   features:
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
-    - toc.integrate
     - navigation.top
-    - navigation.sticky
     - search.suggest
     - search.highlight
-    - content.tabs.link
-    - content.code.annotation
     - content.code.copy
-    - navigation.expand
-    - navigation.mobile
-    - navigation.instant
-    - content.full_width
-  language: en
+    - content.tabs.link
   palette:
     - scheme: default
+      primary: custom
       toggle:
-        icon: material/toggle-switch-off-outline 
-        name: Switch to dark mode
-      accent: purple 
-    - scheme: slate 
+        icon: material/weather-night
+        name: Use dark theme
+    - scheme: slate
+      primary: custom
       toggle:
-        icon: material/toggle-switch
-        name: Switch to light mode    
-      accent: lime
+        icon: material/weather-sunny
+        name: Use light theme
+
+extra_css:
+  - stylesheets/concord.css
 
 nav:
-  - Getting started: index.md
-  - Galleries: 
-    - C.elegans/C.briggsae Embryogenesis Atlas: galleries/cbce_show.md
-    - Intestine development Atlas: galleries/huycke_show.md
-  - Framework: framework.md 
-  - Tutorials: 
-    - scRNA-seq minimal example:
-      - PBMC3k dataset, single batch: notebooks/pbmc_tutorial.ipynb
-    - scRNA-seq batch integration:
-      - C. elegans Embryogenesis by Packer & Zhu et al.: notebooks/tutorial_celegans.ipynb
-      - Intestine development by Huycke et al.: notebooks/concord_Huycke.ipynb
-    - General guidance: 
-      - Hyperparameter guidance: notebooks/parameter_guidance.ipynb
-      - Conversion between Seurat and Anndata (R and Python): notebooks/seurat_anndata_conv.ipynb
-  - Advanced tutorials: 
-    - Label transfer and data projection: 
-      - Label transfer on simulated cluster dataset: notebooks/simulation_clustereasy_classification_mode.ipynb
-    - Latent space interpretation: 
-      - Interpreting CONCORD latent with gradient-based attribution: notebooks/pbmc_latent_explain.ipynb
-  - API: 
-    - Concord: api/main.md
-    - Model: api/model.md
-    - Utility: api/utils.md
+  - Get started: index.md
+  - Tutorials:
+    - scRNA-seq examples:
+      - PBMC3k walkthrough: notebooks/pbmc_tutorial.ipynb
+      - C. elegans embryogenesis: notebooks/tutorial_celegans.ipynb
+      - Mouse intestine development: notebooks/concord_Huycke.ipynb
+      - Interpret PBMC3k coordinates: notebooks/pbmc_latent_explain.ipynb
+    - Setup and guidance:
+      - Install and run: quickstart.md
+      - Run with AI: assistant.md
+      - Choose parameters: notebooks/parameter_guidance.ipynb
+      - Exchange data with Seurat: notebooks/seurat_anndata_conv.ipynb
+    - Advanced workflows:
+      - Fit a reference and project new cells: notebooks/fit_and_project.ipynb
+      - Transfer labels: notebooks/simulation_clustereasy_classification_mode.ipynb
+      - Simulate a trajectory: notebooks/simulation_trajectory_show.ipynb
+  - API reference:
+    - Training and prediction: api/main.md
+    - Constructor options: api/configuration.md
+    - PyTorch components: api/model.md
+    - Data utilities: api/utils.md
     - Plotting: api/plotting.md
+  - Method: framework.md
+  - Gallery:
+    - C. elegans and C. briggsae: galleries/cbce_show.md
+    - Intestine development: galleries/huycke_show.md
+  - Release notes: release.md
   - About:
-    - Citation & Feedback: about.md
+    - Citation and feedback: about.md
     - License: LICENSE.md
 
 plugins:
   - social
   - search
   - mkdocs-jupyter:
+      include: ["*.ipynb"]
       include_source: True
-      include_requirejs: True
+      include_requirejs: false
+      execute: false
   - mkdocstrings:
       handlers:
         python:
           paths: ["../Concord/src"]
           options:
-            show_source: false  # Hide source code
+            show_source: false
+            docstring_style: google
+            docstring_options:
+              returns_named_value: false
+            merge_init_into_class: true
+            show_signature_annotations: true
+            separate_signature: true
             show_root_heading: true
             heading_level: 2
             members_order: alphabetical
@@ -83,8 +99,9 @@ extra:
   include:
     - galleries/
 
-extra_javascript:
-  - https://cdn.plot.ly/plotly-2.35.2.min.js
+hooks:
+  - notebook_pages.py
+  - gallery_downloads.py
 
 markdown_extensions:
   - pymdownx.highlight:
@@ -98,13 +115,14 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.mark
+  - md_in_html
   - attr_list
   - pymdownx.tabbed:
       alternate_style: true
   - toc:
       permalink: false
       title: "Table of Contents"
-      toc_depth: 2 
+      toc_depth: 2
 
 copyright: |
-  &copy; 2025 <a href="https://github.com/Gartner-Lab"  target="_blank" rel="noopener">Gartner Lab</a>
+  &copy; 2026 <a href="https://github.com/Gartner-Lab"  target="_blank" rel="noopener">Gartner Lab</a>

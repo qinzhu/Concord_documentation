@@ -1,0 +1,17 @@
+{% extends "main.html" %}
+{% block scripts %}
+  {{ super() }}
+  {% if page.meta.atlas == 'huycke' %}
+    <script defer src="{{ 'javascripts/huycke.js' | url }}"></script>
+  {% else %}
+    <script defer src="{{ 'javascripts/worm-density.js' | url }}"></script>
+    <script defer src="{{ 'javascripts/cbce_hcl.js' | url }}"></script>
+    {% if page.meta.atlas == 'cbce' %}
+      <script defer src="{{ 'javascripts/cbce_knn.js' | url }}"></script>
+      <script defer src="{{ 'javascripts/worm-webgl.js' | url }}"></script>
+    {% else %}
+      <script defer src="{{ 'javascripts/start.js' | url }}"></script>
+    {% endif %}
+  {% endif %}
+  <script defer src="{{ 'javascripts/atlas.js' | url }}"></script>
+{% endblock %}

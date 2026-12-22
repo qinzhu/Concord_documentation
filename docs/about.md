@@ -2,9 +2,7 @@
 
 ## Cite CONCORD
 
-If you find **CONCORD** helpful for your research, please consider citing our work:
-
-📄 **[CONCORD Paper](https://doi.org/10.1101/2025.03.13.643146)**
+Zhu Q, Jiang Z, Zuckerman B, Weinberger L, Thomson M, Gartner ZJ. [Revealing a coherent cell-state landscape across single-cell datasets with CONCORD](https://doi.org/10.1038/s41587-025-02950-z). *Nature Biotechnology* (2026).
 
 ---
 

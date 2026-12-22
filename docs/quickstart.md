@@ -1,0 +1,96 @@
+# Install and run CONCORD
+
+This guide covers CONCORD 1.1.0 from GitHub, PyPI or a local wheel. To delegate the setup, [copy the AI prompt or download the skill](assistant.md).
+
+## Installation
+
+Start in a fresh Python 3.12 environment. Install [PyTorch for your platform](https://pytorch.org/get-started/locally/) first, then install `concord-sc` from the [1.1.0 release on GitHub](https://github.com/Gartner-Lab/Concord/tree/v1.1.0) and try the example.
+
+```sh
+python -m pip install torch==2.5.1
+python -m pip install https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip
+python -m pip check
+python -m concord.demo
+```
+
+The offline example fits 512 generated cells, reloads a checkpoint and projects 64 new cells. Open `concord-demo/embedding.png` to see the result. The directory also contains `cells.h5ad`, `summary.json` and the saved model. For another run, choose a new directory with `--output`.
+
+To try real data, run `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two public example files. This fit uses 2,638 annotated cells.
+
+Once 1.1.0 is available on [PyPI](https://pypi.org/project/concord-sc/), you can use `python -m pip install concord-sc==1.1.0`. For a local checkout, use `python -m pip install .` from the directory containing `setup.py`. For a wheel, use `python -m pip install path/to/concord_sc-1.1.0-py3-none-any.whl`.
+
+Check `python -c "import concord; print(concord.__version__, concord.__file__)"` if a command is missing. [PyPI 1.0.13](https://pypi.org/project/concord-sc/1.0.13/) predates this demo.
+
+The default training path requires no FAISS installation. For CPU neighbor sampling with FAISS, use `python -m pip install '.[faiss]'` from the checkout. For enrichment and R integration, the `optional` extra includes `gseapy` and `rpy2`. Set up R before installing that extra.
+
+## Select genes and fit PBMC3k
+
+The first run downloads the original PBMC3k counts and a processed copy with cluster labels through Scanpy. Align the two by cell ID. The processed object's `.raw.X` already contains transformed values. Use the original counts for Seurat v3 feature selection. Normalize across the full gene set and apply the log transform once.
+
+```python
+import concord as ccd
+import scanpy as sc
+
+counts = sc.datasets.pbmc3k()
+labels = sc.datasets.pbmc3k_processed().obs[["n_genes", "louvain"]]
+adata = counts[labels.index].copy()
+adata.obs = labels.copy()
+
+genes = ccd.ul.select_features(adata, n_top_features=2000, flavor="seurat_v3")
+sc.pp.normalize_total(adata, target_sum=10_000)
+sc.pp.log1p(adata)
+
+model = ccd.Concord(
+    adata, input_feature=genes, device="cpu", preload_dense=True,
+    num_workers=0, seed=0, save_dir="pbmc_model",
+)
+model.fit_transform(output_key="Concord")
+print(adata.obsm["Concord"].shape)  # (2638, 100)
+ccd.ul.run_umap(adata, source_key="Concord", result_key="Concord_UMAP", random_state=0)
+ccd.pl.plot_embedding(adata, basis="Concord_UMAP", color_by=["louvain"], ncols=1)
+```
+
+## Integrate multiple batches
+
+For a reference with a complete `obs["batch"]` column, make two independent choices.
+
+- Pass `batch_key="batch"` to `select_features` to combine within-batch gene rankings. By default both 1.1.0 and 1.0.13 pool cells. Only 1.1.0 accepts a batch key.
+- Pass `domain_key="batch"` to `Concord` to control which cells the model samples together during training. This still applies if gene selection falls back to pooling.
+
+If a small or nearly constant batch prevents a Seurat v3 variance fit, 1.1.0 warns and retries once on the same filtered sample with pooled cells. Set `batch_fallback="raise"` to require batch-aware ranking. Check the warning and save the returned feature list for reproducibility.
+
+Version 1.1.0 also filters genes detected in fewer than ten sampled cells by default. Set `min_cells=0` to disable this filter. For inputs above 100,000 cells 1.0.13 automatically samples 50,000. Version 1.1.0 uses all cells unless you set `subsample_frac`. The published positional argument order is preserved. Pass the new options by keyword.
+
+## Train and reuse an encoder offline
+
+Here we train on 512 synthetic cells, save the fit and project 32 new cells. The query columns are deliberately reversed. CONCORD looks up each feature by name and preserves query cell order.
+
+```python
+import anndata as ad
+import numpy as np
+from concord import Concord
+
+rng = np.random.default_rng(42)
+cells = ad.AnnData(rng.random((544, 64), dtype=np.float32))
+reference = cells[:512].copy()
+query = cells[512:, ::-1].copy()
+
+model = Concord(reference, device="cpu", n_epochs=2, preload_dense=True, save_dir="demo_model")
+model.fit_transform(output_key="Concord")
+print(model.history[-1]["train_loss"], model.checkpoint_id)
+
+restored = Concord.load("demo_model", device="cpu", checkpoint_id=model.checkpoint_id)
+restored.predict_adata(query, output_key="projected")
+print(query.obsm["projected"].shape)  # (32, 100)
+```
+
+For real data, prepare the reference and query with the same preprocessing. Give each feature a unique name and include all fitted features in the query. Keep the matching configuration and weights together, and record the checkpoint ID to reload that fit in another session. Load only trusted checkpoints. Save `model.history` separately if you need it after reloading.
+
+### Choosing a loader
+
+- Leave `preload_dense=False` to fetch batches on demand. Row-oriented CSR is a good starting point for sparse data. Backed CSC row reads can load the whole matrix.
+- For CPU training, `preload_dense=True` can reduce batch preparation time. Allow at least four bytes per cell per selected feature for the dense tensor, plus the input, training workspace and results.
+- For very sparse, preprocessed float32 CSR or CSC in memory, try `compact_masks=True` with CPU HCL, zero workers, no kNN sampling, no covariates, no importance mask and no auxiliary heads. Keep preloading and chunking off. Each view still uses a dense projection.
+- `chunked=True` samples within chunks. Chunk size can change the batches and the number of optimizer and scheduler steps. Feature selection, metadata and the complete output embedding can still require considerable RAM.
+
+Continue with the [PBMC3k walkthrough](notebooks/pbmc_tutorial.ipynb), the [C. elegans integration tutorial](notebooks/tutorial_celegans.ipynb) or the [advanced projection tutorial](notebooks/fit_and_project.ipynb).

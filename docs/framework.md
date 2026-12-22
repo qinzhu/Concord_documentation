@@ -1,45 +1,54 @@
-# The CONCORD Framework
+# How CONCORD learns an embedding
 
-## What Does CONCORD Do?
+CONCORD maps each cell to a vector of latent coordinates. The encoder learns from pairs of masked expression profiles. The training sampler determines which other cells the model compares with each pair.
 
-CONCORD addresses three foundamental challenges in single-cell data analysis — dimensionality reduction, denoising, and data integration—within a single unified framework. Operating in a fully unsupervised manner, it generates denoised, high-resolution, and batch-corrected embeddings that faithfully capture the structure of the underlying cell state landscape.
+![Cell states represented in a low-dimensional space](images/sub1.png){width="60%"}
 
-![State manifold](images/sub1.png){width="60%"}
+## Two views of the same cell
 
-In addition to its core functionality, CONCORD supports a range of downstream tasks, including cell type classification, doublet detection, cross-dataset projection, and annotation-guided representation learning. It also provides tools for simulating single-cell data and benchmarking dimensionality reduction and integration methods.
+Given a batch of cells, CONCORD independently masks expression entries and entire features to create two views. The encoder processes both views in the same cell order. The contrastive objective rewards agreement between the two views of each cell while separating it from other cells in the batch. The second encoding is detached during the contrastive update.
 
-## What Makes CONCORD Powerful?
+![Overview of the encoder and paired views](images/sub2.png){width="60%"}
 
-CONCORD's core innovation lies in its **mini-batch sampling framework**, which changes the way the model sees the data. Instead of sampling cells uniformly from the data distribution, CONCORD integrates two sampling strategies: hard-negative sampling and dataset-aware sampling. The former significantly improves the resolution of cell states, while the latter allows the model to integrate across experimental batches, technologies, or even species. With a minimalistic one-hidden-layer neural network, CONCORD achieves state-of-the-art performance.
+The default model uses one hidden layer. You can change the widths and embedding size or add a classifier or reconstruction head. See the [constructor options](api/configuration.md) and the [PyTorch example](api/model.md).
 
-  ![CONCORD overview](images/sub2.png){width="60%"}
+## Which cells share a batch?
 
-- **Hard-negative sampling:**  
-  Unlike conventional uniform samplers, the hard-negative sampler allows the model to explore local regions of the landscape while maintaining a global perspective. This enables the model to learn subtle distinctions among closely related cell states. We implemented two modes of hard-negative sampling: the **`hcl`** mode, which implements the hard-negative sampling algorithm from Robinson et al., and the **`kNN`** mode, which explicitly samples cells from within the kNN neighborhood.
+Here a **domain** usually means a dataset or sequencing batch. A **training batch** is the group of cells used in one optimizer step.
 
-    ![Neighborhood-aware sampler](images/sub3.png){width="95%"}
+### Compare cells within domains
 
-- **Dataset-Aware Sampling:**  
-  When applied to a single dataset, contrastive learning effectively captures biological variation in the latent space: 
-  ![Single dataset contrastive learning](images/sub_singd.png){width="90%"}
+Within one domain, differences between cells cannot be explained by the domain label alone.
 
-    However, with uniform sampling across multiple datasets, both biological and dataset-specific variations are encoded, leading to latent spaces that separate by dataset as well as cell type:
-    ![Multi dataset contrastive learning](images/sub_multid.png){width="90%"}
-  
-    To address this, we also introduce a dataset-aware sampler that restricts mini-batches to a single dataset, ensuring contrasts reflect only biological differences, as in the single-dataset setting:
-    ![Multi dataset CONCORD](images/sub_intmulti.png){width="90%"}
+![Contrasting cells from a single dataset](images/sub_singd.png){width="90%"}
 
-    Dataset-specific biases are further diminished through random mini-batch shuffling: if such signals are encoded in one batch, they are disrupted and overwritten by subsequent mini-batches from other datasets. Consequently, only biologically meaningful signals, such as gene co-expression patterns, persist throughout training, resulting in a latent space that reflects biological variation with minimal batch effects. Importantly, this strategy of removing batch effect imposes no assumptions on the structure of the data beyond the existence of shared biological programs across datasets.
+When several datasets are mixed, differences between experiments can help distinguish cells. An embedding may then separate cells by their dataset of origin.
 
-- **Joint probablistic Sampling:**  
-  Both the neighborhood-aware and dataset-aware samplers follow a unified principle: probabilistically structuring mini-batches to balance global biological diversity with local and dataset-specific variation. We integrate both samplers into a joint sampling framework, where the likelihood of selecting a cell satisfies both sampling schemes:
+![Contrasting cells from several datasets with uniform sampling](images/sub_multid.png){width="90%"}
 
-    ![CONCORD sampler](images/sub4.png){width="60%"} 
+Pass `domain_key` to identify the domain of each cell. At the default `p_intra_domain=1.0`, the sampler requests cells from one domain for each training batch. Reducing the fraction allows more cross-domain comparisons. Evaluate batch mixing alongside the preservation of known populations, especially when cell type and domain overlap unevenly.
 
-## The CONCORD Framework
+![Within-domain comparisons during training on multiple datasets](images/sub_intmulti.png){width="90%"}
 
-CONCORD supports custom model architectures, such as deep neural networks, with optional objectives like reconstruction or classification. Alternatively, you can integrate our sampler [see API](../api/model/#concord.model.ConcordSampler) into your custom model architecture. In our study, we benchmarked a minimalistic single-hidden-layer encoder.
+The optional `batch_key` in [feature selection](api/utils.md#selecting-features) acts earlier, when ranking genes. You can rank genes on pooled cells and still train with domain-aware sampling.
 
-![CONCORD model](images/sub5.png){width="70%"}
+### Compare nearby states
 
+Similar cells can be hard to distinguish. CONCORD offers two independent controls.
 
+- `clr_beta` changes how strongly the loss weights similar negative examples already in the batch. The default is 1.0. Zero gives ordinary NT-Xent.
+- `p_intra_knn` changes how often the sampler draws nearby cells. The default is zero. To enable it, provide a neighborhood embedding or allow warm-up training. See [sampling parameters](api/configuration.md#sampling) for interactions with validation.
+
+![Neighborhood sampling for comparisons between nearby cells](images/sub3.png){width="95%"}
+
+The [sampler](api/model.md#concord.model.ConcordSampler) combines domain and neighborhood choices. Repeated candidate cells are deduplicated. Use [training history](api/main.md#inspect-the-training-history) to see how many batches and rows contributed.
+
+![Domain and neighborhood sampling choices](images/sub4.png){width="60%"}
+
+## Use the learned coordinates
+
+`fit_transform` stores the embedding in `adata.obsm["Concord"]` by default. Use the full coordinates to compute neighborhoods. A two- or three-dimensional layout can help inspect annotations, but a visually continuous path alone cannot establish a lineage or its direction.
+
+![Encoder with optional classification and reconstruction heads](images/sub5.png){width="70%"}
+
+Start with [PBMC3k](notebooks/pbmc_tutorial.ipynb) or [batch integration](notebooks/tutorial_celegans.ipynb). Advanced examples include [fitting and reloading a model](notebooks/fit_and_project.ipynb), [simulating a trajectory](notebooks/simulation_trajectory_show.ipynb) or [transferring labels](notebooks/simulation_clustereasy_classification_mode.ipynb). The [paper](https://doi.org/10.1038/s41587-025-02950-z) describes the objective and experimental evaluations.

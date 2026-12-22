@@ -1,159 +1,72 @@
-# Getting started with CONCORD ![Alt text](images/logo.png){ width=80, height=80 }
-
-## Description
-
-Revealing the underlying cell-state landscape from single-cell data requires overcoming the critical obstacles of **batch integration**, **denoising**, and **dimensionality reduction**. We present **CONCORD**, a unified framework that simultaneously addresses these challenges within a single self-supervised model. At its core, CONCORD implements a unified probabilistic sampling strategy that corrects batch effects via dataset-aware sampling and enhances biological resolution through hard-negative sampling. Remarkably, using only a minimalist neural network with a single hidden layer and contrastive learning, CONCORD surpasses state-of-the-art performance without relying on deep architectures, auxiliary losses, or external supervision. It seamlessly integrates data across batches, technologies, and even species to generate high-resolution cell atlases. The resulting latent representations are denoised and biologically meaningful—capturing gene co-expression programs, revealing detailed lineage trajectories, and preserving both local geometric relationships and global topological structures. We demonstrate CONCORD’s broad applicability across diverse datasets, establishing it as a general-purpose framework for learning unified, high-fidelity representations of cellular identity and dynamics.
-
+---
+title: Get started
+template: atlas.html
+hide:
+  - navigation
+  - toc
 ---
 
-## Installation
+<div class="cc-start">
+<section class="cc-hero" aria-labelledby="welcome">
+<div class="cc-intro">
+<a class="cc-tag" href="release/"><strong>v1.1.0</strong> AI-enhanced release <span aria-hidden="true">→</span></a>
+<h1 id="welcome">Map cell states<br><em>across datasets.</em></h1>
+<p>CONCORD brings single-cell experiments into a shared space. Integrate batches, explore cell populations and project new cells with the same encoder.</p>
+<div class="cc-actions">
+<a href="galleries/cbce_show/" class="cc-btn cc-primary">Explore the atlas <span aria-hidden="true">→</span></a>
+<a href="#demo" data-route="ai" class="cc-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c0 6-3 9-8 9 5 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9ZM19 2v6m-3-3h6"/></svg> Run with AI</a>
+</div>
+<div class="cc-links"><a href="#demo" data-route="terminal">Install CONCORD</a><span>·</span><a href="notebooks/pbmc_tutorial/">PBMC3k tutorial</a><span>·</span><a href="https://github.com/Gartner-Lab/Concord">GitHub ↗</a><span>·</span><a href="https://doi.org/10.1038/s41587-025-02950-z">Paper ↗</a></div>
+</div>
+<div class="cc-chart cc-compact" data-atlas="cbce">
+<a class="cc-fallback" href="galleries/cbce_show/"><img loading="lazy" src="galleries/cbce/cbce_hcl_embryotime.png" alt="Embryo time on the C. elegans and C. briggsae atlas"></a>
+</div>
+</section>
+<section class="cc-perf" aria-label="Preloaded CPU benchmark">
+<div class="cc-perf-label"><a href="release/#cpu-benchmark">CPU benchmark <span aria-hidden="true">↗</span></a><span>v1.1.0 vs v1.0.13</span></div>
+<div><strong>1.50×</strong><span>speedup</span></div>
+<div><strong>11.8%</strong><span>less peak memory</span></div>
+<div><strong>5/5</strong><span>identical embeddings</span></div>
+</section>
+<p class="cc-note">Median of five paired runs · 4,096 simulated cells × 2,000 features · Apple silicon · One CPU thread · Dense preload</p>
+<section class="cc-first" id="demo" aria-labelledby="start-title">
+<div class="cc-path">
+<h2 id="start-title">Run your first example</h2>
+<p>Fit 512 simulated cells, reload the encoder and project 64 more. No research data or GPU needed.</p>
+<div class="cc-picker" role="group" aria-label="Choose how to run CONCORD">
+<button aria-pressed="true" data-option="terminal" aria-controls="terminal">Terminal</button><button aria-pressed="false" data-option="ai" aria-controls="ai">AI assistant</button><button aria-pressed="false" data-option="python" aria-controls="python">Python</button>
+</div>
+</div>
+<div class="cc-examples">
+<div class="cc-method" id="terminal">
+<div class="cc-snippet"><div class="cc-bar"><span>Terminal</span><button data-copy="shell-code">Copy commands</button></div><pre><code id="shell-code">python -m pip install torch==2.5.1
+python -m pip install https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip
+python -m pip check
+python -m concord.demo</code></pre></div>
+<p>Use a fresh Python 3.12 environment. This installs the <a href="https://github.com/Gartner-Lab/Concord/tree/v1.1.0">1.1.0 release from GitHub</a>. See <a href="quickstart/#installation">installation options</a>.</p>
+</div>
+<div class="cc-method" id="ai">
+<div class="cc-snippet"><div class="cc-bar"><span>Prompt</span><button data-copy="agent-code">Copy prompt</button></div><pre><code id="agent-code">Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use a supplied checkout or wheel, or install the official tag from https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip (or concord-sc==1.1.0 if available on PyPI). Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.</code></pre></div>
+<p>Paste in a coding assistant with local terminal access. <a href="downloads/concord-quickstart.zip" download>Download the skill</a> or <a href="assistant/">see instructions</a>.</p>
+</div>
+<div class="cc-method" id="python">
+<div class="cc-snippet"><div class="cc-bar"><span>Python</span><button data-copy="python-code">Copy Python</button></div><pre><code id="python-code">from concord.demo import run_demo
 
-It is recommended to use [conda](https://conda.io/projects/conda/en/latest/user-guide/install/index.html) to create and set up a clean virtual environment for CONCORD.
-
-### **1. Install PyTorch**
-You must install the correct version of PyTorch based on your system's CUDA setup. Follow the instructions on the [official PyTorch website](https://pytorch.org/get-started/locally/).
-
-- **For CPU:**
-  ```bash
-  pip install torch torchvision torchaudio
-  ```
-- **For CUDA (adjust based on your GPU version):**
-  ```bash
-  pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-  ```
-
-### **2. Install CONCORD (Stable or Development)**
-#### **Stable Version (PyPI)**
-```bash
-pip install concord-sc
-```
-
-#### **Development Version (GitHub)**
-```bash
-pip install git+https://github.com/Gartner-Lab/Concord.git
-```
-
----
-
-## **Optional Installations**
-
-### (Recommended) Enable Additional Functionalities
-For **GO enrichment, benchmarking, and R integration**, install:
-```bash
-pip install "concord-sc[optional]"
-```
-
-### (Optional) Install FAISS for Accelerated kNN mode
-> **Note:** If using **Mac**, you may need to disable FAISS when running Concord:
-> ```python
-> cur_ccd = ccd.Concord(adata=adata, input_feature=feature_list, use_faiss=False, device=device)
-> ```
-
-- **FAISS with GPU:**
-  ```bash
-  pip install faiss-gpu
-  ```
-- **FAISS with CPU:**
-  ```bash
-  pip install faiss-cpu
-  ```
-
-### (Optional) Integration with VisCello
-CONCORD integrates with the **R package VisCello**, a tool for interactive visualization.  
-To explore results interactively, visit [VisCello GitHub](https://github.com/kimpenn/VisCello) for more details.
-
----
-
-## Getting Started
-
-Concord integrates seamlessly with `anndata` objects. 
-Single-cell datasets, such as 10x Genomics outputs, can easily be loaded into an `annData` object using the [`Scanpy`](https://scanpy.readthedocs.io/) package. If you're using R and have data in a `Seurat` object, you can convert it to `anndata` format by following this [tutorial](https://qinzhu.github.io/Concord_documentation/). 
-In this quick-start example, we'll demonstrate CONCORD using the `pbmc3k` dataset provided by the `scanpy` package.
-
-### Load package and data
-
-```python
-# Load required packages
-import concord as ccd
-import scanpy as sc
-import torch
-# Load and prepare example data
-adata = sc.datasets.pbmc3k_processed()
-adata = adata.raw.to_adata()  # Assume starting from raw counts
-# (Optional) Select top variably expressed/accessible features for analysis (other methods besides seurat_v3 available)
-feature_list = ccd.ul.select_features(adata, n_top_features=2000, flavor='seurat_v3') # For complex dataset, increase n_top_features may be necessary
-sc.pp.normalize_total(adata) # Normalize counts per cell
-sc.pp.log1p(adata) # Log-transform data
-```
-
-### Run CONCORD:
-
-```python
-# Set device to cpu or to gpu (if your torch has been set up correctly to use GPU), for mac you can use either torch.device('mps') or torch.device('cpu')
-device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
-
-# Initialize Concord with an AnnData object, skip input_feature to use all features, set preload_dense=False if your data is very large
-# Provide 'domain_key' if integrating across batches, see below
-cur_ccd = ccd.Concord(adata=adata, input_feature=feature_list, device=device, preload_dense=True) 
-
-# Encode data, saving the latent embedding in adata.obsm['Concord']
-cur_ccd.fit_transform(output_key='Concord')
-```
-
-**Batch Integration**: To integrate data across different batches, provide the `domain_key` parameter (the column name in adata.obs containing batch labels).
-
-**Best Practice**: Always use the most **granular** label available for your `domain_key`. For example, if a dataset contains multiple experiments from different labs, species or technologies, use the experiment ID rather than broad categories like lab, species or technology. This prevents the model from learning batch effects during contrasting.
-
-```
-# Not run for this example
-# cur_ccd = ccd.Concord(adata=adata, input_feature=feature_list, domain_key='batch', device=device, preload_dense=True) 
-```
-
-### Visualization:
-
-CONCORD latent embeddings are designed for direct use in UMAP, t-SNE, or kNN graph construction.
-
-* Use all dimensions: Unlike PCA, do not subset the latent space; use the full embedding for all downstream tasks.
-* Distance: We recommend using cosine distance (metric='cosine') rather than Euclidean distance.
-
-```python
-ccd.ul.run_umap(adata, source_key='Concord', result_key='Concord_UMAP', n_components=2, n_neighbors=30, min_dist=0.1, metric='cosine')
-
-# Plot the UMAP embeddings
-color_by = ['n_genes', 'louvain'] # Choose which variables you want to visualize
-ccd.pl.plot_embedding(
-    adata, basis='Concord_UMAP', color_by=color_by, figsize=(10, 5), dpi=600, ncols=2, font_size=6, point_size=10, legend_loc='on data',
-    save_path='Concord_UMAP.png'
-)
-```
-
-The latent space produced by CONCORD often capture complex biological structures that may not be fully visualized in 2D projections. We recommend exploring the latent space using a 3D UMAP to more effectively capture and examine the intricacies of the data. For example:
-
-```python
-ccd.ul.run_umap(adata, source_key='Concord', result_key='Concord_UMAP_3D', n_components=3, n_neighbors=30, min_dist=0.1, metric='cosine')
-# Plot the 3D UMAP embeddings
-import plotly.io as pio
-pio.renderers.default = 'notebook'
-col = 'louvain'
-fig = ccd.pl.plot_embedding_3d(
-    adata, basis='Concord_UMAP_3D', color_by=col, 
-    save_path='Concord_UMAP_3D.html',
-    point_size=3, opacity=0.8, width=1500, height=1000
-)
-```
-
----
-
-## License
-
-This project is licensed under the **MIT License**.  
-See the [LICENSE](https://github.com/Gartner-Lab/Concord/blob/main/LICENSE.md) file for details.
-
-## Citation
-
-If you use **CONCORD** in your research, please cite the following preprint:
-
-**"Revealing a coherent cell state landscape across single-cell datasets with CONCORD"**  
-[*bioRxiv*, 2025](https://www.biorxiv.org/content/10.1101/2025.03.13.643146v1)
-
-
+result = run_demo("concord-demo")
+print(result["embedding_shape"])  # [576, 100]</code></pre></div>
+<p>After <a href="quickstart/#installation">installing 1.1.0</a>, run this in a notebook or Python session. Use a fresh output directory.</p>
+</div>
+<div role="status" id="cc-status"></div>
+</div>
+</section>
+<section class="cc-learn" aria-labelledby="next-title">
+<h2 id="next-title">Explore scRNA-seq datasets</h2>
+<div class="cc-cards">
+<a href="notebooks/pbmc_tutorial/"><span>01 &nbsp; / &nbsp; Human blood</span><h3>PBMC3k ↗</h3><p>Start with raw counts, train an encoder and explore eight cell populations.</p></a>
+<a href="notebooks/tutorial_celegans/"><span>02 &nbsp; / &nbsp; Embryogenesis</span><h3>C. elegans ↗</h3><p>Integrate batches and compare cell type with recorded embryo time.</p></a>
+<a href="notebooks/concord_Huycke/"><span>03 &nbsp; / &nbsp; Mouse intestine</span><h3>Intestine development ↗</h3><p>Combine sequencing lanes and explore mesenchymal subtypes.</p></a>
+</div>
+<p class="cc-further">Advanced workflows<span> &nbsp; · &nbsp; </span><a href="notebooks/fit_and_project/">Fit a reference and project new cells</a><span> &nbsp; · &nbsp; </span><a href="api/main/">API reference</a></p>
+</section>
+<p class="cc-credits">CONCORD · Contrastive Learning for Cross-domain Reconciliation and Discovery<br>Qin Zhu and colleagues · Gartner Lab, UCSF · <a href="about/">Cite the paper</a> · <a href="LICENSE/">MIT license</a></p>
+</div>
