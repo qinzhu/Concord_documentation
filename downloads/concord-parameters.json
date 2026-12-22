@@ -1,0 +1,232 @@
+{
+  "distribution": "concord-sc",
+  "version": "1.1.0",
+  "constructor": "concord.Concord",
+  "parameters": {
+    "adata": {
+      "description": "AnnData with cells in rows, unique feature names and expression in `X`.",
+      "required": true
+    },
+    "save_dir": {
+      "description": "Log and checkpoint directory. Use `None` to disable both.",
+      "default": "save/"
+    },
+    "copy_adata": {
+      "description": "Use an in-memory working copy during training. Results still go on the original object.",
+      "default": false
+    },
+    "verbose": {
+      "description": "Enable progress and informational logging. See `legacy_verbose_sampling` below.",
+      "default": false
+    },
+    "input_feature": {
+      "description": "All columns, or supply an ordered sequence of unique gene names. Integer positions and boolean masks resolve to names at fitting.",
+      "default": null
+    },
+    "normalize_total": {
+      "description": "Normalize each cell over the **full** input to 10,000 counts before selecting features.",
+      "default": false
+    },
+    "log1p": {
+      "description": "Apply log(1 + x) after optional normalization and before feature selection.",
+      "default": false
+    },
+    "domain_key": {
+      "description": "Observation column for dataset-aware sampling. Omit for one domain. Distinct from `batch_key` in feature selection.",
+      "default": null
+    },
+    "seed": {
+      "description": "Seed for Python, NumPy and PyTorch. Keep cell and feature order fixed for comparisons.",
+      "default": 0
+    },
+    "legacy_verbose_sampling": {
+      "description": "Reproduce the original extra sampling draw during verbose training. Set False for a consistent sequence across verbosity levels.",
+      "default": true
+    },
+    "batch_size": {
+      "description": "Target cells per training batch. Deduplication can shorten batches. The standard sampler drops batches with fewer than four distinct cells.",
+      "default": 256
+    },
+    "n_epochs": {
+      "description": "Maximum passes through the training data, including any kNN warm-up.",
+      "default": 15
+    },
+    "train_frac": {
+      "description": "Fraction for training. Values below one reserve validation cells. Leave at least two for validation and enough to form a training batch.",
+      "default": 1.0
+    },
+    "lr": {
+      "description": "Initial Adam learning rate.",
+      "default": 0.01
+    },
+    "schedule_ratio": {
+      "description": "Multiply the rate after each trained chunk and again at epoch end. An ordinary epoch has one chunk.",
+      "default": 0.97
+    },
+    "pretrained_model": {
+      "description": "Trusted weights path for partial transfer by matching key and shape. For inference use Concord.load.",
+      "default": null
+    },
+    "encoder_dims": {
+      "description": "Widths of hidden layers before the latent layer.",
+      "default": [
+        1000
+      ]
+    },
+    "latent_dim": {
+      "description": "Columns in the embedding.",
+      "default": 100
+    },
+    "norm_type": {
+      "description": "Hidden normalization. Also accepts `\"batch_norm\"` or `\"none\"`.",
+      "default": "layer_norm"
+    },
+    "dropout_prob": {
+      "description": "Dropout inside the network. Independent of input masks.",
+      "default": 0.0
+    },
+    "element_mask_prob": {
+      "description": "Probability of masking a nonzero expression entry in a view.",
+      "default": 0.4
+    },
+    "feature_mask_prob": {
+      "description": "Probability of masking a feature across the entire batch in a view.",
+      "default": 0.3
+    },
+    "clr_temperature": {
+      "description": "Scale of cosine similarity logits. Must be greater than zero and at most one.",
+      "default": 0.4
+    },
+    "clr_beta": {
+      "description": "Positive values weight more similar negatives more heavily. Zero uses ordinary NT-Xent.",
+      "default": 1.0
+    },
+    "clr_weight": {
+      "description": "Multiplier on the contrastive loss.",
+      "default": 1.0
+    },
+    "p_intra_domain": {
+      "description": "Target fraction of requested rows from the current domain. Set to one automatically for a single domain.",
+      "default": 1.0
+    },
+    "sampler_domain_minibatch_strategy": {
+      "description": "Allocate batches by domain size, equally (`\"equal\"`) or by supplied weights (`\"coverage\"`). The latter two use replacement.",
+      "default": "proportional"
+    },
+    "domain_coverage": {
+      "description": "Weights by integer domain code for coverage allocation. Inspect the order in `model.config.unique_domains`.",
+      "default": null
+    },
+    "p_intra_knn": {
+      "description": "Fraction of slots drawn from a neighborhood. Zero disables kNN. The wrapper disables kNN when `train_frac < 1`.",
+      "default": 0.0
+    },
+    "sampler_emb": {
+      "description": "Embedding key for neighbor search. With no key, positive kNN sampling and a warm-up, CONCORD constructs `X_concord_warmup`.",
+      "default": null
+    },
+    "sampler_knn": {
+      "description": "Neighborhood size. With kNN enabled the starting value is the smaller of 1,000 and one tenth of the cell count rounded down.",
+      "default": null
+    },
+    "knn_warmup_epochs": {
+      "description": "Initial epochs without neighborhood sampling when no embedding is provided. Leave at least one epoch for the subsequent neighbor search.",
+      "default": 2
+    },
+    "dist_metric": {
+      "description": "Neighborhood metric. Also accepts `\"cosine\"`.",
+      "default": "euclidean"
+    },
+    "use_faiss": {
+      "description": "Request FAISS for kNN. The CPU alternative uses scikit-learn. No index is needed for default training.",
+      "default": true
+    },
+    "use_ivf": {
+      "description": "Request an inverted-file index on the FAISS path.",
+      "default": true
+    },
+    "ivf_nprobe": {
+      "description": "Number of inverted lists to probe in an IVF search.",
+      "default": 10
+    },
+    "use_classifier": {
+      "description": "Predict classes from latent coordinates. Requires `class_key` and at least one labeled class.",
+      "default": false
+    },
+    "class_key": {
+      "description": "Observation column with training classes. Queries can omit this column.",
+      "default": null
+    },
+    "unlabeled_class": {
+      "description": "Observed label to exclude from classification loss while retaining the cells in contrastive training.",
+      "default": null
+    },
+    "classifier_weight": {
+      "description": "Multiplier on supervised cross-entropy.",
+      "default": 1.0
+    },
+    "use_decoder": {
+      "description": "Enable reconstruction from the latent coordinates and any conditioning vectors.",
+      "default": false
+    },
+    "decoder_dims": {
+      "description": "Hidden layer widths between the decoder input and reconstructed features.",
+      "default": [
+        1000
+      ]
+    },
+    "decoder_final_activation": {
+      "description": "Output activation for the reconstruction head.",
+      "default": "relu"
+    },
+    "decoder_weight": {
+      "description": "Multiplier on reconstruction mean squared error.",
+      "default": 1.0
+    },
+    "domain_embedding_dim": {
+      "description": "Width of decoder domain vectors. Set to zero to omit them.",
+      "default": 8
+    },
+    "covariate_embedding_dims": {
+      "description": "Mapping of observation column names to decoder embedding widths. Use the same categories at reconstruction time.",
+      "default": {}
+    },
+    "use_importance_mask": {
+      "description": "Learn a multiplicative input weight per feature.",
+      "default": false
+    },
+    "importance_penalty_weight": {
+      "description": "Penalty multiplier. Zero leaves the learned weights unpenalized.",
+      "default": 0
+    },
+    "importance_penalty_type": {
+      "description": "Penalty on importance weights. Also accepts `\"L2\"`.",
+      "default": "L1"
+    },
+    "device": {
+      "description": "CUDA device 0 if available, otherwise CPU. Specify `\"cpu\"` for the portable examples.",
+      "automatic": true
+    },
+    "preload_dense": {
+      "description": "Keep a float32 matrix in memory to reduce CPU batch preparation.",
+      "default": false
+    },
+    "compact_masks": {
+      "description": "Build the two dense views from sparse coordinates on CPU. See input restrictions.",
+      "default": false
+    },
+    "num_workers": {
+      "description": "Automatic. Zero for preloaded or compact input and shared backed files. Up to four for ordinary in-memory on-demand input. Use zero to load in the current process.",
+      "default": null
+    },
+    "chunked": {
+      "description": "Shuffle and process chunks, each with its own sampler and schedule update.",
+      "default": false
+    },
+    "chunk_size": {
+      "description": "Positive number of cells per chunk when chunking is enabled.",
+      "default": 10000
+    }
+  },
+  "guide": "https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt"
+}
