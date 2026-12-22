@@ -1413,17 +1413,17 @@
 
 
 <h1 id="install-and-run-concord">Install and run CONCORD</h1>
-<p>This guide covers CONCORD 1.1.0 from GitHub, PyPI or a local wheel. To delegate the setup, <a href="../assistant/">copy the AI prompt or download the skill</a>.</p>
+<p>This guide covers CONCORD 1.1.0 from PyPI, GitHub or a local wheel. To delegate the setup, <a href="../assistant/">copy the AI prompt or download the skill</a>.</p>
 <h2 id="installation">Installation</h2>
-<p>Start in a fresh Python 3.12 environment. Install <a href="https://pytorch.org/get-started/locally/">PyTorch for your platform</a> first, then install <code>concord-sc</code> from the <a href="https://github.com/Gartner-Lab/Concord/tree/v1.1.0">1.1.0 release on GitHub</a> and try the example.</p>
+<p>Start in a fresh Python 3.12 environment. Install <a href="https://pytorch.org/get-started/locally/">PyTorch for your platform</a> first, then install <code>concord-sc</code> from <a href="https://pypi.org/project/concord-sc/1.1.0/">PyPI</a> and try the example.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.5.1
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>concord-sc<span class="o">==</span><span class="m">1</span>.1.0
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>check
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>python<span class="w"> </span>-m<span class="w"> </span>concord.demo
 </code></pre></div>
 <p>The offline example fits 512 generated cells, reloads a checkpoint and projects 64 new cells. Open <code>concord-demo/embedding.png</code> to see the result. The directory also contains <code>cells.h5ad</code>, <code>summary.json</code> and the saved model. For another run, choose a new directory with <code>--output</code>.</p>
 <p>To try real data, run <code>python -m concord.demo --dataset pbmc3k --output pbmc-demo</code>. Scanpy may download two public example files. This fit uses 2,638 annotated cells.</p>
-<p>Once 1.1.0 is available on <a href="https://pypi.org/project/concord-sc/">PyPI</a>, you can use <code>python -m pip install concord-sc==1.1.0</code>. For a local checkout, use <code>python -m pip install .</code> from the directory containing <code>setup.py</code>. For a wheel, use <code>python -m pip install path/to/concord_sc-1.1.0-py3-none-any.whl</code>.</p>
+<p>To install the <a href="https://github.com/Gartner-Lab/Concord/tree/v1.1.0">GitHub release</a>, use <code>python -m pip install https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip</code>. For a local checkout, use <code>python -m pip install .</code> from the directory containing <code>setup.py</code>. For a wheel, use <code>python -m pip install path/to/concord_sc-1.1.0-py3-none-any.whl</code>.</p>
 <p>Check <code>python -c "import concord; print(concord.__version__, concord.__file__)"</code> if a command is missing. <a href="https://pypi.org/project/concord-sc/1.0.13/">PyPI 1.0.13</a> predates this demo.</p>
 <p>The default training path requires no FAISS installation. For CPU neighbor sampling with FAISS, use <code>python -m pip install '.[faiss]'</code> from the checkout. For enrichment and R integration, the <code>optional</code> extra includes <code>gseapy</code> and <code>rpy2</code>. Set up R before installing that extra.</p>
 <h2 id="select-genes-and-fit-pbmc3k">Select genes and fit PBMC3k</h2>

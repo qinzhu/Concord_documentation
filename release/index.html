@@ -1395,6 +1395,7 @@
 
 
 <h1 id="concord-110">CONCORD 1.1.0</h1>
+<p><a href="https://pypi.org/project/concord-sc/1.1.0/">Install from PyPI</a> · <a href="https://github.com/Gartner-Lab/Concord/tree/v1.1.0">Tagged source</a> · <a href="../quickstart/">Quickstart</a></p>
 <h2 id="ai-assisted-acceleration">AI-assisted acceleration</h2>
 <p>In our latest update, we used AI assistance to improve CPU data loading, generate tests and review the implementation. The encoder still uses the published contrastive objective. A coding assistant is optional, and CONCORD does not send expression data to an AI service.</p>
 <p>For preloaded CPU training, the loader gathers a minibatch in one operation and can reuse the full input tensor for immediate prediction. The standard masking path finds nonzero entries once for both independently masked views. The float32 CPU loss gathers negatives in the same order with fewer indexing operations.</p>
