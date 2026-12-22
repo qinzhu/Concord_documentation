@@ -524,7 +524,7 @@
         
   
   <span class="md-ellipsis">
-    Encode PBMC3k with CONCORD
+    Two ways to run CONCORD on PBMC3k
     
   </span>
   
@@ -1454,10 +1454,10 @@
 <h2 id="v111">v1.1.1 preview · R support and the CONCORD skill</h2>
 <p>This patch adds the <a href="../seurat/">Seurat 5 interface</a> and a <a href="../assistant/">single AI skill</a> to the distribution. The encoder, training code and default 15 epochs are unchanged from v1.1.0.</p>
 <ul>
-<li><strong>R and Seurat.</strong> Use <code>RunCONCORD()</code> to add a reduction to a Seurat object. The <a href="../downloads/CONCORD-Seurat.zip">R example</a> colors the same UMAP by example batch and by eight PBMC3k reference cell types. It includes a comparison with a direct Python fit.</li>
+<li><strong>R and Seurat.</strong> Use <code>RunCONCORD()</code> to add a reduction to a Seurat object. The <a href="../downloads/CONCORD-Seurat.zip">R example</a> and <a href="../notebooks/pbmc_tutorial/">Python notebook</a> both fit the original PBMC3k sample and integrate simulated batches. They compare mixing with cell-type preservation. The 80-cell Seurat example remains available offline as <code>smoke_test.R</code>.</li>
 <li><strong>AI workflows.</strong> <a href="../downloads/concord.zip">Download the CONCORD skill</a> once. Use <code>$concord</code> to install the package, run Python and R examples, inspect counts, fit your data, check neighborhoods or project new cells.</li>
 </ul>
-<p>The downloads work with the current PyPI release, v1.1.0. In a virtual environment with the <a href="https://github.com/Gartner-Lab/Concord/tree/c1cfd1b273bb4319a79d4b18ce018f17bf9c3617">v1.1.1 preview</a>, the same files are also available under <code>share/concord-sc/</code>. The <a href="#cpu-benchmark">CPU benchmark</a> below compares the measured v1.1.0 and v1.0.13 installations.</p>
+<p>The downloads work with the current PyPI release, v1.1.0. In a virtual environment with the <a href="https://github.com/Gartner-Lab/Concord/tree/20ad90105323e4f9449df192a01d5103b50b8ace">v1.1.1 preview</a>, the same files are also available under <code>share/concord-sc/</code>. The <a href="#cpu-benchmark">CPU benchmark</a> below compares the measured v1.1.0 and v1.0.13 installations.</p>
 <h2 id="v110-ai-assisted-acceleration">v1.1.0 · AI-assisted acceleration</h2>
 <p><a href="https://pypi.org/project/concord-sc/1.1.0/">Install from PyPI</a> · <a href="https://github.com/Gartner-Lab/Concord/tree/v1.1.0">Tagged source</a> · <a href="../quickstart/">Quickstart</a></p>
 <p>In our v1.1.0 update, we used AI assistance to improve CPU data loading, generate tests and review the implementation. The encoder still uses the published contrastive objective. A coding assistant is optional, and CONCORD does not send expression data to an AI service.</p>

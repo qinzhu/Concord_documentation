@@ -534,7 +534,7 @@
         
   
   <span class="md-ellipsis">
-    Encode PBMC3k with CONCORD
+    Two ways to run CONCORD on PBMC3k
     
   </span>
   
@@ -1451,7 +1451,7 @@
 
 
 <h1 id="install-and-run-concord">Install and run CONCORD</h1>
-<p>CONCORD now supports <strong>R and Seurat 5</strong> through the downloadable <a href="../seurat/">RunCONCORD() interface</a>. Start with the <a href="../seurat/#setup">R tutorial</a> to keep your Seurat object and run a bundled PBMC example.</p>
+<p>CONCORD now supports <strong>R and Seurat 5</strong> through the downloadable <a href="../seurat/">RunCONCORD() interface</a>. Start with the <a href="../seurat/#setup">R tutorial</a> to keep your Seurat object and fit PBMC3k with and without a simulated technical effect. The <a href="../notebooks/pbmc_tutorial/">Python notebook</a> follows the same two runs.</p>
 <p>For Python and AnnData, follow the steps below. To delegate either workflow, <a href="../assistant/">copy a prompt or download the CONCORD skill</a>. The skill and the R interface work with the current PyPI release. The <a href="../release/#v111">v1.1.1 preview</a> also bundles these files in the wheel.</p>
 <h2 id="installation">Installation</h2>
 <p>Start in a fresh Python 3.12 environment. Install <a href="https://pytorch.org/get-started/locally/">PyTorch for your platform</a> first, then install <code>concord-sc</code> from <a href="https://pypi.org/project/concord-sc/1.1.0/">PyPI</a> and try the example.</p>
@@ -1523,7 +1523,7 @@
 <li>For very sparse, preprocessed float32 CSR or CSC in memory, try <code>compact_masks=True</code> with CPU HCL, zero workers, no kNN sampling, no covariates, no importance mask and no auxiliary heads. Keep preloading and chunking off. Each view still uses a dense projection.</li>
 <li><code>chunked=True</code> samples within chunks. Chunk size can change the batches and the number of optimizer and scheduler steps. Feature selection, metadata and the complete output embedding can still require considerable RAM.</li>
 </ul>
-<p>Continue with the <a href="../notebooks/pbmc_tutorial/">PBMC3k walkthrough</a>, the <a href="../notebooks/tutorial_celegans/">C. elegans integration tutorial</a> or the <a href="../notebooks/fit_and_project/">advanced projection tutorial</a>.</p>
+<p>Continue with the <a href="../notebooks/pbmc_tutorial/">two-run PBMC3k walkthrough</a>, the <a href="../notebooks/tutorial_celegans/">C. elegans integration tutorial</a> or the <a href="../notebooks/fit_and_project/">advanced projection tutorial</a>.</p>
 
 
 

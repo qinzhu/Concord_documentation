@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Run CONCORD on a Seurat 5 object in R, check barcode order and color one PBMC UMAP by batch and cell type.">
+        <meta name="description" content="Fit PBMC3k in Seurat 5, then integrate two simulated batches. Compare UMAPs and check mixing within cell types.">
       
       
       
@@ -59,7 +59,7 @@
       
         <meta  property="og:title"  content="Run CONCORD in R with Seurat - CONCORD" >
       
-        <meta  property="og:description"  content="Run CONCORD on a Seurat 5 object in R, check barcode order and color one PBMC UMAP by batch and cell type." >
+        <meta  property="og:description"  content="Fit PBMC3k in Seurat 5, then integrate two simulated batches. Compare UMAPs and check mixing within cell types." >
       
         <meta  property="og:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/seurat.png" >
       
@@ -75,7 +75,7 @@
       
         <meta  name="twitter:title"  content="Run CONCORD in R with Seurat - CONCORD" >
       
-        <meta  name="twitter:description"  content="Run CONCORD on a Seurat 5 object in R, check barcode order and color one PBMC UMAP by batch and cell type." >
+        <meta  name="twitter:description"  content="Fit PBMC3k in Seurat 5, then integrate two simulated batches. Compare UMAPs and check mixing within cell types." >
       
         <meta  name="twitter:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/seurat.png" >
       
@@ -536,7 +536,7 @@
         
   
   <span class="md-ellipsis">
-    Encode PBMC3k with CONCORD
+    Two ways to run CONCORD on PBMC3k
     
   </span>
   
@@ -615,7 +615,16 @@
         <li class="md-nav__item">
   <a href="#fit" class="md-nav__link">
     <span class="md-ellipsis">
-      Fit 80 PBMCs
+      Run 1 · One sample
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batches" class="md-nav__link">
+    <span class="md-ellipsis">
+      Run 2 · Integrate simulated batches
     </span>
   </a>
   
@@ -624,7 +633,7 @@
         <li class="md-nav__item">
   <a href="#plot" class="md-nav__link">
     <span class="md-ellipsis">
-      One UMAP, two views
+      Compare batch and cell type
     </span>
   </a>
   
@@ -1419,7 +1428,16 @@
         <li class="md-nav__item">
   <a href="#fit" class="md-nav__link">
     <span class="md-ellipsis">
-      Fit 80 PBMCs
+      Run 1 · One sample
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batches" class="md-nav__link">
+    <span class="md-ellipsis">
+      Run 2 · Integrate simulated batches
     </span>
   </a>
   
@@ -1428,7 +1446,7 @@
         <li class="md-nav__item">
   <a href="#plot" class="md-nav__link">
     <span class="md-ellipsis">
-      One UMAP, two views
+      Compare batch and cell type
     </span>
   </a>
   
@@ -1469,11 +1487,11 @@
 
 
 <h1 id="run-concord-in-r-with-seurat">Run CONCORD in R with Seurat</h1>
-<p>Add a <code>concord</code> reduction to a Seurat object with one call to <code>RunCONCORD()</code>. Keep your assays, metadata and existing reductions, then use Seurat for neighbors, clustering and UMAP.</p>
+<p>Fit <strong>2,638 PBMCs</strong> from one sample, then see what changes when a technical effect separates the same cells into two batches. Both runs use 2,000 genes and 15 epochs. Follow along in R or open the <a href="../notebooks/pbmc_tutorial/">matching Python notebook</a>.</p>
 <p><a class="md-button md-button--primary" href="../downloads/CONCORD-Seurat.zip">Download the R example</a>
 <a class="md-button" download="download" href="../downloads/RunCONCORD.R">Get RunCONCORD.R only</a></p>
 <p><strong>R interface preview · Seurat 5 · CPU</strong></p>
-<p>The R script runs <a href="https://pypi.org/project/concord-sc/1.1.0/">CONCORD 1.1.0</a> or the <a href="../release/#v111">v1.1.1 preview</a> in a separate local Python process. The ZIP includes the script, a runnable example, reference labels and checks. You can stay in R after setup. No manual AnnData export, <code>reticulate</code> or <code>rpy2</code> is required.</p>
+<p>The R script runs <a href="https://pypi.org/project/concord-sc/1.1.0/">CONCORD 1.1.0</a> or the <a href="../release/#v111">v1.1.1 preview</a> in a separate local Python process. The ZIP includes the R function, PBMC3k tutorial and an offline check. You can stay in R after setup. No manual AnnData export, <code>reticulate</code> or <code>rpy2</code> is required.</p>
 <h2 id="setup">Set up once</h2>
 <p>Unzip the example. Open the folder containing <code>RunCONCORD.R</code> and <code>example.R</code> as your working directory in <strong>both R and the terminal</strong>. If you already have Seurat 5, Matrix and jsonlite, skip this R command.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">install.packages</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;Seurat&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Matrix&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;jsonlite&quot;</span><span class="p">))</span>
@@ -1508,85 +1526,123 @@
 </div>
 </div>
 </div>
-<p><strong>Quick run</strong> · For the whole example, run <code>source("example.R")</code> in R. To follow it step by step, use the sections below instead.</p>
-<h2 id="fit">Fit 80 PBMCs</h2>
-<p>Seurat's <a href="https://satijalab.github.io/seurat-object/reference/pbmc_small.html"><code>pbmc_small</code></a> contains 80 cells from a single 10x PBMC3k sample. Its RNA assay already has normalized expression and 20 variable genes.</p>
-<p><strong>Is <code>groups</code> the batch?</strong> Yes, for this demonstration. Passing <code>batch = "groups"</code> makes CONCORD sample by <code>g1</code> and <code>g2</code>. These are example groups in one sample. They have no documented technical batch meaning. With your own data, choose a verified technical batch column or omit <code>batch</code> to pool cells.</p>
+<p><strong>Quick run</strong> · Use <code>source("example.R")</code> to run both fits and display the plots and neighborhood scores. The first run downloads two public Scanpy datasets. For no download, use the <a href="#checks">80-cell setup check</a>. To work through the two fits yourself, run the code below instead.</p>
+<h2 id="fit">Run 1 · One sample</h2>
+<p>Start with <a href="https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0">10x Genomics PBMC3k</a>. <code>LoadPBMC3k()</code> reads the original counts and matches 2,638 barcodes to eight reference annotations from the <a href="https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html">Scanpy example</a>. The labels come from expression-based clusters and are used only for plots and checks.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">)</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nf">source</span><span class="p">(</span><span class="s">&quot;RunCONCORD.R&quot;</span><span class="p">)</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nf">data</span><span class="p">(</span><span class="s">&quot;pbmc_small&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;SeuratObject&quot;</span><span class="p">)</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nf">table</span><span class="p">(</span><span class="n">pbmc_small</span><span class="o">$</span><span class="n">groups</span><span class="p">)</span><span class="w">   </span><span class="c1"># g1 = 44, g2 = 36</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nf">source</span><span class="p">(</span><span class="s">&quot;pbmc3k.R&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">inputs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">LoadPBMC3k</span><span class="p">()</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">pbmc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunCONCORD</span><span class="p">(</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="n">pbmc_small</span><span class="p">,</span><span class="w"> </span><span class="n">batch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;groups&quot;</span><span class="p">,</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="n">n.epochs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="n">latent.dim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16</span><span class="p">,</span><span class="w"> </span><span class="n">batch.size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">32</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">pbmc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunCONCORD</span><span class="p">(</span><span class="n">inputs</span><span class="o">$</span><span class="n">original</span><span class="p">,</span><span class="w"> </span><span class="n">n.epochs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">15</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Embeddings</span><span class="p">(</span><span class="n">pbmc</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nf">dim</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w">  </span><span class="c1"># 2638 100</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">identical</span><span class="p">(</span><span class="nf">rownames</span><span class="p">(</span><span class="n">z</span><span class="p">),</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">inputs</span><span class="o">$</span><span class="n">original</span><span class="p">)),</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">          </span><span class="nf">identical</span><span class="p">(</span><span class="n">pbmc</span><span class="p">[[]],</span><span class="w"> </span><span class="n">inputs</span><span class="o">$</span><span class="n">original</span><span class="p">[[]]),</span><span class="w"> </span><span class="nf">all</span><span class="p">(</span><span class="nf">is.finite</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
 </code></pre></div>
-<p><code>batch.size</code> sets the target number of cells in a training minibatch. We use small values for a quick demonstration. The standard fit uses 15 epochs, 100 dimensions and a target batch size of 256.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Embeddings</span><span class="p">(</span><span class="n">pbmc</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">)</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nf">dim</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w">  </span><span class="c1"># 80 16</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">identical</span><span class="p">(</span><span class="nf">rownames</span><span class="p">(</span><span class="n">z</span><span class="p">),</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">pbmc_small</span><span class="p">)),</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">          </span><span class="nf">identical</span><span class="p">(</span><span class="n">pbmc</span><span class="p">[[]],</span><span class="w"> </span><span class="n">pbmc_small</span><span class="p">[[]]),</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">          </span><span class="nf">all</span><span class="p">(</span><span class="nf">is.finite</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
+<p>Leave <code>batch</code> unset because these cells come from a single sample. <code>RunCONCORD()</code> adds a reduction named <code>concord</code> to the object. Use all 100 coordinates for UMAP.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">pbmc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">PBMCLayout</span><span class="p">(</span><span class="n">pbmc</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cUMAP_&quot;</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">original_plot</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">PBMCPlot</span><span class="p">(</span><span class="n">pbmc</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cell_type&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Original PBMC3k&quot;</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nf">print</span><span class="p">(</span><span class="n">original_plot</span><span class="p">)</span>
 </code></pre></div>
-<p>Each row is one cell, in its original order. The 16 columns are learned coordinates. Pass all 16 to Seurat.</p>
-<h2 id="plot">One UMAP, two views</h2>
-<p><strong>Example batch</strong> shows the groups supplied to CONCORD. <strong>PBMC3k cell type</strong> shows reference annotations added after fitting. Both panels use exactly the same coordinates. All eight cell types occur in both groups.</p>
+<figure>
+<p><img alt="Original PBMC3k UMAP by eight reference cell types. B cells, monocytes and T cells occupy different regions. CD4 and CD8 T cells meet along an edge." src="../images/pbmc3k-original_plot.png" width="470" /></p>
+<figcaption>Each point represents one cell. The T-cell populations overlap along part of their boundary.</figcaption>
+</figure>
+<p><strong>How the example prepares the data.</strong> The ZIP includes <code>prepare_pbmc3k.py</code> to load Scanpy's counts and rank 2,000 genes with Seurat v3 on raw counts for each run. The R helper creates the Seurat objects and uses <code>NormalizeData()</code> to normalize each cell over all genes to 10,000 and apply log1p. <code>PBMCLayout()</code> runs Seurat's <code>RunUMAP()</code> with cosine distance, 30 neighbors and seed 0. Only the <a href="../downloads/RunCONCORD.R">RunCONCORD.R script</a> is needed for <a href="#your-data">your own object</a>.</p>
+<h2 id="batches">Run 2 · Integrate simulated batches</h2>
+<p>The original experiment has one sample. Randomly assigning two labels would give the sampler two groups without creating a technical difference. Instead we also change the counts.</p>
+<ol>
+<li>Split the original cells at random into A and B, with <strong>1,319 distinct cells per group</strong>. Each cell occurs once.</li>
+<li>Select genes at random with probability 0.33. In B only, retain each count for these genes with probability 0.30. A is unchanged.</li>
+<li>Rank genes within the simulated batches on these altered counts. This uses <code>batch_key="sim_batch"</code> for selection. In R, <code>batch = "sim_batch"</code> separately tells CONCORD which groups to sample during training.</li>
+</ol>
+<p>The <a href="../notebooks/pbmc_tutorial/">Python notebook</a> shows the exact simulation with seed 42. It never uses the annotations to assign batches. For real experiments, skip the simulation and check your technical labels.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">sim</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">inputs</span><span class="o">$</span><span class="n">simulated</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nf">table</span><span class="p">(</span><span class="n">sim</span><span class="o">$</span><span class="n">cell_type</span><span class="p">,</span><span class="w"> </span><span class="n">sim</span><span class="o">$</span><span class="n">sim_batch</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="see-the-effect-before-integration">See the effect before integration</h3>
+<p>Start with 30 principal components of the normalized, centered expression values. We keep the same cells and selected genes for PCA and CONCORD. This baseline requires no extra CONCORD fit.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">sim</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ScaleData</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">VariableFeatures</span><span class="p">(</span><span class="n">sim</span><span class="p">),</span><span class="w"> </span><span class="n">do.scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">verbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">sim</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunPCA</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">VariableFeatures</span><span class="p">(</span><span class="n">sim</span><span class="p">),</span><span class="w"> </span><span class="n">npcs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="n">seed.use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">verbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">sim</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">PBMCLayout</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pca&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pca.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pUMAP_&quot;</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="supply-the-batch-column">Supply the batch column</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">sim</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunCONCORD</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="n">batch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;sim_batch&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">n.epochs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">15</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">sim</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">PBMCLayout</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cUMAP_&quot;</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nf">dim</span><span class="p">(</span><span class="nf">Embeddings</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">))</span><span class="w">  </span><span class="c1"># 2638 100</span>
+</code></pre></div>
+<p>Only the technical batch goes into the sampler. <code>cell_type</code> is reserved for checking the result. The separate <code>batch.size</code> argument controls the target training minibatch size and defaults to 256. CONCORD stores the embedding alongside the original expression values.</p>
+<h2 id="plot">Compare batch and cell type</h2>
+<p>Read across each row from PCA to CONCORD. In the first row, A and B occupy different parts of several PCA neighborhoods. After integration, the two colors mix more. Each column uses one UMAP for both coloring schemes. The two columns were laid out separately, so compare neighborhoods within them.</p>
 <div class="cc-seurat-pair">
-<a href="../images/seurat-pbmc.png"><img src="../images/seurat-pbmc.png" width="1040" height="880" alt="UMAP of 80 cells with example groups g1 and g2 occurring together in several neighborhoods"></a>
-<a href="../images/seurat-pbmc-types.png"><img src="../images/seurat-pbmc-types.png" width="1040" height="1064" alt="Same UMAP by eight PBMC3k cell types. Megakaryocytes form a group at the upper left. CD4 T, CD8 T and NK cells share neighborhoods on the left."></a>
+<a href="../images/pbmc3k-before_batch.png"><img src="../images/pbmc3k-before_batch.png" width="936" height="792" alt="PCA colored by artificial batch. Several populations split into orange and blue regions."></a>
+<a href="../images/pbmc3k-after_batch.png"><img src="../images/pbmc3k-after_batch.png" width="936" height="792" alt="CONCORD colored by artificial batch. Blue and orange cells mix in the major populations."></a>
+<a href="../images/pbmc3k-before_type.png"><img src="../images/pbmc3k-before_type.png" width="936" height="957" alt="PCA colored by eight reference populations. Some batch-separated regions share a cell type."></a>
+<a href="../images/pbmc3k-after_type.png"><img src="../images/pbmc3k-after_type.png" width="936" height="957" alt="CONCORD colored by eight reference populations. B cells and monocytes form distinct regions, while some T-cell labels overlap."></a>
 </div>
 
-<p>Select a panel to enlarge it. For example, the small island near the upper left contains both <code>g1</code> and <code>g2</code>. In the second panel these cells share the megakaryocyte annotation. The example demonstrates how to read the plots. Assessing batch correction requires genuine technical batches.</p>
-<h3 id="compute-the-layout-once">Compute the layout once</h3>
-<p>Use distinct graph and UMAP names so you can compare with previous results. Both <a href="https://satijalab.org/seurat/reference/findneighbors">FindNeighbors</a> and <a href="https://satijalab.org/seurat/reference/runumap">RunUMAP</a> take the new reduction directly.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">dims</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">ncol</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">pbmc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">FindNeighbors</span><span class="p">(</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">pbmc</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dims</span><span class="p">,</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">graph.name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;concord_nn&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord_snn&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">verbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">pbmc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunUMAP</span><span class="p">(</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="n">pbmc</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dims</span><span class="p">,</span><span class="w"> </span><span class="n">n.neighbors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">15</span><span class="p">,</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="n">reduction.name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">reduction.key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;cUMAP_&quot;</span><span class="p">,</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="n">seed.use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">verbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="p">)</span>
+<h3 id="cell-types">Recolor the same cells</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">before_batch</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">PBMCPlot</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pca.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sim_batch&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;PCA by batch&quot;</span><span class="p">)</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">after_batch</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">PBMCPlot</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sim_batch&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;CONCORD by batch&quot;</span><span class="p">)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">before_type</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">PBMCPlot</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pca.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cell_type&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;PCA by cell type&quot;</span><span class="p">)</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">after_type</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">PBMCPlot</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cell_type&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;CONCORD by cell type&quot;</span><span class="p">)</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">comparison</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">patchwork</span><span class="o">::</span><span class="nf">wrap_plots</span><span class="p">(</span><span class="n">before_batch</span><span class="p">,</span><span class="w"> </span><span class="n">after_batch</span><span class="p">,</span><span class="w"> </span><span class="n">before_type</span><span class="p">,</span><span class="w"> </span><span class="n">after_type</span><span class="p">,</span><span class="w"> </span><span class="n">ncol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nf">print</span><span class="p">(</span><span class="n">comparison</span><span class="p">)</span>
 </code></pre></div>
-<h3 id="cell-types">Match cell types by barcode</h3>
-<p><code>pbmc_small</code> includes cluster IDs but no cell-type names. We matched its barcodes to the <code>louvain</code> labels in <code>scanpy.datasets.pbmc3k_processed()</code>, the same <a href="../notebooks/pbmc_tutorial/">PBMC3k reference</a> used in the Python example. All 80 barcodes and the counts for all 230 shared genes matched the raw data. These cluster annotations come from expression and provide a visual reference only.</p>
-<p>The example ZIP includes <code>pbmc_small_cell_types.csv</code>. Read it from the extracted folder. Match by barcode and add the labels to a plotting copy so that <code>pbmc</code> keeps its original metadata.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">labels</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read.csv</span><span class="p">(</span><span class="s">&quot;pbmc_small_cell_types.csv&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">row.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;barcode&quot;</span><span class="p">,</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">                   </span><span class="n">stringsAsFactors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">setequal</span><span class="p">(</span><span class="nf">rownames</span><span class="p">(</span><span class="n">labels</span><span class="p">),</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">pbmc</span><span class="p">)),</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">          </span><span class="o">!</span><span class="nf">anyNA</span><span class="p">(</span><span class="n">labels</span><span class="o">$</span><span class="n">cell_type</span><span class="p">),</span><span class="w"> </span><span class="nf">all</span><span class="p">(</span><span class="nf">nzchar</span><span class="p">(</span><span class="n">labels</span><span class="o">$</span><span class="n">cell_type</span><span class="p">)))</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">annotated</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">pbmc</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">annotated</span><span class="o">$</span><span class="n">cell_type</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">labels</span><span class="p">[</span><span class="nf">colnames</span><span class="p">(</span><span class="n">pbmc</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;cell_type&quot;</span><span class="p">]</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nf">table</span><span class="p">(</span><span class="n">annotated</span><span class="o">$</span><span class="n">cell_type</span><span class="p">,</span><span class="w"> </span><span class="n">annotated</span><span class="o">$</span><span class="n">groups</span><span class="p">)</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">by_batch</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">DimPlot</span><span class="p">(</span><span class="n">annotated</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">group.by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;groups&quot;</span><span class="p">)</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">by_type</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">DimPlot</span><span class="p">(</span><span class="n">annotated</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">group.by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;cell_type&quot;</span><span class="p">)</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">patchwork</span><span class="o">::</span><span class="nf">wrap_plots</span><span class="p">(</span><span class="n">by_batch</span><span class="p">,</span><span class="w"> </span><span class="n">by_type</span><span class="p">,</span><span class="w"> </span><span class="n">ncol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<h3 id="check-the-underlying-coordinates">Check the underlying coordinates</h3>
+<p>The helper finds each cell's 30 nearest neighbors by cosine distance in PCA or CONCORD space, excluding the cell itself. First ask how often two neighbors share a reference label. Then, among same-type pairs only, ask how often they share a batch. With this random split, a well-mixed result should be near 50%. Real batches can have different proportions within each cell type.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">scores</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rbind</span><span class="p">(</span><span class="n">original_concord</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">PBMCNeighbors</span><span class="p">(</span><span class="n">pbmc</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">),</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">                </span><span class="n">simulated_pca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">PBMCNeighbors</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pca&quot;</span><span class="p">),</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">                </span><span class="n">simulated_concord</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">PBMCNeighbors</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">))</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="m">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">scores</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">))</span>
 </code></pre></div>
-<p>The downloadable <code>example.R</code> sets the colors, titles and legend layout shown above. Print <code>pbmc_plot</code> or <code>cell_type_plot</code> for a larger view in R. Use the bundled lookup table only with <code>pbmc_small</code>. Barcodes can repeat across experiments.</p>
-<p>For optional clustering, use <code>pbmc &lt;- FindClusters(pbmc, graph.name = "concord_snn")</code>. This updates active cluster identities. To keep the current object, assign the clustered result to a new variable.</p>
+<table>
+<thead>
+<tr>
+<th>Representation</th>
+<th style="text-align: right;">Same cell type</th>
+<th style="text-align: right;">Same batch within cell type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original sample · CONCORD</td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Simulated batches · PCA</td>
+<td style="text-align: right;">89.8%</td>
+<td style="text-align: right;">89.1%</td>
+</tr>
+<tr>
+<td>Simulated batches · CONCORD</td>
+<td style="text-align: right;">88.0%</td>
+<td style="text-align: right;">55.9%</td>
+</tr>
+</tbody>
+</table>
+<p>In this CPU run the batches mixed more, while agreement with the reference labels fell by about 1.8 percentage points relative to PCA. Inspect rare populations separately because the overall scores favor abundant cell types. Both the representation and the use of batch information change between PCA and CONCORD. To isolate the batch argument, compare otherwise identical CONCORD fits on the same simulated matrix. This example demonstrates one artificial effect. It cannot predict performance on real batches.</p>
 <h2 id="your-data">Use your own Seurat object</h2>
 <p>Start with an object called <code>obj</code>. If you already normalized the RNA assay and selected features, skip those steps. For one dataset, omit <code>batch</code>. For several experiments, choose a column that records the technical batches you intend to model. Check its labels before training.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Only for RNA counts that still need preprocessing</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">NormalizeData</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">assay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;RNA&quot;</span><span class="p">)</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">FindVariableFeatures</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">assay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;RNA&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">nfeatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2000</span><span class="p">)</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Replace &quot;library_id&quot; with your actual metadata column</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="nf">table</span><span class="p">(</span><span class="n">obj</span><span class="p">[[]][[</span><span class="s">&quot;library_id&quot;</span><span class="p">]],</span><span class="w"> </span><span class="n">useNA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;ifany&quot;</span><span class="p">)</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunCONCORD</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">assay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;RNA&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">batch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;library_id&quot;</span><span class="p">)</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Embeddings</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">)</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">identical</span><span class="p">(</span><span class="nf">rownames</span><span class="p">(</span><span class="n">z</span><span class="p">),</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">obj</span><span class="p">)),</span><span class="w"> </span><span class="nf">all</span><span class="p">(</span><span class="nf">is.finite</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="n">obj</span><span class="p">[[</span><span class="s">&quot;concord&quot;</span><span class="p">]]</span><span class="o">@</span><span class="n">misc</span><span class="o">$</span><span class="n">training</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Only for RNA counts that still need preprocessing</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">NormalizeData</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">assay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;RNA&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">FindVariableFeatures</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">assay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;RNA&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">nfeatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2000</span><span class="p">)</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Replace &quot;library_id&quot; with your actual metadata column</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nf">table</span><span class="p">(</span><span class="n">obj</span><span class="p">[[]][[</span><span class="s">&quot;library_id&quot;</span><span class="p">]],</span><span class="w"> </span><span class="n">useNA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;ifany&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunCONCORD</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">assay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;RNA&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">batch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;library_id&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Embeddings</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">identical</span><span class="p">(</span><span class="nf">rownames</span><span class="p">(</span><span class="n">z</span><span class="p">),</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">obj</span><span class="p">)),</span><span class="w"> </span><span class="nf">all</span><span class="p">(</span><span class="nf">is.finite</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">obj</span><span class="p">[[</span><span class="s">&quot;concord&quot;</span><span class="p">]]</span><span class="o">@</span><span class="n">misc</span><span class="o">$</span><span class="n">training</span>
 </code></pre></div>
 <p>If your object already has annotations, use your own column names in <code>group.by</code>. Create the layout from your fitted reduction and color it twice without refitting.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunUMAP</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">ncol</span><span class="p">(</span><span class="n">z</span><span class="p">)),</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">               </span><span class="n">reduction.name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">reduction.key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;cUMAP_&quot;</span><span class="p">)</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nf">DimPlot</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">group.by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;library_id&quot;</span><span class="p">)</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nf">DimPlot</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">group.by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;cell_type&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">RunUMAP</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">ncol</span><span class="p">(</span><span class="n">z</span><span class="p">)),</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">               </span><span class="n">reduction.name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">reduction.key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;cUMAP_&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nf">DimPlot</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">group.by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;library_id&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nf">DimPlot</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;concord.umap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">group.by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;cell_type&quot;</span><span class="p">)</span>
 </code></pre></div>
 <ul>
 <li><strong>Features.</strong> By default the script uses <code>VariableFeatures(obj[["RNA"]])</code>. Supply <code>features = genes</code> to use an ordered character vector. The script uses normalized values as given. It does no further gene ranking or normalization.</li>
@@ -1596,14 +1652,15 @@
 <li><strong>Storage.</strong> Save the Seurat object with <code>saveRDS()</code>. The reduction includes the feature order, settings, version and accepted minibatch counts in <code>@misc</code>. For a reusable model checkpoint or projection, use the <a href="../notebooks/fit_and_project/">Python projection workflow</a>.</li>
 </ul>
 <h2 id="checks">Check the setup</h2>
+<p>For an offline setup check, run <code>source("smoke_test.R")</code> in a fresh session. This uses Seurat’s 80-cell <code>pbmc_small</code> and 20 variable genes. Its <code>groups</code> column illustrates the argument with no documented technical batch effect. Use the full PBMC3k runs above to study integration.</p>
 <p>If R cannot find the script, inspect <code>getwd()</code> and <code>file.exists("RunCONCORD.R")</code>. If Python fails, check the selected executable and its packages in the same R session.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">py</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">&quot;concord.python&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">Sys.getenv</span><span class="p">(</span><span class="s">&quot;CONCORD_PYTHON&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;python&quot;</span><span class="p">))</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nf">system2</span><span class="p">(</span><span class="n">py</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;-I&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;-c&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">shQuote</span><span class="p">(</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="s">&quot;import concord, torch; print(concord.__version__, torch.__version__)&quot;</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">)))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">py</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">&quot;concord.python&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">Sys.getenv</span><span class="p">(</span><span class="s">&quot;CONCORD_PYTHON&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;python&quot;</span><span class="p">))</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nf">system2</span><span class="p">(</span><span class="n">py</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;-I&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;-c&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">shQuote</span><span class="p">(</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="s">&quot;import concord, torch; print(concord.__version__, torch.__version__)&quot;</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">)))</span>
 </code></pre></div>
 <p><strong>Memory and privacy.</strong> In-memory sparse <code>dgCMatrix</code> input stays sparse during transfer. Dense numeric matrices also work. R and Python need memory for the selected data. The script uses a private temporary folder for selected values, identifiers, optional batch labels, settings and results. It cleans up on return or handled errors. For data that exceed RAM, see the <a href="../quickstart/#choosing-a-loader">Python loader options</a>. This R preview does not stream disk-backed layers.</p>
-<p><strong>Reproduce the comparison.</strong> Run <code>source("validate.R")</code> in a fresh R session after setting the Python path. On macOS with R 4.4.2, Seurat 5.3.0, Python 3.12.2 and CPU PyTorch 2.5.1, all 1,280 coordinates matched a direct Python fit on the same 80 cells. Other platforms and dependency versions can yield small numerical differences.</p>
+<p><strong>Check the offline example against Python.</strong> Run <code>source("validate.R")</code> in a fresh R session after setting the Python path. On macOS with R 4.4.2, Seurat 5.3.0, Python 3.12.2 and CPU PyTorch 2.5.1, all 1,280 coordinates matched a direct Python fit on the same 80 cells. Other platforms and dependency versions can yield small numerical differences.</p>
 <p>Need an AnnData file with annotations and existing reductions? See <a href="../notebooks/seurat_anndata_conv/">Exchange data with Seurat</a>.</p>
 
 
