@@ -1,11 +1,11 @@
 # Run CONCORD with an AI assistant
 
-Use a coding assistant with local terminal access. It can install CONCORD 1.1.0 from the official GitHub tag, a source checkout or a wheel. No research data or API key is needed for the demo. Installation may require internet access for dependencies.
+Use a coding assistant with local terminal access. It can install [CONCORD 1.1.0 from PyPI](https://pypi.org/project/concord-sc/1.1.0/), a source checkout or a wheel. No research data or API key is needed for the demo. Installation may require internet access for dependencies.
 
 ## Paste this prompt
 
 ```text
-Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use a supplied checkout or wheel, or install the official tag from https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip (or concord-sc==1.1.0 if available on PyPI). Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.
+Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use the supplied checkout or wheel, or the exact PyPI version if available. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.
 ```
 
 [Download the prompt](downloads/concord-prompt.txt){ .md-button }

@@ -1,5 +1,7 @@
 # CONCORD 1.1.0
 
+[Install from PyPI](https://pypi.org/project/concord-sc/1.1.0/) · [Tagged source](https://github.com/Gartner-Lab/Concord/tree/v1.1.0) · [Quickstart](quickstart.md)
+
 ## AI-assisted acceleration
 
 In our latest update, we used AI assistance to improve CPU data loading, generate tests and review the implementation. The encoder still uses the published contrastive objective. A coding assistant is optional, and CONCORD does not send expression data to an AI service.

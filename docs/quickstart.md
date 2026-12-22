@@ -1,14 +1,14 @@
 # Install and run CONCORD
 
-This guide covers CONCORD 1.1.0 from GitHub, PyPI or a local wheel. To delegate the setup, [copy the AI prompt or download the skill](assistant.md).
+This guide covers CONCORD 1.1.0 from PyPI, GitHub or a local wheel. To delegate the setup, [copy the AI prompt or download the skill](assistant.md).
 
 ## Installation
 
-Start in a fresh Python 3.12 environment. Install [PyTorch for your platform](https://pytorch.org/get-started/locally/) first, then install `concord-sc` from the [1.1.0 release on GitHub](https://github.com/Gartner-Lab/Concord/tree/v1.1.0) and try the example.
+Start in a fresh Python 3.12 environment. Install [PyTorch for your platform](https://pytorch.org/get-started/locally/) first, then install `concord-sc` from [PyPI](https://pypi.org/project/concord-sc/1.1.0/) and try the example.
 
 ```sh
 python -m pip install torch==2.5.1
-python -m pip install https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip
+python -m pip install concord-sc==1.1.0
 python -m pip check
 python -m concord.demo
 ```
@@ -17,7 +17,7 @@ The offline example fits 512 generated cells, reloads a checkpoint and projects 
 
 To try real data, run `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two public example files. This fit uses 2,638 annotated cells.
 
-Once 1.1.0 is available on [PyPI](https://pypi.org/project/concord-sc/), you can use `python -m pip install concord-sc==1.1.0`. For a local checkout, use `python -m pip install .` from the directory containing `setup.py`. For a wheel, use `python -m pip install path/to/concord_sc-1.1.0-py3-none-any.whl`.
+To install the [GitHub release](https://github.com/Gartner-Lab/Concord/tree/v1.1.0), use `python -m pip install https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip`. For a local checkout, use `python -m pip install .` from the directory containing `setup.py`. For a wheel, use `python -m pip install path/to/concord_sc-1.1.0-py3-none-any.whl`.
 
 Check `python -c "import concord; print(concord.__version__, concord.__file__)"` if a command is missing. [PyPI 1.0.13](https://pypi.org/project/concord-sc/1.0.13/) predates this demo.
 
