@@ -1452,7 +1452,7 @@
 
 <h1 id="install-and-run-concord">Install and run CONCORD</h1>
 <p>CONCORD now supports <strong>R and Seurat 5</strong> through the downloadable <a href="../seurat/">RunCONCORD() interface</a>. Start with the <a href="../seurat/#setup">R tutorial</a> to keep your Seurat object and fit PBMC3k with and without a simulated technical effect. The <a href="../notebooks/pbmc_tutorial/">Python notebook</a> follows the same two runs.</p>
-<p>For Python and AnnData, follow the steps below. To delegate either workflow, <a href="../assistant/">copy a prompt or download the CONCORD skill</a>. The skill and the R interface work with the current PyPI release. The <a href="../release/#v111">v1.1.1 preview</a> also bundles these files in the wheel.</p>
+<p>For Python and AnnData, follow the steps below. To delegate either workflow, <a href="../assistant/">copy a prompt or download the CONCORD skill</a>. The skill and the R interface work with the current PyPI release. <a href="../release/#v111">Version 1.1.1</a> also bundles these files in the wheel.</p>
 <h2 id="installation">Installation</h2>
 <p>Start in a fresh Python 3.12 environment. Install <a href="https://pytorch.org/get-started/locally/">PyTorch for your platform</a> first, then install <code>concord-sc</code> from <a href="https://pypi.org/project/concord-sc/1.1.0/">PyPI</a> and try the example.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.5.1
@@ -1491,11 +1491,11 @@
 <h2 id="integrate-multiple-batches">Integrate multiple batches</h2>
 <p>For a reference with a complete <code>obs["batch"]</code> column, make two independent choices.</p>
 <ul>
-<li>Pass <code>batch_key="batch"</code> to <code>select_features</code> to combine within-batch gene rankings. By default both 1.1.0 and 1.0.13 pool cells. Only 1.1.0 accepts a batch key.</li>
+<li>Pass <code>batch_key="batch"</code> to <code>select_features</code> to combine within-batch gene rankings. CONCORD 1.1.x pools cells by default and accepts an optional batch key. Version 1.0.13 always uses pooled ranking.</li>
 <li>Pass <code>domain_key="batch"</code> to <code>Concord</code> to control which cells the model samples together during training. This still applies if gene selection falls back to pooling.</li>
 </ul>
-<p>If a small or nearly constant batch prevents a Seurat v3 variance fit, 1.1.0 warns and retries once on the same filtered sample with pooled cells. Set <code>batch_fallback="raise"</code> to require batch-aware ranking. Check the warning and save the returned feature list for reproducibility.</p>
-<p>Version 1.1.0 also filters genes detected in fewer than ten sampled cells by default. Set <code>min_cells=0</code> to disable this filter. For inputs above 100,000 cells 1.0.13 automatically samples 50,000. Version 1.1.0 uses all cells unless you set <code>subsample_frac</code>. The published positional argument order is preserved. Pass the new options by keyword.</p>
+<p>If a small or nearly constant batch prevents a Seurat v3 variance fit, CONCORD 1.1.x warns and retries once on the same filtered sample with pooled cells. Set <code>batch_fallback="raise"</code> to require batch-aware ranking. Check the warning and save the returned feature list for reproducibility.</p>
+<p>CONCORD 1.1.x also filters genes detected in fewer than ten sampled cells by default. Set <code>min_cells=0</code> to disable this filter. For inputs above 100,000 cells 1.0.13 automatically samples 50,000. CONCORD 1.1.x uses all cells unless you set <code>subsample_frac</code>. The published positional argument order is preserved. Pass the new options by keyword.</p>
 <h2 id="train-and-reuse-an-encoder-offline">Train and reuse an encoder offline</h2>
 <p>Here we train on 512 synthetic cells, save the fit and project 32 new cells. The query columns are deliberately reversed. CONCORD looks up each feature by name and preserves query cell order.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span> <span class="nn">anndata</span> <span class="k">as</span> <span class="nn">ad</span>

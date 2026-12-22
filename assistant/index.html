@@ -1454,7 +1454,7 @@
 <p>One skill covers setup, examples in Python and R, and analysis of your own data. Ask <code>$concord</code> for the task you want. CONCORD runs locally and requires no AI service or API key.</p>
 <p><a class="md-button md-button--primary" href="../downloads/concord.zip">Download the CONCORD skill</a>
 <a class="md-button" href="#skill">Installation instructions</a></p>
-<p>The ZIP includes the Seurat example, AnnData scripts and <a href="../downloads/concord-api.txt">parameter guide</a>. It works with <a href="../quickstart/">CONCORD 1.1.0</a> and the <a href="../release/#v111">v1.1.1 preview</a>. <a href="#dataset">Start with your own dataset →</a></p>
+<p>The ZIP includes the Seurat example, AnnData scripts and <a href="../downloads/concord-api.txt">parameter guide</a>. It works with <a href="../quickstart/">CONCORD 1.1.0</a> and <a href="../release/#v111">v1.1.1</a>. <a href="#dataset">Start with your own dataset →</a></p>
 <h2 id="prompts">Copy an example prompt</h2>
 <p>Choose a task and copy the prompt into your assistant. The third option asks for a plan without running a fit.</p>
 <div class="cc-prompts">
@@ -1514,7 +1514,7 @@
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span>--counts<span class="w"> </span>counts<span class="w"> </span>--output<span class="w"> </span>projected
 </code></pre></div>
 <p><strong>Why 15 epochs?</strong> This matches the Python default. Small datasets can benefit from longer fits, but cell count alone cannot determine training length. If technical separation remains within shared cell types, compare a longer fit across the same seeds and check rare populations and continuous structure. Use the observed update counts. The sampler allocates batches by domain and removes duplicate cells.</p>
-<p><strong>Scope.</strong> The scripts were checked on CPU with small simulations and a PBMC3k fit. Fitting and projection load the chosen count matrix into RAM. See <a href="../quickstart/#choosing-a-loader">loader choices</a> for disk-backed data. GPU and cluster execution remain unverified for this preview.</p>
+<p><strong>Scope.</strong> The scripts were checked on CPU with small simulations and a PBMC3k fit. Fitting and projection load the chosen count matrix into RAM. See <a href="../quickstart/#choosing-a-loader">loader choices</a> for disk-backed data. GPU and cluster execution remain unverified for this workflow.</p>
 <h2 id="parameters">Choose parameters</h2>
 <p>Start with the input format and the scientific question. Supply dimensions, the expression scale and batch sizes before asking an assistant to tune a fit.</p>
 <table>
