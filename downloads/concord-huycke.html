@@ -202,17 +202,8 @@ body[data-md-color-scheme=slate] {
   .cc-compact .cc-ramp { width:66px; }
   .cc-panel [data-control="legend"] { font-size:11px; gap:4px; }
 }
-.cc-perf { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items:center;
-  border-block:1px solid var(--cc-border); padding:25px 0; }
-.cc-perf>div { display:flex; align-items:flex-start; flex-direction:column; gap:4px; padding-left:18%; border-left:1px solid var(--cc-border); }
-.cc-perf>div:first-child { padding:0; border:0; }
-.cc-perf a { font-size:19px; font-weight:650; color:var(--cc-ink); letter-spacing:-.02em; }
-.cc-perf a span { color:var(--cc-link); }
-.cc-perf strong { color:var(--cc-ink); letter-spacing:-.04em; font-size:34px; line-height:1.1; }
-.cc-perf div>span { font-size:15px; color:var(--cc-fg); }
-.md-typeset .cc-note { font-size:13px; color:var(--cc-sub); margin:.85em 0 0; }
 .md-typeset .cc-start h2 { margin:0; letter-spacing:-.045em; line-height:1.2; font-size:clamp(28px,2.5vw,38px); font-weight:700; }
-.cc-first { padding:59px 0; align-items:start; scroll-margin-top:84px; }
+.cc-first { border-top:1px solid var(--cc-border); padding:44px 0; align-items:start; scroll-margin-top:84px; }
 .cc-path p { margin-top:14px; max-width:420px; font-size:17px; }
 .cc-picker { display:inline-flex; background:var(--cc-panel); padding:5px; border:1px solid var(--cc-border); border-radius:12px; gap:4px; max-width:100%; }
 .cc-picker button { border-radius:8px; padding:9px 12px; font-size:15px; font-weight:600; color:var(--cc-fg); }
@@ -249,8 +240,6 @@ body[data-md-color-scheme=slate] {
 }
 @media(max-width:950px) {
   .cc-hero, .cc-first { grid-template-columns:1fr 1fr; gap:24px; }
-  .cc-perf>div { padding-left:12%; }
-  .cc-perf a { font-size:17px; }
   .cc-picker button { padding:8px 12px; font-size:14px; }
   .cc-cards { gap:12px; }
   .cc-cards a { padding:18px; }
@@ -265,10 +254,6 @@ body[data-md-color-scheme=slate] {
   .cc-actions { margin:21px 0 14px; gap:10px; }
   .md-typeset .cc-btn { font-size:15px; padding:10px 15px; min-height:46px; gap:7px; }
   .cc-links { flex-wrap:wrap; }
-  .cc-perf { grid-template-columns: 1fr 1fr; gap:20px 0; }
-  .cc-perf>div:nth-child(3) { padding:0; border:0; }
-  .cc-perf strong { font-size:28px; }
-  .cc-perf div>span { font-size:14px; }
   .cc-first { padding:36px 0; }
   .cc-path p { max-width:none; font-size:16px; }
   .md-typeset .cc-snippet code { font-size:12px; padding:14px; }

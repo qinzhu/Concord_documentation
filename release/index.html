@@ -1237,7 +1237,7 @@
         <li class="md-nav__item">
   <a href="#cpu-benchmark" class="md-nav__link">
     <span class="md-ellipsis">
-      CPU benchmark
+      CPU benchmark · CONCORD v1.1.0 vs v1.0.13
     </span>
   </a>
   
@@ -1410,7 +1410,7 @@
         <li class="md-nav__item">
   <a href="#cpu-benchmark" class="md-nav__link">
     <span class="md-ellipsis">
-      CPU benchmark
+      CPU benchmark · CONCORD v1.1.0 vs v1.0.13
     </span>
   </a>
   
@@ -1463,7 +1463,7 @@
 <p><a href="https://pypi.org/project/concord-sc/1.1.0/">Install from PyPI</a> · <a href="https://github.com/Gartner-Lab/Concord/tree/v1.1.0">Tagged source</a> · <a href="../quickstart/">Quickstart</a></p>
 <p>In our v1.1.0 update, we used AI assistance to improve CPU data loading, generate tests and review the implementation. The encoder still uses the published contrastive objective. A coding assistant is optional, and CONCORD does not send expression data to an AI service.</p>
 <p>For preloaded CPU training, the loader gathers a minibatch in one operation and can reuse the full input tensor for immediate prediction. The standard masking path finds nonzero entries once for both independently masked views. The float32 CPU loss gathers negatives in the same order with fewer indexing operations.</p>
-<h2 id="cpu-benchmark">CPU benchmark</h2>
+<h2 id="cpu-benchmark">CPU benchmark · CONCORD v1.1.0 vs v1.0.13</h2>
 <p>Version 1.1.0 delivered a <strong>1.50× speedup</strong>, with <strong>33.3% less elapsed time</strong> and <strong>11.8% lower peak process memory</strong> than the published 1.0.13 wheel in this benchmark. All five pairs produced byte-identical embeddings, including after reloading. The seed 0 run used more memory, and we retained it in the summary.</p>
 <table>
 <thead>
