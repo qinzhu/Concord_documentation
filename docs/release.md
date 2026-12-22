@@ -19,7 +19,7 @@ In our v1.1.0 update, we used AI assistance to improve CPU data loading, generat
 
 For preloaded CPU training, the loader gathers a minibatch in one operation and can reuse the full input tensor for immediate prediction. The standard masking path finds nonzero entries once for both independently masked views. The float32 CPU loss gathers negatives in the same order with fewer indexing operations.
 
-## CPU benchmark
+## CPU benchmark · CONCORD v1.1.0 vs v1.0.13 { #cpu-benchmark }
 
 Version 1.1.0 delivered a **1.50× speedup**, with **33.3% less elapsed time** and **11.8% lower peak process memory** than the published 1.0.13 wheel in this benchmark. All five pairs produced byte-identical embeddings, including after reloading. The seed 0 run used more memory, and we retained it in the summary.
 

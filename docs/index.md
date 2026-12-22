@@ -22,13 +22,6 @@ hide:
 <a class="cc-fallback" href="galleries/cbce_show/"><img loading="lazy" src="galleries/cbce/cbce_hcl_embryotime.png" alt="Embryo time on the C. elegans and C. briggsae atlas"></a>
 </div>
 </section>
-<section class="cc-perf" aria-label="Preloaded CPU benchmark">
-<div class="cc-perf-label"><a href="release/#cpu-benchmark">CPU benchmark <span aria-hidden="true">↗</span></a><span>v1.1.0 vs v1.0.13</span></div>
-<div><strong>1.50×</strong><span>speedup</span></div>
-<div><strong>11.8%</strong><span>less peak memory</span></div>
-<div><strong>5/5</strong><span>identical embeddings</span></div>
-</section>
-<p class="cc-note">Median of five paired runs · 4,096 simulated cells × 2,000 features · Apple silicon · One CPU thread · Dense preload<br>Version 1.1.1 uses the same training code as v1.1.0.</p>
 <section class="cc-first" id="demo" aria-labelledby="start-title">
 <div class="cc-path">
 <h2 id="start-title">Run your first example</h2>
