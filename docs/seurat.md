@@ -1,5 +1,5 @@
 ---
-description: Run CONCORD on a Seurat 5 object in R, check barcode order and plot a PBMC embedding with Seurat.
+description: Run CONCORD on a Seurat 5 object in R, check barcode order and color one PBMC UMAP by batch and cell type.
 ---
 
 # Run CONCORD in R with Seurat
@@ -11,7 +11,7 @@ Add a `concord` reduction to a Seurat object with one call to `RunCONCORD()`. Ke
 
 **R interface preview · Seurat 5 · CPU**
 
-The R script runs [CONCORD 1.1.0](https://pypi.org/project/concord-sc/1.1.0/) or the [v1.1.1 preview](release.md#v111) in a separate local Python process. The ZIP includes the script, a runnable example and checks. You can stay in R after setup. No manual AnnData export, `reticulate` or `rpy2` is required.
+The R script runs [CONCORD 1.1.0](https://pypi.org/project/concord-sc/1.1.0/) or the [v1.1.1 preview](release.md#v111) in a separate local Python process. The ZIP includes the script, a runnable example, reference labels and checks. You can stay in R after setup. No manual AnnData export, `reticulate` or `rpy2` is required.
 
 ## Set up once { #setup }
 
@@ -67,7 +67,9 @@ install.packages(c("Seurat", "Matrix", "jsonlite"))
 
 ## Fit 80 PBMCs { #fit }
 
-Seurat includes a small peripheral blood mononuclear cell dataset. Its RNA assay already has normalized expression and 20 variable genes. Check the two example groups before fitting.
+Seurat's [`pbmc_small`](https://satijalab.github.io/seurat-object/reference/pbmc_small.html) contains 80 cells from a single 10x PBMC3k sample. Its RNA assay already has normalized expression and 20 variable genes.
+
+**Is `groups` the batch?** Yes, for this demonstration. Passing `batch = "groups"` makes CONCORD sample by `g1` and `g2`. These are example groups in one sample. They have no documented technical batch meaning. With your own data, choose a verified technical batch column or omit `batch` to pool cells.
 
 ```r
 library(Seurat)
@@ -81,7 +83,7 @@ pbmc <- RunCONCORD(
 )
 ```
 
-Here `batch` names the metadata column used for sampling. `batch.size` sets the target number of cells in a training minibatch. We use small values for a quick demonstration. The standard fit uses 15 epochs, 100 dimensions and a target batch size of 256.
+`batch.size` sets the target number of cells in a training minibatch. We use small values for a quick demonstration. The standard fit uses 15 epochs, 100 dimensions and a target batch size of 256.
 
 ```r
 z <- Embeddings(pbmc, "concord")
@@ -93,7 +95,18 @@ stopifnot(identical(rownames(z), colnames(pbmc_small)),
 
 Each row is one cell, in its original order. The 16 columns are learned coordinates. Pass all 16 to Seurat.
 
-## Build neighbors and plot a UMAP { #plot }
+## One UMAP, two views { #plot }
+
+**Example batch** shows the groups supplied to CONCORD. **PBMC3k cell type** shows reference annotations added after fitting. Both panels use exactly the same coordinates. All eight cell types occur in both groups.
+
+<div class="cc-seurat-pair">
+<a href="../images/seurat-pbmc.png"><img src="../images/seurat-pbmc.png" width="1040" height="880" alt="UMAP of 80 cells with example groups g1 and g2 occurring together in several neighborhoods"></a>
+<a href="../images/seurat-pbmc-types.png"><img src="../images/seurat-pbmc-types.png" width="1040" height="1064" alt="Same UMAP by eight PBMC3k cell types. Megakaryocytes form a group at the upper left. CD4 T, CD8 T and NK cells share neighborhoods on the left."></a>
+</div>
+
+Select a panel to enlarge it. For example, the small island near the upper left contains both `g1` and `g2`. In the second panel these cells share the megakaryocyte annotation. The example demonstrates how to read the plots. Assessing batch correction requires genuine technical batches.
+
+### Compute the layout once
 
 Use distinct graph and UMAP names so you can compare with previous results. Both [FindNeighbors](https://satijalab.org/seurat/reference/findneighbors) and [RunUMAP](https://satijalab.org/seurat/reference/runumap) take the new reduction directly.
 
@@ -108,14 +121,29 @@ pbmc <- RunUMAP(
     reduction.name = "concord.umap", reduction.key = "cUMAP_",
     seed.use = 0, verbose = FALSE
 )
-DimPlot(pbmc, reduction = "concord.umap", group.by = "groups",
-        cols = c("#444ACB", "#008779"), pt.size = 3)
 ```
 
-<figure markdown>
-![Seurat UMAP of 80 PBMCs colored by the two example groups, with both colors appearing in several neighborhoods](images/seurat-pbmc.png){ width="600" }
-<figcaption>Output from the bundled R example. The colors illustrate how to pass metadata through the workflow. This small example checks the software and cannot establish batch correction quality.</figcaption>
-</figure>
+### Match cell types by barcode { #cell-types }
+
+`pbmc_small` includes cluster IDs but no cell-type names. We matched its barcodes to the `louvain` labels in `scanpy.datasets.pbmc3k_processed()`, the same [PBMC3k reference](notebooks/pbmc_tutorial.ipynb) used in the Python example. All 80 barcodes and the counts for all 230 shared genes matched the raw data. These cluster annotations come from expression and provide a visual reference only.
+
+The example ZIP includes `pbmc_small_cell_types.csv`. Read it from the extracted folder. Match by barcode and add the labels to a plotting copy so that `pbmc` keeps its original metadata.
+
+```r
+labels <- read.csv("pbmc_small_cell_types.csv", row.names = "barcode",
+                   stringsAsFactors = FALSE)
+stopifnot(setequal(rownames(labels), colnames(pbmc)),
+          !anyNA(labels$cell_type), all(nzchar(labels$cell_type)))
+annotated <- pbmc
+annotated$cell_type <- labels[colnames(pbmc), "cell_type"]
+table(annotated$cell_type, annotated$groups)
+
+by_batch <- DimPlot(annotated, reduction = "concord.umap", group.by = "groups")
+by_type <- DimPlot(annotated, reduction = "concord.umap", group.by = "cell_type")
+patchwork::wrap_plots(by_batch, by_type, ncol = 2)
+```
+
+The downloadable `example.R` sets the colors, titles and legend layout shown above. Print `pbmc_plot` or `cell_type_plot` for a larger view in R. Use the bundled lookup table only with `pbmc_small`. Barcodes can repeat across experiments.
 
 For optional clustering, use `pbmc <- FindClusters(pbmc, graph.name = "concord_snn")`. This updates active cluster identities. To keep the current object, assign the clustered result to a new variable.
 
@@ -135,6 +163,15 @@ obj <- RunCONCORD(obj, assay = "RNA", batch = "library_id")
 z <- Embeddings(obj, "concord")
 stopifnot(identical(rownames(z), colnames(obj)), all(is.finite(z)))
 obj[["concord"]]@misc$training
+```
+
+If your object already has annotations, use your own column names in `group.by`. Create the layout from your fitted reduction and color it twice without refitting.
+
+```r
+obj <- RunUMAP(obj, reduction = "concord", dims = seq_len(ncol(z)),
+               reduction.name = "concord.umap", reduction.key = "cUMAP_")
+DimPlot(obj, reduction = "concord.umap", group.by = "library_id")
+DimPlot(obj, reduction = "concord.umap", group.by = "cell_type")
 ```
 
 - **Features.** By default the script uses `VariableFeatures(obj[["RNA"]])`. Supply `features = genes` to use an ordered character vector. The script uses normalized values as given. It does no further gene ranking or normalization.

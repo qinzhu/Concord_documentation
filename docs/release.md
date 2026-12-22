@@ -1,13 +1,13 @@
 # CONCORD release notes
 
-## v1.1.1 preview · R support and AI skills { #v111 }
+## v1.1.1 preview · R support and the CONCORD skill { #v111 }
 
-This patch adds the [Seurat 5 interface](seurat.md) and two [AI skills](assistant.md) to the distribution. The encoder, training code and default 15 epochs are unchanged from v1.1.0.
+This patch adds the [Seurat 5 interface](seurat.md) and a [single AI skill](assistant.md) to the distribution. The encoder, training code and default 15 epochs are unchanged from v1.1.0.
 
-- **R and Seurat.** Use `RunCONCORD()` to add a reduction to a Seurat object. The [R example](downloads/CONCORD-Seurat.zip) includes the comparison with a direct Python fit.
-- **AI workflows.** Use [Quickstart](downloads/concord-quickstart.zip) for installation and examples, or [Process a dataset](downloads/concord-process-dataset.zip) to inspect AnnData counts, fit a model, evaluate neighborhoods and project new cells.
+- **R and Seurat.** Use `RunCONCORD()` to add a reduction to a Seurat object. The [R example](downloads/CONCORD-Seurat.zip) colors the same UMAP by example batch and by eight PBMC3k reference cell types. It includes a comparison with a direct Python fit.
+- **AI workflows.** [Download the CONCORD skill](downloads/concord.zip) once. Use `$concord` to install the package, run Python and R examples, inspect counts, fit your data, check neighborhoods or project new cells.
 
-The downloads work with the current PyPI release, v1.1.0. In a virtual environment with the [v1.1.1 preview](https://github.com/Gartner-Lab/Concord/tree/441a7d25c0468042a50d7439913840e1ac67a9c9), the same files are also available under `share/concord-sc/`. The [CPU benchmark](#cpu-benchmark) below compares the measured v1.1.0 and v1.0.13 installations.
+The downloads work with the current PyPI release, v1.1.0. In a virtual environment with the [v1.1.1 preview](https://github.com/Gartner-Lab/Concord/tree/c1cfd1b273bb4319a79d4b18ce018f17bf9c3617), the same files are also available under `share/concord-sc/`. The [CPU benchmark](#cpu-benchmark) below compares the measured v1.1.0 and v1.0.13 installations.
 
 ## v1.1.0 · AI-assisted acceleration
 

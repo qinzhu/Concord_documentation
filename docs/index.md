@@ -9,7 +9,7 @@ hide:
 <div class="cc-start">
 <section class="cc-hero" aria-labelledby="welcome">
 <div class="cc-intro">
-<a class="cc-tag" href="release/#v111"><strong>v1.1.1 preview</strong> R and AI skills <span aria-hidden="true">→</span></a>
+<a class="cc-tag" href="release/#v111"><strong>v1.1.1 preview</strong> R support and one AI skill <span aria-hidden="true">→</span></a>
 <h1 id="welcome">Map cell states<br><em>across datasets.</em></h1>
 <p>CONCORD brings single-cell experiments into a shared space. Work in Python with AnnData or try our new <a href="seurat/">R support for Seurat</a>.</p>
 <div class="cc-actions">
@@ -47,7 +47,7 @@ python -m concord.demo</code></pre></div>
 </div>
 <div class="cc-method" id="ai">
 <div class="cc-snippet"><div class="cc-bar"><span>Prompt</span><button data-copy="agent-code">Copy prompt</button></div><pre><code id="agent-code">Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use the supplied checkout or wheel, or the exact PyPI version if available. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.</code></pre></div>
-<p>Paste in a coding assistant with local terminal access. <a href="downloads/concord-quickstart.zip" download>Download the skill</a> or <a href="assistant/">see instructions</a>.</p>
+<p>Paste in a coding assistant with local terminal access. <a href="downloads/concord.zip" download>Download the skill</a> or <a href="assistant/">see instructions</a>.</p>
 </div>
 <div class="cc-method" id="python">
 <div class="cc-snippet"><div class="cc-bar"><span>Python</span><button data-copy="python-code">Copy Python</button></div><pre><code id="python-code">from concord.demo import run_demo
@@ -68,7 +68,7 @@ pbmc &lt;- RunCONCORD(
 )
 dim(Embeddings(pbmc, "concord"))
 # 80 16</code></pre></div>
-<p>First <a href="seurat/#setup">set up Python and Seurat</a> and <a href="downloads/CONCORD-Seurat.zip" download>unzip the example</a>. Run this in R from that folder, then <a href="seurat/#plot">plot the result</a>.</p>
+<p>First <a href="seurat/#setup">set up Python and Seurat</a> and <a href="downloads/CONCORD-Seurat.zip" download>unzip the example</a>. <code>groups</code> illustrates batch sampling. Run <code>source("example.R")</code> for the <a href="seurat/#plot">UMAP by batch and cell type</a>.</p>
 </div>
 <div role="status" id="cc-status"></div>
 </div>

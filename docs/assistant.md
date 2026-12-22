@@ -1,15 +1,15 @@
 ---
-description: Copy a CONCORD prompt, download the quickstart skill and choose parameters for AnnData and Seurat.
+description: Use one CONCORD skill for installation, Seurat, AnnData, batch choices and projection, or copy a prompt.
 ---
 
 # Run CONCORD with AI
 
-Try CONCORD on example cells or process your own AnnData file with a coding assistant. Both skills run the Python package locally. CONCORD itself requires no AI service or API key.
+One skill covers setup, examples in Python and R, and analysis of your own data. Ask `$concord` for the task you want. CONCORD runs locally and requires no AI service or API key.
 
-[Quickstart skill](downloads/concord-quickstart.zip){ .md-button .md-button--primary }
-[Dataset skill](downloads/concord-process-dataset.zip){ .md-button }
+[Download the CONCORD skill](downloads/concord.zip){ .md-button .md-button--primary }
+[Installation instructions](#skill){ .md-button }
 
-Choose [Quickstart](#skill) for installation, a synthetic example or Seurat. Choose [Process a dataset](#dataset) for an existing `.h5ad` file. Both work with [CONCORD 1.1.0](quickstart.md) and the [v1.1.1 preview](release.md#v111). See the [API guide for assistants](downloads/concord-api.txt).
+The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). It works with [CONCORD 1.1.0](quickstart.md) and the [v1.1.1 preview](release.md#v111). [Start with your own dataset →](#dataset)
 
 ## Copy an example prompt { #prompts }
 
@@ -28,7 +28,7 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 === "R / Seurat"
 
     ```text
-    Run the CONCORD Seurat 5 example locally using only Seurat's built-in pbmc_small object. Use the tutorial and example ZIP at https://qinzhu.github.io/Concord_documentation/seurat/ and a Python 3.12 environment with CPU PyTorch and concord-sc==1.1.0. Set CONCORD_PYTHON to that environment's interpreter and run example.R in the extracted folder. Verify 80 cells by 16 dimensions in the original barcode order and unchanged metadata. Show the Seurat UMAP, report versions and explain what batch = "groups" does.
+    Run the CONCORD Seurat 5 example with pbmc_small. Use assets/seurat in the CONCORD skill or get the example ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.0. Run example.R in the extracted folder. Check the 80 × 16 embedding, barcode order and original metadata. Show the same UMAP by example batch and PBMC3k cell type. Explain where each label came from and which one the sampler used.
     ```
 
     [Read the R tutorial](seurat.md) · [Download the example ZIP](downloads/CONCORD-Seurat.zip)
@@ -43,34 +43,32 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 
 </div>
 
-## Install the quickstart skill { #skill }
+## Install the CONCORD skill { #skill }
 
-**CONCORD Quickstart** bundles setup instructions, Python and R checks, and a concise reference for choosing parameters. The installation prompts use the published version.
-
-1. [Download the skill ZIP](downloads/concord-quickstart.zip) and unzip it.
-2. For Codex, put the `concord-quickstart` folder in your project's `.agents/skills/` directory. If the checkout already contains the updated skill, use that copy. Other assistants can read `SKILL.md` and `references/api.md` directly.
-3. Start a session in that project and ask for one of the workflows below. The assistant still needs access to the Python package and, for R, the [separate Seurat example](downloads/CONCORD-Seurat.zip).
+1. [Download the ZIP](downloads/concord.zip) and extract the `concord` folder. Keep `SKILL.md`, `references/`, `scripts/`, `agents/` and `assets/` together.
+2. For Codex, place the folder at `.agents/skills/concord/` in your project. If your checkout already has the skill, use it there. Other assistants can read `SKILL.md` directly.
+3. Start a session in that project and ask for a task. The assistant needs access to Python and, for the Seurat example, R. The skill can guide installation.
 
 ```text
-Use $concord-quickstart to run the offline Python demo and show the reload check.
+Use $concord to run the offline Python demo and show the reload check.
 ```
 
 ```text
-Use $concord-quickstart to run the Seurat example and show the UMAP in R.
+Use $concord to run the Seurat example and show the UMAP by batch and cell type.
 ```
+
+If you installed an earlier quickstart or dataset skill, switch to `$concord`. Both previous download links now deliver this same folder.
 
 ## Process your own dataset { #dataset }
 
-The **concord-process-dataset** skill includes three commands for inspection, fitting and projection. It also includes guides to batch choice, parameter settings and large datasets. Start by inspecting your file before deciding how to fit it.
+Use the same skill to inspect a local `.h5ad` file, choose settings, fit CONCORD and project new cells. The scripts require PyTorch, `concord-sc` 1.1.0 or 1.1.1 and AnnData 0.11 or newer. Check what your assistant can access and keep private identifiers and credentials out of prompts.
 
-1. [Download and unzip the dataset skill](downloads/concord-process-dataset.zip). Keep the scripts and references together. For Codex, place the folder under your project's `.agents/skills/` directory. Other assistants can read its `SKILL.md` directly.
-2. Use an environment with `concord-sc` 1.1.0 or 1.1.1, PyTorch and AnnData 0.11 or newer. Start a session in your project. Replace `cells.h5ad` with the path to your local file.
-3. Ask the assistant to explain the input and design before training. Check what files your assistant can access. Avoid including private data, identifiers or credentials in prompts.
+Start with inspection. Replace `cells.h5ad` with the path to your file.
 
 <div class="cc-prompts" markdown>
 
 ```text
-Use $concord-process-dataset to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts, flag technical groups confounded with biology, estimate memory, and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
+Use $concord to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts, flag technical groups confounded with biology, estimate memory, and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
 ```
 
 </div>
@@ -80,7 +78,7 @@ After reviewing the proposed settings, ask for a fit. Substitute the correct lay
 <div class="cc-prompts" markdown>
 
 ```text
-Use $concord-process-dataset to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
+Use $concord to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
 ```
 
 </div>
@@ -122,7 +120,7 @@ Start with the input format and the scientific question. Supply dimensions, the 
 | How long and how wide? | `n_epochs=15`, `latent_dim=100` | `n.epochs = 15`, `latent.dim = 100` |
 | Where are the coordinates? | `adata.obsm["Concord"]` | `Embeddings(obj, "concord")` |
 
-**Expression scale.** For Seurat v3 gene ranking in Python, start with counts. Normalize across the full gene set and log-transform once. The dataset skill requests up to 3,000 genes, or half the eligible genes below 6,000, and uses the median library size. To follow the PBMC3k tutorial, set `--n-features 2000 --target-sum 10000`. The R script uses normalized Seurat layers directly.
+**Expression scale.** For Seurat v3 gene ranking in Python, start with counts. Normalize across the full gene set and log-transform once. The AnnData workflow requests up to 3,000 genes, or half the eligible genes below 6,000, and uses the median library size. To follow the PBMC3k tutorial, set `--n-features 2000 --target-sum 10000`. The R script uses normalized Seurat layers directly.
 
 **Batches.** Use a complete technical batch field when appropriate. Omit the field for pooled training. Under default sampling, fewer than four distinct cells cannot form a minibatch. A pooled retry for [gene selection](api/utils.md#selecting-features) leaves the training sampler unchanged.
 
@@ -140,6 +138,6 @@ Start with the input format and the scientific question. Supply dimensions, the 
 
 ![Two principal components of the 576 simulated cells, colored by their three generated groups](images/demo.png){width="570"}
 
-**R demo** · Check that `Embeddings(pbmc, "concord")` has 80 rows and 16 columns and that its barcodes match the original object. The [Seurat UMAP](seurat.md#plot) uses these coordinates. The R preview fits an embedding without saving a model checkpoint.
+**R demo** · Check that `Embeddings(pbmc, "concord")` has 80 rows and 16 columns and that its barcodes match the original object. The [two Seurat panels](seurat.md#plot) color a single UMAP by demonstration batch and by reference cell type. The R preview fits an embedding without saving a model checkpoint.
 
 **Public PBMC3k** · For a larger example, ask for `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two files. The [walkthrough](notebooks/pbmc_tutorial.ipynb) explains the 2,638-cell fit. These checks verify the software. Assess biological signal and batch mixing separately on your dataset.

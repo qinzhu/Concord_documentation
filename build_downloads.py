@@ -9,19 +9,24 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 DOCS = Path(__file__).resolve().parent / "docs"
 CONCORD = DOCS.parents[1] / "Concord"
-SKILL = CONCORD / ".agents/skills/concord-quickstart"
-DATASET = CONCORD / ".agents/skills/concord-process-dataset"
+SKILL = CONCORD / ".agents/skills/concord"
 R = CONCORD / "integrations/seurat"
+R_FILES = [
+    "RunCONCORD.R", "example.R", "README.md", "validate.R", "compare_python.py",
+    "pbmc_small_cell_types.csv",
+]
 
 
-def archive(folder, files, prefix=""):
+def archive(folder, files, prefix="", assets=None):
     buffer = BytesIO()
     with ZipFile(buffer, "w") as output:
-        for name in files:
+        sources = {name: folder / name for name in files}
+        sources.update(assets or {})
+        for name, source in sources.items():
             entry = ZipInfo(prefix + name)
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
-            output.writestr(entry, (folder / name).read_bytes(), compress_type=ZIP_DEFLATED)
+            output.writestr(entry, source.read_bytes(), compress_type=ZIP_DEFLATED)
     return buffer.getvalue()
 
 
@@ -51,20 +56,20 @@ def api_reference():
 
 
 def downloads():
+    skill = archive(SKILL, [
+        "SKILL.md", "agents/openai.yaml", "references/api.md",
+        "references/examples.md", "references/dataset.md", "references/api-recipes.md",
+        "references/choosing-the-batch.md", "references/large-datasets.md",
+        "scripts/dataset_io.py", "scripts/inspect_input.py",
+        "scripts/run_concord.py", "scripts/project_cells.py",
+    ], prefix="concord/", assets={f"assets/seurat/{f}": R / f for f in R_FILES})
     return {
-        "CONCORD-Seurat.zip": archive(R, [
-            "RunCONCORD.R", "example.R", "README.md", "validate.R", "compare_python.py",
-        ]),
+        "CONCORD-Seurat.zip": archive(R, R_FILES),
         "RunCONCORD.R": (R / "RunCONCORD.R").read_bytes(),
-        "concord-quickstart.zip": archive(SKILL, [
-            "SKILL.md", "agents/openai.yaml", "references/api.md",
-        ], prefix=SKILL.name + "/"),
-        "concord-process-dataset.zip": archive(DATASET, [
-            "SKILL.md", "agents/openai.yaml", "references/api-recipes.md",
-            "references/choosing-the-batch.md", "references/large-datasets.md",
-            "scripts/dataset_io.py", "scripts/inspect_input.py",
-            "scripts/run_concord.py", "scripts/project_cells.py",
-        ], prefix=DATASET.name + "/"),
+        "concord.zip": skill,
+        # Preserve old links while maintaining only one skill and entry point.
+        "concord-quickstart.zip": skill,
+        "concord-process-dataset.zip": skill,
         "concord-api.txt": (SKILL / "references/api.md").read_bytes(),
         "concord-parameters.json": api_reference(),
     }
