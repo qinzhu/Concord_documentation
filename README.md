@@ -24,13 +24,17 @@ Edit the R example in `../Concord/integrations/seurat/` and the skill in `../Con
 
 Test the extracted skill with `python ../Concord/tests/check_dataset_skill.py /path/to/concord/scripts` using the target package version.
 
-Before deployment, extract the Seurat ZIP into an empty directory, point `CONCORD_PYTHON` at the target environment and run `Rscript --vanilla validate.R` there. Recreate the tutorial panels from the extracted R folder, then copy both images into `docs/images/`. The standalone ZIP and skill bundle use the same R files and reference labels.
+Before deployment, extract the Seurat ZIP into an empty directory, set `CONCORD_PYTHON` and run `Rscript --vanilla validate.R` for the offline smoke test. Run the full example from the same folder with the public Scanpy files available. Verify matching cell and gene order, the two 2,638 × 100 embeddings, 15 epochs and both neighborhood metrics. Recreate the five panels below and copy them to `docs/images/`.
 
 ```r
 source("example.R")
-ggplot2::ggsave("seurat-pbmc.png", pbmc_plot, width = 5.2, height = 4.4, dpi = 200, bg = "white")
-ggplot2::ggsave("seurat-pbmc-types.png", cell_type_plot, width = 5.2, height = 5.32, dpi = 200, bg = "white")
+for (k in c("original_plot", "before_batch", "after_batch", "before_type", "after_type")) {
+    ggplot2::ggsave(paste0("pbmc3k-", k, ".png"), plot = get(k), width = 5.2,
+                    height = if (grepl("batch", k)) 4.4 else 5.32, dpi = 180, bg = "white")
+}
 ```
+
+After rerunning the Python notebook, copy `pbmc_example/simulated_batches.png` to `docs/images/pbmc3k-python-batches.png` for the full-size link. The simulation in `integrations/seurat/prepare_pbmc3k.py` must match the function in `pbmc_tutorial.ipynb`. The Seurat ZIP and CONCORD skill contain the same example files.
 
 ## Maintain the tutorials
 

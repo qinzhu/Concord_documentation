@@ -13,7 +13,7 @@ SKILL = CONCORD / ".agents/skills/concord"
 R = CONCORD / "integrations/seurat"
 R_FILES = [
     "RunCONCORD.R", "example.R", "README.md", "validate.R", "compare_python.py",
-    "pbmc_small_cell_types.csv",
+    "pbmc3k.R", "prepare_pbmc3k.py", "smoke_test.R", "pbmc_small_cell_types.csv",
 ]
 
 

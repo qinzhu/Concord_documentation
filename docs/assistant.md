@@ -28,7 +28,7 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 === "R / Seurat"
 
     ```text
-    Run the CONCORD Seurat 5 example with pbmc_small. Use assets/seurat in the CONCORD skill or get the example ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.0. Run example.R in the extracted folder. Check the 80 × 16 embedding, barcode order and original metadata. Show the same UMAP by example batch and PBMC3k cell type. Explain where each label came from and which one the sampler used.
+    Run the two-fit CONCORD PBMC3k tutorial in Seurat 5. Use assets/seurat in the CONCORD skill or get the ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.0. Run example.R with the public Scanpy data. Verify both 2,638 × 100 embeddings, barcode order and metadata. Show the original sample and the simulated PCA and CONCORD panels. Compare mixing within cell types with label preservation. Explain which effect was simulated.
     ```
 
     [Read the R tutorial](seurat.md) · [Download the example ZIP](downloads/CONCORD-Seurat.zip)
@@ -54,7 +54,7 @@ Use $concord to run the offline Python demo and show the reload check.
 ```
 
 ```text
-Use $concord to run the Seurat example and show the UMAP by batch and cell type.
+Use $concord to run PBMC3k in Seurat, first on one sample and then with simulated batches. Show the plots and explain the scores.
 ```
 
 If you installed an earlier quickstart or dataset skill, switch to `$concord`. Both previous download links now deliver this same folder.
@@ -138,6 +138,6 @@ Start with the input format and the scientific question. Supply dimensions, the 
 
 ![Two principal components of the 576 simulated cells, colored by their three generated groups](images/demo.png){width="570"}
 
-**R demo** · Check that `Embeddings(pbmc, "concord")` has 80 rows and 16 columns and that its barcodes match the original object. The [two Seurat panels](seurat.md#plot) color a single UMAP by demonstration batch and by reference cell type. The R preview fits an embedding without saving a model checkpoint.
+**R demo** · Check for 2,638 rows and 100 coordinates in both `pbmc` and `sim`. Compare the [batch and cell-type views](seurat.md#plot) and `scores`. The second fit uses simulated batches. For a quick offline setup check, ask for `smoke_test.R` on 80 cells.
 
-**Public PBMC3k** · For a larger example, ask for `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two files. The [walkthrough](notebooks/pbmc_tutorial.ipynb) explains the 2,638-cell fit. These checks verify the software. Assess biological signal and batch mixing separately on your dataset.
+**Public PBMC3k** · For a larger example, ask for `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two files. The CLI runs the single-sample fit. For both runs, ask for the [Python notebook](notebooks/pbmc_tutorial.ipynb) and its simulated batch comparison. These checks verify the software. Assess biological signal and batch mixing separately on your dataset.

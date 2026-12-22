@@ -32,7 +32,7 @@ hide:
 <section class="cc-first" id="demo" aria-labelledby="start-title">
 <div class="cc-path">
 <h2 id="start-title">Run your first example</h2>
-<p>Try a simulated dataset in Python or use 80 blood cells bundled with Seurat in R. Both examples run on a CPU.</p>
+<p>Try a simulated dataset in Python or explore PBMC3k in R. Both examples run on a CPU.</p>
 <div class="cc-picker" role="group" aria-label="Choose how to run CONCORD">
 <button aria-pressed="true" data-option="terminal" aria-controls="terminal">Terminal</button><button aria-pressed="false" data-option="python" aria-controls="python">Python</button><button aria-pressed="false" data-option="r-seurat" aria-controls="r-seurat">R / Seurat</button><button aria-pressed="false" data-option="ai" aria-controls="ai">AI assistant</button>
 </div>
@@ -57,18 +57,16 @@ print(result["embedding_shape"])  # [576, 100]</code></pre></div>
 <p>After <a href="quickstart/#installation">installing 1.1.0</a>, run this in a notebook or Python session. Use a fresh output directory.</p>
 </div>
 <div class="cc-method" id="r-seurat">
-<div class="cc-snippet"><div class="cc-bar"><span>R / Seurat 5</span><button data-copy="r-code">Copy R code</button></div><pre><code id="r-code">library(Seurat)
-source("RunCONCORD.R")
-data("pbmc_small",
-     package = "SeuratObject")
-pbmc &lt;- RunCONCORD(
-  pbmc_small, batch = "groups",
-  n.epochs = 5, latent.dim = 16,
-  batch.size = 32
-)
+<div class="cc-snippet"><div class="cc-bar"><span>R / Seurat 5</span><button data-copy="r-code">Copy R code</button></div><pre><code id="r-code"># In the extracted R folder
+source("example.R")
+
+# Original sample
 dim(Embeddings(pbmc, "concord"))
-# 80 16</code></pre></div>
-<p>First <a href="seurat/#setup">set up Python and Seurat</a> and <a href="downloads/CONCORD-Seurat.zip" download>unzip the example</a>. <code>groups</code> illustrates batch sampling. Run <code>source("example.R")</code> for the <a href="seurat/#plot">UMAP by batch and cell type</a>.</p>
+# Simulated batches
+dim(Embeddings(sim, "concord"))
+# Both return 2638 × 100
+print(round(100 * scores, 2))</code></pre></div>
+<p>First <a href="seurat/#setup">set up Python and Seurat</a> and <a href="downloads/CONCORD-Seurat.zip" download>unzip the example</a>. The first run downloads public PBMC3k data. Compare <a href="seurat/#plot">batch and cell type</a> or use <code>source("smoke_test.R")</code> offline.</p>
 </div>
 <div role="status" id="cc-status"></div>
 </div>
@@ -76,7 +74,7 @@ dim(Embeddings(pbmc, "concord"))
 <section class="cc-learn" aria-labelledby="next-title">
 <h2 id="next-title">Explore scRNA-seq datasets</h2>
 <div class="cc-cards">
-<a href="notebooks/pbmc_tutorial/"><span>01 &nbsp; / &nbsp; Human blood</span><h3>PBMC3k ↗</h3><p>Start with raw counts, train an encoder and explore eight cell populations.</p></a>
+<a href="notebooks/pbmc_tutorial/"><span>01 &nbsp; / &nbsp; Human blood</span><h3>PBMC3k ↗</h3><p>Fit one sample, then integrate two simulated batches and check cell types.</p></a>
 <a href="notebooks/tutorial_celegans/"><span>02 &nbsp; / &nbsp; Embryogenesis</span><h3>C. elegans ↗</h3><p>Integrate batches and compare cell type with recorded embryo time.</p></a>
 <a href="notebooks/concord_Huycke/"><span>03 &nbsp; / &nbsp; Mouse intestine</span><h3>Intestine development ↗</h3><p>Combine sequencing lanes and explore mesenchymal subtypes.</p></a>
 </div>

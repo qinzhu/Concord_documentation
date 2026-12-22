@@ -1,6 +1,6 @@
 # Install and run CONCORD
 
-CONCORD now supports **R and Seurat 5** through the downloadable [RunCONCORD() interface](seurat.md). Start with the [R tutorial](seurat.md#setup) to keep your Seurat object and run a bundled PBMC example.
+CONCORD now supports **R and Seurat 5** through the downloadable [RunCONCORD() interface](seurat.md). Start with the [R tutorial](seurat.md#setup) to keep your Seurat object and fit PBMC3k with and without a simulated technical effect. The [Python notebook](notebooks/pbmc_tutorial.ipynb) follows the same two runs.
 
 For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or download the CONCORD skill](assistant.md). The skill and the R interface work with the current PyPI release. The [v1.1.1 preview](release.md#v111) also bundles these files in the wheel.
 
@@ -95,4 +95,4 @@ For real data, prepare the reference and query with the same preprocessing. Give
 - For very sparse, preprocessed float32 CSR or CSC in memory, try `compact_masks=True` with CPU HCL, zero workers, no kNN sampling, no covariates, no importance mask and no auxiliary heads. Keep preloading and chunking off. Each view still uses a dense projection.
 - `chunked=True` samples within chunks. Chunk size can change the batches and the number of optimizer and scheduler steps. Feature selection, metadata and the complete output embedding can still require considerable RAM.
 
-Continue with the [PBMC3k walkthrough](notebooks/pbmc_tutorial.ipynb), the [C. elegans integration tutorial](notebooks/tutorial_celegans.ipynb) or the [advanced projection tutorial](notebooks/fit_and_project.ipynb).
+Continue with the [two-run PBMC3k walkthrough](notebooks/pbmc_tutorial.ipynb), the [C. elegans integration tutorial](notebooks/tutorial_celegans.ipynb) or the [advanced projection tutorial](notebooks/fit_and_project.ipynb).
