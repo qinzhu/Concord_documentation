@@ -4,12 +4,14 @@ description: Copy a CONCORD prompt, download the quickstart skill and choose par
 
 # Run CONCORD with AI
 
-Use a coding assistant with local terminal access to try CONCORD, check an installation or choose settings. The examples use generated cells or data bundled with Seurat. CONCORD itself runs locally without an AI service or API key.
+Try CONCORD on example cells or process your own AnnData file with a coding assistant. Both skills run the Python package locally. CONCORD itself requires no AI service or API key.
 
-[Download the skill](downloads/concord-quickstart.zip){ .md-button .md-button--primary }
-[API guide for assistants](downloads/concord-api.txt){ .md-button }
+[Quickstart skill](downloads/concord-quickstart.zip){ .md-button .md-button--primary }
+[Dataset skill](downloads/concord-process-dataset.zip){ .md-button }
 
-## Copy a prompt { #prompts }
+Choose [Quickstart](#skill) for installation, a synthetic example or Seurat. Choose [Process a dataset](#dataset) for an existing `.h5ad` file. Both use [CONCORD 1.1.0](quickstart.md) and the [API guide for assistants](downloads/concord-api.txt).
+
+## Copy an example prompt { #prompts }
 
 Choose a task and copy the prompt into your assistant. The third option asks for a plan without running a fit.
 
@@ -41,8 +43,6 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 
 </div>
 
-Keep private matrices, identifiers and credentials out of prompts. Check your assistant's file access and data handling before giving it access to a research directory.
-
 ## Install the quickstart skill { #skill }
 
 **CONCORD Quickstart** bundles setup instructions, Python and R checks, and a concise reference for choosing parameters. It targets `concord-sc==1.1.0`.
@@ -59,6 +59,56 @@ Use $concord-quickstart to run the offline Python demo and show the reload check
 Use $concord-quickstart to run the Seurat example and show the UMAP in R.
 ```
 
+## Process your own dataset { #dataset }
+
+The **concord-process-dataset** skill includes three commands for inspection, fitting and projection. It also includes guides to batch choice, parameter settings and large datasets. Start by inspecting your file before deciding how to fit it.
+
+1. [Download and unzip the dataset skill](downloads/concord-process-dataset.zip). Keep the scripts and references together. For Codex, place the folder under your project's `.agents/skills/` directory. Other assistants can read its `SKILL.md` directly.
+2. Use an environment with `concord-sc==1.1.0`, PyTorch and AnnData 0.11 or newer. Start a session in your project. Replace `cells.h5ad` with the path to your local file.
+3. Ask the assistant to explain the input and design before training. Check what files your assistant can access. Avoid including private data, identifiers or credentials in prompts.
+
+<div class="cc-prompts" markdown>
+
+```text
+Use $concord-process-dataset to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts, flag technical groups confounded with biology, estimate memory, and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
+```
+
+</div>
+
+After reviewing the proposed settings, ask for a fit. Substitute the correct layer and metadata names. Omit the batch field if the data come from one sample.
+
+<div class="cc-prompts" markdown>
+
+```text
+Use $concord-process-dataset to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
+```
+
+</div>
+
+### Run the same workflow from a terminal
+
+Run from the extracted skill directory. Supply full paths to your files if they live elsewhere. Each output directory must be new.
+
+```sh
+python scripts/inspect_input.py cells.h5ad --json inspect.json
+python scripts/run_concord.py --input cells.h5ad --counts counts \
+  --batch-key library --color-by cell_type --device cpu \
+  --keep-input --output baseline
+```
+
+Open `run.json` for the number of selected genes, training history, optimizer steps, mixing checks and warnings. The script saves coordinates to `embedding.h5ad` under `obsm["X_concord"]`. This lightweight file includes the requested annotations and omits expression values. Keep the original input, `features.txt`, `run.json` and `model/` for reproducibility.
+
+For a trusted fit, project a query containing the fitted genes with the same count scale. The script uses the checkpoint ID, ordered genes and normalization target from the run. Missing fitted genes stop projection by default.
+
+```sh
+python scripts/project_cells.py --run baseline --input query.h5ad \
+  --counts counts --output projected
+```
+
+**Why 15 epochs?** This matches the Python default. Small datasets can benefit from longer fits, but cell count alone cannot determine training length. If technical separation remains within shared cell types, compare a longer fit across the same seeds and check rare populations and continuous structure. Use the observed update counts. The sampler allocates batches by domain and removes duplicate cells.
+
+**Scope.** The scripts were checked on CPU with small simulations and a PBMC3k fit. Fitting and projection load the chosen count matrix into RAM. See [loader choices](quickstart.md#choosing-a-loader) for disk-backed data. GPU and cluster execution remain unverified for this preview.
+
 ## Choose parameters { #parameters }
 
 Start with the input format and the scientific question. Supply dimensions, the expression scale and batch sizes before asking an assistant to tune a fit.
@@ -72,7 +122,7 @@ Start with the input format and the scientific question. Supply dimensions, the 
 | How long and how wide? | `n_epochs=15`, `latent_dim=100` | `n.epochs = 15`, `latent.dim = 100` |
 | Where are the coordinates? | `adata.obsm["Concord"]` | `Embeddings(obj, "concord")` |
 
-**Expression scale.** For Seurat v3 gene ranking in Python, start with counts. Normalize across the full gene set and log-transform once. The R script uses normalized Seurat layers directly.
+**Expression scale.** For Seurat v3 gene ranking in Python, start with counts. Normalize across the full gene set and log-transform once. The dataset skill requests up to 3,000 genes, or half the eligible genes below 6,000, and uses the median library size. To follow the PBMC3k tutorial, set `--n-features 2000 --target-sum 10000`. The R script uses normalized Seurat layers directly.
 
 **Batches.** Use a complete technical batch field when appropriate. Omit the field for pooled training. Under default sampling, fewer than four distinct cells cannot form a minibatch. A pooled retry for [gene selection](api/utils.md#selecting-features) leaves the training sampler unchanged.
 

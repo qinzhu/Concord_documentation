@@ -20,7 +20,9 @@ Open [the local preview](http://127.0.0.1:8000/) and stop the server with Ctrl+C
 
 ## Maintain R and AI downloads
 
-Edit the R example in `../Concord/integrations/seurat/` and the skill in `../Concord/.agents/skills/concord-quickstart/`. Run `python build_downloads.py` to refresh both ZIP files, the standalone R script, the plain-text parameter guide and the JSON constructor reference. Commit the refreshed files under `docs/downloads/`. The checks compare the downloads against these sources. Keep the sibling checkout at the revision matching the site.
+Edit the R example in `../Concord/integrations/seurat/` and both skills in `../Concord/.agents/skills/`. Run `python build_downloads.py` to refresh the three ZIP files, the standalone R script, the plain-text parameter guide and the JSON constructor reference. Commit the refreshed files under `docs/downloads/`. The checks compare the downloads against these sources. Keep the sibling checkout at the revision matching the site.
+
+Test the extracted dataset skill with `python ../Concord/tests/check_dataset_skill.py /path/to/concord-process-dataset/scripts` using the target package version.
 
 Before deployment, extract the Seurat ZIP into an empty directory, point `CONCORD_PYTHON` at the target environment and run `Rscript --vanilla validate.R` there. Recreate the tutorial figure with `source("example.R")` and `ggplot2::ggsave("seurat-pbmc.png", pbmc_plot, width = 6, height = 3.9, dpi = 200, bg = "white")`.
 

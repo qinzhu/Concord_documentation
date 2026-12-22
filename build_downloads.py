@@ -10,6 +10,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 DOCS = Path(__file__).resolve().parent / "docs"
 CONCORD = DOCS.parents[1] / "Concord"
 SKILL = CONCORD / ".agents/skills/concord-quickstart"
+DATASET = CONCORD / ".agents/skills/concord-process-dataset"
 R = CONCORD / "integrations/seurat"
 
 
@@ -58,6 +59,12 @@ def downloads():
         "concord-quickstart.zip": archive(SKILL, [
             "SKILL.md", "agents/openai.yaml", "references/api.md",
         ], prefix=SKILL.name + "/"),
+        "concord-process-dataset.zip": archive(DATASET, [
+            "SKILL.md", "agents/openai.yaml", "references/api-recipes.md",
+            "references/choosing-the-batch.md", "references/large-datasets.md",
+            "scripts/dataset_io.py", "scripts/inspect_input.py",
+            "scripts/run_concord.py", "scripts/project_cells.py",
+        ], prefix=DATASET.name + "/"),
         "concord-api.txt": (SKILL / "references/api.md").read_bytes(),
         "concord-parameters.json": api_reference(),
     }
