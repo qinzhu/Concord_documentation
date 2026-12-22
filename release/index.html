@@ -100,7 +100,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#concord-110" class="md-skip">
+        <a href="#concord-release-notes" class="md-skip">
           Skip to content
         </a>
       
@@ -1217,9 +1217,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ai-assisted-acceleration" class="md-nav__link">
+  <a href="#v111" class="md-nav__link">
     <span class="md-ellipsis">
-      AI-assisted acceleration
+      v1.1.1 preview · R support and AI skills
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v110-ai-assisted-acceleration" class="md-nav__link">
+    <span class="md-ellipsis">
+      v1.1.0 · AI-assisted acceleration
     </span>
   </a>
   
@@ -1381,9 +1390,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ai-assisted-acceleration" class="md-nav__link">
+  <a href="#v111" class="md-nav__link">
     <span class="md-ellipsis">
-      AI-assisted acceleration
+      v1.1.1 preview · R support and AI skills
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v110-ai-assisted-acceleration" class="md-nav__link">
+    <span class="md-ellipsis">
+      v1.1.0 · AI-assisted acceleration
     </span>
   </a>
   
@@ -1432,10 +1450,17 @@
 
 
 
-<h1 id="concord-110">CONCORD 1.1.0</h1>
+<h1 id="concord-release-notes">CONCORD release notes</h1>
+<h2 id="v111">v1.1.1 preview · R support and AI skills</h2>
+<p>This patch adds the <a href="../seurat/">Seurat 5 interface</a> and two <a href="../assistant/">AI skills</a> to the distribution. The encoder, training code and default 15 epochs are unchanged from v1.1.0.</p>
+<ul>
+<li><strong>R and Seurat.</strong> Use <code>RunCONCORD()</code> to add a reduction to a Seurat object. The <a href="../downloads/CONCORD-Seurat.zip">R example</a> includes the comparison with a direct Python fit.</li>
+<li><strong>AI workflows.</strong> Use <a href="../downloads/concord-quickstart.zip">Quickstart</a> for installation and examples, or <a href="../downloads/concord-process-dataset.zip">Process a dataset</a> to inspect AnnData counts, fit a model, evaluate neighborhoods and project new cells.</li>
+</ul>
+<p>The downloads work with the current PyPI release, v1.1.0. In a virtual environment with the <a href="https://github.com/Gartner-Lab/Concord/tree/441a7d25c0468042a50d7439913840e1ac67a9c9">v1.1.1 preview</a>, the same files are also available under <code>share/concord-sc/</code>. The <a href="#cpu-benchmark">CPU benchmark</a> below compares the measured v1.1.0 and v1.0.13 installations.</p>
+<h2 id="v110-ai-assisted-acceleration">v1.1.0 · AI-assisted acceleration</h2>
 <p><a href="https://pypi.org/project/concord-sc/1.1.0/">Install from PyPI</a> · <a href="https://github.com/Gartner-Lab/Concord/tree/v1.1.0">Tagged source</a> · <a href="../quickstart/">Quickstart</a></p>
-<h2 id="ai-assisted-acceleration">AI-assisted acceleration</h2>
-<p>In our latest update, we used AI assistance to improve CPU data loading, generate tests and review the implementation. The encoder still uses the published contrastive objective. A coding assistant is optional, and CONCORD does not send expression data to an AI service.</p>
+<p>In our v1.1.0 update, we used AI assistance to improve CPU data loading, generate tests and review the implementation. The encoder still uses the published contrastive objective. A coding assistant is optional, and CONCORD does not send expression data to an AI service.</p>
 <p>For preloaded CPU training, the loader gathers a minibatch in one operation and can reuse the full input tensor for immediate prediction. The standard masking path finds nonzero entries once for both independently masked views. The float32 CPU loss gathers negatives in the same order with fewer indexing operations.</p>
 <h2 id="cpu-benchmark">CPU benchmark</h2>
 <p>Version 1.1.0 delivered a <strong>1.50× speedup</strong>, with <strong>33.3% less elapsed time</strong> and <strong>11.8% lower peak process memory</strong> than the published 1.0.13 wheel in this benchmark. All five pairs produced byte-identical embeddings, including after reloading. The seed 0 run used more memory, and we retained it in the summary.</p>

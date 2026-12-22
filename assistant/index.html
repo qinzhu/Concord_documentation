@@ -1454,7 +1454,7 @@
 <p>Try CONCORD on example cells or process your own AnnData file with a coding assistant. Both skills run the Python package locally. CONCORD itself requires no AI service or API key.</p>
 <p><a class="md-button md-button--primary" href="../downloads/concord-quickstart.zip">Quickstart skill</a>
 <a class="md-button" href="../downloads/concord-process-dataset.zip">Dataset skill</a></p>
-<p>Choose <a href="#skill">Quickstart</a> for installation, a synthetic example or Seurat. Choose <a href="#dataset">Process a dataset</a> for an existing <code>.h5ad</code> file. Both use <a href="../quickstart/">CONCORD 1.1.0</a> and the <a href="../downloads/concord-api.txt">API guide for assistants</a>.</p>
+<p>Choose <a href="#skill">Quickstart</a> for installation, a synthetic example or Seurat. Choose <a href="#dataset">Process a dataset</a> for an existing <code>.h5ad</code> file. Both work with <a href="../quickstart/">CONCORD 1.1.0</a> and the <a href="../release/#v111">v1.1.1 preview</a>. See the <a href="../downloads/concord-api.txt">API guide for assistants</a>.</p>
 <h2 id="prompts">Copy an example prompt</h2>
 <p>Choose a task and copy the prompt into your assistant. The third option asks for a plan without running a fit.</p>
 <div class="cc-prompts">
@@ -1479,7 +1479,7 @@
 </div>
 </div>
 <h2 id="skill">Install the quickstart skill</h2>
-<p><strong>CONCORD Quickstart</strong> bundles setup instructions, Python and R checks, and a concise reference for choosing parameters. It targets <code>concord-sc==1.1.0</code>.</p>
+<p><strong>CONCORD Quickstart</strong> bundles setup instructions, Python and R checks, and a concise reference for choosing parameters. The installation prompts use the published version.</p>
 <ol>
 <li><a href="../downloads/concord-quickstart.zip">Download the skill ZIP</a> and unzip it.</li>
 <li>For Codex, put the <code>concord-quickstart</code> folder in your project's <code>.agents/skills/</code> directory. If the checkout already contains the updated skill, use that copy. Other assistants can read <code>SKILL.md</code> and <code>references/api.md</code> directly.</li>
@@ -1493,7 +1493,7 @@
 <p>The <strong>concord-process-dataset</strong> skill includes three commands for inspection, fitting and projection. It also includes guides to batch choice, parameter settings and large datasets. Start by inspecting your file before deciding how to fit it.</p>
 <ol>
 <li><a href="../downloads/concord-process-dataset.zip">Download and unzip the dataset skill</a>. Keep the scripts and references together. For Codex, place the folder under your project's <code>.agents/skills/</code> directory. Other assistants can read its <code>SKILL.md</code> directly.</li>
-<li>Use an environment with <code>concord-sc==1.1.0</code>, PyTorch and AnnData 0.11 or newer. Start a session in your project. Replace <code>cells.h5ad</code> with the path to your local file.</li>
+<li>Use an environment with <code>concord-sc</code> 1.1.0 or 1.1.1, PyTorch and AnnData 0.11 or newer. Start a session in your project. Replace <code>cells.h5ad</code> with the path to your local file.</li>
 <li>Ask the assistant to explain the input and design before training. Check what files your assistant can access. Avoid including private data, identifiers or credentials in prompts.</li>
 </ol>
 <div class="cc-prompts">
