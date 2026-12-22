@@ -11,10 +11,10 @@ hide:
 <div class="cc-intro">
 <a class="cc-tag" href="release/"><strong>v1.1.0</strong> AI-enhanced release <span aria-hidden="true">→</span></a>
 <h1 id="welcome">Map cell states<br><em>across datasets.</em></h1>
-<p>CONCORD brings single-cell experiments into a shared space. Integrate batches, explore cell populations and project new cells with the same encoder.</p>
+<p>CONCORD brings single-cell experiments into a shared space. Work in Python with AnnData or try our new <a href="seurat/">R support for Seurat</a>.</p>
 <div class="cc-actions">
 <a href="galleries/cbce_show/" class="cc-btn cc-primary">Explore the atlas <span aria-hidden="true">→</span></a>
-<a href="#demo" data-route="ai" class="cc-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c0 6-3 9-8 9 5 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9ZM19 2v6m-3-3h6"/></svg> Run with AI</a>
+<a href="assistant/" class="cc-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c0 6-3 9-8 9 5 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9ZM19 2v6m-3-3h6"/></svg> Run with AI</a>
 </div>
 <div class="cc-links"><a href="#demo" data-route="terminal">Install CONCORD</a><span>·</span><a href="notebooks/pbmc_tutorial/">PBMC3k tutorial</a><span>·</span><a href="https://github.com/Gartner-Lab/Concord">GitHub ↗</a><span>·</span><a href="https://doi.org/10.1038/s41587-025-02950-z">Paper ↗</a></div>
 </div>
@@ -32,9 +32,9 @@ hide:
 <section class="cc-first" id="demo" aria-labelledby="start-title">
 <div class="cc-path">
 <h2 id="start-title">Run your first example</h2>
-<p>Fit 512 simulated cells, reload the encoder and project 64 more. No research data or GPU needed.</p>
+<p>Try a simulated dataset in Python or use 80 blood cells bundled with Seurat in R. Both examples run on a CPU.</p>
 <div class="cc-picker" role="group" aria-label="Choose how to run CONCORD">
-<button aria-pressed="true" data-option="terminal" aria-controls="terminal">Terminal</button><button aria-pressed="false" data-option="ai" aria-controls="ai">AI assistant</button><button aria-pressed="false" data-option="python" aria-controls="python">Python</button>
+<button aria-pressed="true" data-option="terminal" aria-controls="terminal">Terminal</button><button aria-pressed="false" data-option="python" aria-controls="python">Python</button><button aria-pressed="false" data-option="r-seurat" aria-controls="r-seurat">R / Seurat</button><button aria-pressed="false" data-option="ai" aria-controls="ai">AI assistant</button>
 </div>
 </div>
 <div class="cc-examples">
@@ -55,6 +55,20 @@ python -m concord.demo</code></pre></div>
 result = run_demo("concord-demo")
 print(result["embedding_shape"])  # [576, 100]</code></pre></div>
 <p>After <a href="quickstart/#installation">installing 1.1.0</a>, run this in a notebook or Python session. Use a fresh output directory.</p>
+</div>
+<div class="cc-method" id="r-seurat">
+<div class="cc-snippet"><div class="cc-bar"><span>R / Seurat 5</span><button data-copy="r-code">Copy R code</button></div><pre><code id="r-code">library(Seurat)
+source("RunCONCORD.R")
+data("pbmc_small",
+     package = "SeuratObject")
+pbmc &lt;- RunCONCORD(
+  pbmc_small, batch = "groups",
+  n.epochs = 5, latent.dim = 16,
+  batch.size = 32
+)
+dim(Embeddings(pbmc, "concord"))
+# 80 16</code></pre></div>
+<p>First <a href="seurat/#setup">set up Python and Seurat</a> and <a href="downloads/CONCORD-Seurat.zip" download>unzip the example</a>. Run this in R from that folder, then <a href="seurat/#plot">plot the result</a>.</p>
 </div>
 <div role="status" id="cc-status"></div>
 </div>

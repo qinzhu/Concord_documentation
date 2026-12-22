@@ -41,18 +41,19 @@ nav:
   - Tutorials:
     - scRNA-seq examples:
       - PBMC3k walkthrough: notebooks/pbmc_tutorial.ipynb
+      - Run CONCORD in R with Seurat: seurat.md
       - C. elegans embryogenesis: notebooks/tutorial_celegans.ipynb
       - Mouse intestine development: notebooks/concord_Huycke.ipynb
       - Interpret PBMC3k coordinates: notebooks/pbmc_latent_explain.ipynb
     - Setup and guidance:
       - Install and run: quickstart.md
-      - Run with AI: assistant.md
       - Choose parameters: notebooks/parameter_guidance.ipynb
       - Exchange data with Seurat: notebooks/seurat_anndata_conv.ipynb
     - Advanced workflows:
       - Fit a reference and project new cells: notebooks/fit_and_project.ipynb
       - Transfer labels: notebooks/simulation_clustereasy_classification_mode.ipynb
       - Simulate a trajectory: notebooks/simulation_trajectory_show.ipynb
+  - Run with AI: assistant.md
   - API reference:
     - Training and prediction: api/main.md
     - Constructor options: api/configuration.md

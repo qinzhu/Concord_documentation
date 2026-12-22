@@ -1,6 +1,8 @@
 # Install and run CONCORD
 
-This guide covers CONCORD 1.1.0 from PyPI, GitHub or a local wheel. To delegate the setup, [copy the AI prompt or download the skill](assistant.md).
+CONCORD now supports **R and Seurat 5** through the downloadable [RunCONCORD() interface](seurat.md). Start with the [R tutorial](seurat.md#setup) to keep your Seurat object and run a bundled PBMC example.
+
+For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or download the skill](assistant.md).
 
 ## Installation
 
@@ -21,7 +23,7 @@ To install the [GitHub release](https://github.com/Gartner-Lab/Concord/tree/v1.1
 
 Check `python -c "import concord; print(concord.__version__, concord.__file__)"` if a command is missing. [PyPI 1.0.13](https://pypi.org/project/concord-sc/1.0.13/) predates this demo.
 
-The default training path requires no FAISS installation. For CPU neighbor sampling with FAISS, use `python -m pip install '.[faiss]'` from the checkout. For enrichment and R integration, the `optional` extra includes `gseapy` and `rpy2`. Set up R before installing that extra.
+The default training path requires no FAISS installation. For CPU neighbor sampling with FAISS, use `python -m pip install '.[faiss]'` from the checkout. The `optional` extra includes `gseapy` and `rpy2` for enrichment and calling R from Python. The [Seurat interface](seurat.md) runs Python from R and requires neither extra.
 
 ## Select genes and fit PBMC3k
 

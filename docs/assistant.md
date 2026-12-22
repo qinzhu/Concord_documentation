@@ -1,29 +1,95 @@
-# Run CONCORD with an AI assistant
+---
+description: Copy a CONCORD prompt, download the quickstart skill and choose parameters for AnnData and Seurat.
+---
 
-Use a coding assistant with local terminal access. It can install [CONCORD 1.1.0 from PyPI](https://pypi.org/project/concord-sc/1.1.0/), a source checkout or a wheel. No research data or API key is needed for the demo. Installation may require internet access for dependencies.
+# Run CONCORD with AI
 
-## Paste this prompt
+Use a coding assistant with local terminal access to try CONCORD, check an installation or choose settings. The examples use generated cells or data bundled with Seurat. CONCORD itself runs locally without an AI service or API key.
+
+[Download the skill](downloads/concord-quickstart.zip){ .md-button .md-button--primary }
+[API guide for assistants](downloads/concord-api.txt){ .md-button }
+
+## Copy a prompt { #prompts }
+
+Choose a task and copy the prompt into your assistant. The third option asks for a plan without running a fit.
+
+<div class="cc-prompts" markdown>
+
+=== "Python"
+
+    ```text
+    Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use the supplied checkout or wheel, or the exact PyPI version if available. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.
+    ```
+
+    [Download this prompt](downloads/concord-prompt.txt) · [Run the commands yourself](quickstart.md)
+
+=== "R / Seurat"
+
+    ```text
+    Run the CONCORD Seurat 5 example locally using only Seurat's built-in pbmc_small object. Use the tutorial and example ZIP at https://qinzhu.github.io/Concord_documentation/seurat/ and a Python 3.12 environment with CPU PyTorch and concord-sc==1.1.0. Set CONCORD_PYTHON to that environment's interpreter and run example.R in the extracted folder. Verify 80 cells by 16 dimensions in the original barcode order and unchanged metadata. Show the Seurat UMAP, report versions and explain what batch = "groups" does.
+    ```
+
+    [Read the R tutorial](seurat.md) · [Download the example ZIP](downloads/CONCORD-Seurat.zip)
+
+=== "Settings"
+
+    ```text
+    Help me plan a CONCORD 1.1.0 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask for any missing details about data format, cell and gene counts, normalization, batch sizes, available RAM and the analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
+    ```
+
+    [See the parameter guide](#parameters) · [Get constructor defaults as JSON](downloads/concord-parameters.json)
+
+</div>
+
+Keep private matrices, identifiers and credentials out of prompts. Check your assistant's file access and data handling before giving it access to a research directory.
+
+## Install the quickstart skill { #skill }
+
+**CONCORD Quickstart** bundles setup instructions, Python and R checks, and a concise reference for choosing parameters. It targets `concord-sc==1.1.0`.
+
+1. [Download the skill ZIP](downloads/concord-quickstart.zip) and unzip it.
+2. For Codex, put the `concord-quickstart` folder in your project's `.agents/skills/` directory. If the checkout already contains the updated skill, use that copy. Other assistants can read `SKILL.md` and `references/api.md` directly.
+3. Start a session in that project and ask for one of the workflows below. The assistant still needs access to the Python package and, for R, the [separate Seurat example](downloads/CONCORD-Seurat.zip).
 
 ```text
-Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use the supplied checkout or wheel, or the exact PyPI version if available. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.
+Use $concord-quickstart to run the offline Python demo and show the reload check.
 ```
 
-[Download the prompt](downloads/concord-prompt.txt){ .md-button }
+```text
+Use $concord-quickstart to run the Seurat example and show the UMAP in R.
+```
 
-## Add a reusable skill
+## Choose parameters { #parameters }
 
-[Download CONCORD Quickstart](downloads/concord-quickstart.zip){ .md-button .md-button--primary }
+Start with the input format and the scientific question. Supply dimensions, the expression scale and batch sizes before asking an assistant to tune a fit.
 
-1. Unzip the archive. The `concord-quickstart` folder contains `SKILL.md` and its display metadata.
-2. For a Codex project, place the folder in `.agents/skills/` in your project root. The 1.1.0 source checkout already includes it. Other assistants can read `SKILL.md` as instructions.
-3. Ask your assistant to use `$concord-quickstart` to install and verify CONCORD. The skill needs access to the package separately.
+| Decision | Python with AnnData | R with Seurat |
+| --- | --- | --- |
+| Which genes enter the encoder? | `input_feature=genes`. The default uses all columns. | `features = genes`. The default uses Seurat variable features. |
+| Should batches affect gene ranking? | `batch_key` in `select_features()`. Record a pooled fallback warning. | Choose features in Seurat before the fit. |
+| Which cells are sampled together? | `domain_key="library"` | `batch = "library"` |
+| How many cells per minibatch? | `batch_size=256` | `batch.size = 256` |
+| How long and how wide? | `n_epochs=15`, `latent_dim=100` | `n.epochs = 15`, `latent.dim = 100` |
+| Where are the coordinates? | `adata.obsm["Concord"]` | `Embeddings(obj, "concord")` |
 
-## Check the result
+**Expression scale.** For Seurat v3 gene ranking in Python, start with counts. Normalize across the full gene set and log-transform once. The R script uses normalized Seurat layers directly.
 
-The default example fits 512 simulated reference cells and projects 64 new cells with their gene columns reversed. A successful run confirms that the restored encoder gives the same coordinates within numerical tolerance. The 576 × 100 embedding is stored in `cells.h5ad` under `obsm["Concord"]`.
+**Batches.** Use a complete technical batch field when appropriate. Omit the field for pooled training. Under default sampling, fewer than four distinct cells cannot form a minibatch. A pooled retry for [gene selection](api/utils.md#selecting-features) leaves the training sampler unchanged.
 
-![Two principal components of the 576 simulated cells, colored by their three generated groups](images/demo.png){width="640"}
+**Memory.** A dense float32 input takes approximately `4 × cells × selected genes` bytes before training and outputs. One million cells and 2,000 genes would take about 8 GB just for that matrix. Start with sparse input when RAM is limited. Review [loader options](quickstart.md#choosing-a-loader) before requesting preloading, compact masks or chunking.
 
-In the new output directory, look for `embedding.png`, `summary.json`, `cells.h5ad` and `model/`. The PNG displays two principal components of the learned coordinates. The known groups help verify the example and carry no biological interpretation.
+### Give an assistant the API
 
-For real data, ask the assistant to run `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two public files. The [PBMC3k tutorial](notebooks/pbmc_tutorial.ipynb) explains preprocessing, training and visualization. You can also [run the commands yourself](quickstart.md).
+- [Plain-text API and parameter guide](downloads/concord-api.txt) includes calls, input requirements, output keys, projection and verification steps for the supported workflows.
+- [Constructor parameters as JSON](downloads/concord-parameters.json) lists Python argument names, defaults and descriptions, including required and automatically selected options. The documentation build checks the table against the implementation.
+- [Constructor options](api/configuration.md) and [parameter examples](notebooks/parameter_guidance.ipynb) explain the choices in more depth.
+
+## Check the result { #results }
+
+**Python demo** · The fit uses 512 simulated cells and projects 64 more with reversed gene order. Check `summary.json` for a `[576, 100]` embedding, a checkpoint ID and the maximum reload error. The output folder also contains `cells.h5ad`, `model/` and `embedding.png`.
+
+![Two principal components of the 576 simulated cells, colored by their three generated groups](images/demo.png){width="570"}
+
+**R demo** · Check that `Embeddings(pbmc, "concord")` has 80 rows and 16 columns and that its barcodes match the original object. The [Seurat UMAP](seurat.md#plot) uses these coordinates. The R preview fits an embedding without saving a model checkpoint.
+
+**Public PBMC3k** · For a larger example, ask for `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two files. The [walkthrough](notebooks/pbmc_tutorial.ipynb) explains the 2,638-cell fit. These checks verify the software. Assess biological signal and batch mixing separately on your dataset.

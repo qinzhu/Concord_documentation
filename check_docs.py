@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
+import build_downloads
+
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 
@@ -89,4 +91,5 @@ if __name__ == "__main__":
     parser.add_argument("site", type=Path, help="Site directory used for mkdocs build")
     options = parser.parse_args()
     check_options()
+    build_downloads.sync(check=True)
     check_site(options.site.resolve())

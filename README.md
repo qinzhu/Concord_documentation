@@ -1,6 +1,6 @@
 # CONCORD documentation
 
-The [public site](https://qinzhu.github.io/Concord_documentation/) describes the deployed version. The editable pages are in `docs/`. The API pages read signatures and docstrings from the adjacent [CONCORD checkout](https://github.com/Gartner-Lab/Concord) at `../Concord/src`.
+The [public site](https://qinzhu.github.io/Concord_documentation/) describes the deployed version. CONCORD now supports R and Seurat 5 through the [RunCONCORD() preview](https://qinzhu.github.io/Concord_documentation/seurat/). See [Run with AI](https://qinzhu.github.io/Concord_documentation/assistant/) for example prompts and parameter guidance. The editable pages are in `docs/`. The API pages read signatures and docstrings from the adjacent [CONCORD checkout](https://github.com/Gartner-Lab/Concord) at `../Concord/src`.
 
 ## Build and check a preview
 
@@ -17,6 +17,12 @@ python -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
 Open [the local preview](http://127.0.0.1:8000/) and stop the server with Ctrl+C when finished. The social card plugin can fetch fonts and requires system imaging libraries. For a local build without it, disable `social` in a temporary copy of the configuration next to `mkdocs.yml`.
 
 `check_docs.py` compares the constructor table against the neighboring Python source. It also checks local page links, fragments, API directives and notebook downloads. The check expects the default directory-style URLs.
+
+## Maintain R and AI downloads
+
+Edit the R example in `../Concord/integrations/seurat/` and the skill in `../Concord/.agents/skills/concord-quickstart/`. Run `python build_downloads.py` to refresh both ZIP files, the standalone R script, the plain-text parameter guide and the JSON constructor reference. Commit the refreshed files under `docs/downloads/`. The checks compare the downloads against these sources. Keep the sibling checkout at the revision matching the site.
+
+Before deployment, extract the Seurat ZIP into an empty directory, point `CONCORD_PYTHON` at the target environment and run `Rscript --vanilla validate.R` there. Recreate the tutorial figure with `source("example.R")` and `ggplot2::ggsave("seurat-pbmc.png", pbmc_plot, width = 6, height = 3.9, dpi = 200, bg = "white")`.
 
 ## Maintain the tutorials
 
