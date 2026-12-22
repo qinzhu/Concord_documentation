@@ -11,7 +11,7 @@ Add a `concord` reduction to a Seurat object with one call to `RunCONCORD()`. Ke
 
 **R interface preview · Seurat 5 · CPU**
 
-The R script runs [CONCORD 1.1.0](https://pypi.org/project/concord-sc/1.1.0/) in a separate local Python process. The ZIP includes the script, a runnable example and checks. You can stay in R after setup. No manual AnnData export, `reticulate` or `rpy2` is required.
+The R script runs [CONCORD 1.1.0](https://pypi.org/project/concord-sc/1.1.0/) or the [v1.1.1 preview](release.md#v111) in a separate local Python process. The ZIP includes the script, a runnable example and checks. You can stay in R after setup. No manual AnnData export, `reticulate` or `rpy2` is required.
 
 ## Set up once { #setup }
 

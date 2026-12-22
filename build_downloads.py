@@ -43,7 +43,7 @@ def api_reference():
     source = (CONCORD / "src/concord/__init__.py").read_text(encoding="utf-8")
     version = re.search(r'^__version__ = "([^"]+)"', source, re.M).group(1)
     reference = {
-        "distribution": "concord-sc", "version": version,
+        "distribution": "concord-sc", "version": version, "published_version": "1.1.0",
         "constructor": "concord.Concord", "parameters": fields,
         "guide": "https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt",
     }

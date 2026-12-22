@@ -9,7 +9,7 @@ Try CONCORD on example cells or process your own AnnData file with a coding assi
 [Quickstart skill](downloads/concord-quickstart.zip){ .md-button .md-button--primary }
 [Dataset skill](downloads/concord-process-dataset.zip){ .md-button }
 
-Choose [Quickstart](#skill) for installation, a synthetic example or Seurat. Choose [Process a dataset](#dataset) for an existing `.h5ad` file. Both use [CONCORD 1.1.0](quickstart.md) and the [API guide for assistants](downloads/concord-api.txt).
+Choose [Quickstart](#skill) for installation, a synthetic example or Seurat. Choose [Process a dataset](#dataset) for an existing `.h5ad` file. Both work with [CONCORD 1.1.0](quickstart.md) and the [v1.1.1 preview](release.md#v111). See the [API guide for assistants](downloads/concord-api.txt).
 
 ## Copy an example prompt { #prompts }
 
@@ -45,7 +45,7 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 
 ## Install the quickstart skill { #skill }
 
-**CONCORD Quickstart** bundles setup instructions, Python and R checks, and a concise reference for choosing parameters. It targets `concord-sc==1.1.0`.
+**CONCORD Quickstart** bundles setup instructions, Python and R checks, and a concise reference for choosing parameters. The installation prompts use the published version.
 
 1. [Download the skill ZIP](downloads/concord-quickstart.zip) and unzip it.
 2. For Codex, put the `concord-quickstart` folder in your project's `.agents/skills/` directory. If the checkout already contains the updated skill, use that copy. Other assistants can read `SKILL.md` and `references/api.md` directly.
@@ -64,7 +64,7 @@ Use $concord-quickstart to run the Seurat example and show the UMAP in R.
 The **concord-process-dataset** skill includes three commands for inspection, fitting and projection. It also includes guides to batch choice, parameter settings and large datasets. Start by inspecting your file before deciding how to fit it.
 
 1. [Download and unzip the dataset skill](downloads/concord-process-dataset.zip). Keep the scripts and references together. For Codex, place the folder under your project's `.agents/skills/` directory. Other assistants can read its `SKILL.md` directly.
-2. Use an environment with `concord-sc==1.1.0`, PyTorch and AnnData 0.11 or newer. Start a session in your project. Replace `cells.h5ad` with the path to your local file.
+2. Use an environment with `concord-sc` 1.1.0 or 1.1.1, PyTorch and AnnData 0.11 or newer. Start a session in your project. Replace `cells.h5ad` with the path to your local file.
 3. Ask the assistant to explain the input and design before training. Check what files your assistant can access. Avoid including private data, identifiers or credentials in prompts.
 
 <div class="cc-prompts" markdown>

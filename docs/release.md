@@ -1,10 +1,19 @@
-# CONCORD 1.1.0
+# CONCORD release notes
+
+## v1.1.1 preview · R support and AI skills { #v111 }
+
+This patch adds the [Seurat 5 interface](seurat.md) and two [AI skills](assistant.md) to the distribution. The encoder, training code and default 15 epochs are unchanged from v1.1.0.
+
+- **R and Seurat.** Use `RunCONCORD()` to add a reduction to a Seurat object. The [R example](downloads/CONCORD-Seurat.zip) includes the comparison with a direct Python fit.
+- **AI workflows.** Use [Quickstart](downloads/concord-quickstart.zip) for installation and examples, or [Process a dataset](downloads/concord-process-dataset.zip) to inspect AnnData counts, fit a model, evaluate neighborhoods and project new cells.
+
+The downloads work with the current PyPI release, v1.1.0. In a virtual environment with the [v1.1.1 preview](https://github.com/Gartner-Lab/Concord/tree/441a7d25c0468042a50d7439913840e1ac67a9c9), the same files are also available under `share/concord-sc/`. The [CPU benchmark](#cpu-benchmark) below compares the measured v1.1.0 and v1.0.13 installations.
+
+## v1.1.0 · AI-assisted acceleration
 
 [Install from PyPI](https://pypi.org/project/concord-sc/1.1.0/) · [Tagged source](https://github.com/Gartner-Lab/Concord/tree/v1.1.0) · [Quickstart](quickstart.md)
 
-## AI-assisted acceleration
-
-In our latest update, we used AI assistance to improve CPU data loading, generate tests and review the implementation. The encoder still uses the published contrastive objective. A coding assistant is optional, and CONCORD does not send expression data to an AI service.
+In our v1.1.0 update, we used AI assistance to improve CPU data loading, generate tests and review the implementation. The encoder still uses the published contrastive objective. A coding assistant is optional, and CONCORD does not send expression data to an AI service.
 
 For preloaded CPU training, the loader gathers a minibatch in one operation and can reuse the full input tensor for immediate prediction. The standard masking path finds nonzero entries once for both independently masked views. The float32 CPU loss gathers negatives in the same order with fewer indexing operations.
 

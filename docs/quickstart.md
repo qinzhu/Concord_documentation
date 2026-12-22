@@ -2,7 +2,7 @@
 
 CONCORD now supports **R and Seurat 5** through the downloadable [RunCONCORD() interface](seurat.md). Start with the [R tutorial](seurat.md#setup) to keep your Seurat object and run a bundled PBMC example.
 
-For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or download the skill](assistant.md).
+For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or choose a skill](assistant.md). Both downloadable skills and the R interface work with the current PyPI release. The [v1.1.1 preview](release.md#v111) also bundles these files in the wheel.
 
 ## Installation
 
