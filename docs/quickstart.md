@@ -2,15 +2,15 @@
 
 CONCORD now supports **R and Seurat 5** through the downloadable [RunCONCORD() interface](seurat.md). Start with the [R tutorial](seurat.md#setup) to keep your Seurat object and fit PBMC3k with and without a simulated technical effect. The [Python notebook](notebooks/pbmc_tutorial.ipynb) follows the same two runs.
 
-For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or download the CONCORD skill](assistant.md). The skill and the R interface work with the current PyPI release. [Version 1.1.1](release.md#v111) also bundles these files in the wheel.
+For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or download the CONCORD skill](assistant.md). The [v1.1.1 wheel](release.md#v111) includes the skill and the R interface.
 
 ## Installation
 
-Start in a fresh Python 3.12 environment. Install [PyTorch for your platform](https://pytorch.org/get-started/locally/) first, then install `concord-sc` from [PyPI](https://pypi.org/project/concord-sc/1.1.0/) and try the example.
+Start in a fresh Python 3.12 environment. Install [PyTorch for your platform](https://pytorch.org/get-started/locally/) first, then install `concord-sc` from [PyPI](https://pypi.org/project/concord-sc/1.1.1/) and try the example.
 
 ```sh
 python -m pip install torch==2.5.1
-python -m pip install concord-sc==1.1.0
+python -m pip install concord-sc==1.1.1
 python -m pip check
 python -m concord.demo
 ```
@@ -19,7 +19,7 @@ The offline example fits 512 generated cells, reloads a checkpoint and projects 
 
 To try real data, run `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two public example files. This fit uses 2,638 annotated cells.
 
-To install the [GitHub release](https://github.com/Gartner-Lab/Concord/tree/v1.1.0), use `python -m pip install https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip`. For a local checkout, use `python -m pip install .` from the directory containing `setup.py`. For a wheel, use `python -m pip install path/to/concord_sc-1.1.0-py3-none-any.whl`.
+To install the [GitHub release](https://github.com/Gartner-Lab/Concord/tree/v1.1.1), use `python -m pip install https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.1.zip`. For a local checkout, use `python -m pip install .` from the directory containing `setup.py`. For a wheel, use `python -m pip install path/to/concord_sc-1.1.1-py3-none-any.whl`.
 
 Check `python -c "import concord; print(concord.__version__, concord.__file__)"` if a command is missing. [PyPI 1.0.13](https://pypi.org/project/concord-sc/1.0.13/) predates this demo.
 

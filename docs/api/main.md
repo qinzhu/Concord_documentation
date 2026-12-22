@@ -2,7 +2,7 @@
 
 `concord.Concord` works with AnnData. Use the same preprocessing and feature definitions for the reference and the query. The [offline tutorial](../notebooks/fit_and_project.ipynb) generates both objects, trains a small CPU model and checks a reload.
 
-This reference covers CONCORD 1.1.0. The published 1.0.13 wheel predates checkpoint IDs, training history, compact masking and batch-aware feature selection.
+This reference covers CONCORD 1.1.1 and 1.1.0. The published 1.0.13 wheel predates checkpoint IDs, training history, compact masking and batch-aware feature selection.
 
 | Goal | Call | Result |
 | --- | --- | --- |

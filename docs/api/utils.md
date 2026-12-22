@@ -42,7 +42,7 @@ Pooling can change which genes are selected, particularly when variation is driv
 2. Apply `filter_gene_by_counts` and `min_cells` to the sample. Then apply `min_batch_size` to sampled groups. These filters affect only the working copy.
 3. Apply requested transformations to the retained matrix and rank features. For IFF, `grouping` defines the groups. IFF ignores `batch_key` and does not use the Seurat fallback.
 
-| Selection behavior | PyPI 1.0.13 | CONCORD 1.1.0 |
+| Selection behavior | PyPI 1.0.13 | CONCORD 1.1.0 and 1.1.1 |
 | --- | --- | --- |
 | Batch-aware Scanpy ranking | Unavailable | Supply `batch_key`. The default is pooled. |
 | Minimum detected cells per gene | No default filter | `min_cells=10`. Set zero to disable. |

@@ -11,7 +11,7 @@ Fit **2,638 PBMCs** from one sample, then see what changes when a technical effe
 
 **R interface · Seurat 5 · CPU**
 
-The R script runs [CONCORD 1.1.0](https://pypi.org/project/concord-sc/1.1.0/) or [v1.1.1](release.md#v111) in a separate local Python process. The ZIP includes the R function, PBMC3k tutorial and an offline check. You can stay in R after setup. No manual AnnData export, `reticulate` or `rpy2` is required.
+The R script runs [CONCORD 1.1.1](https://pypi.org/project/concord-sc/1.1.1/) in a separate local Python process. It also works with 1.1.0. The ZIP includes the R function, PBMC3k tutorial and an offline check. You can stay in R after setup. No manual AnnData export, `reticulate` or `rpy2` is required.
 
 ## Set up once { #setup }
 
@@ -27,7 +27,7 @@ install.packages(c("Seurat", "Matrix", "jsonlite"))
 
     ```sh
     python3.12 -m venv .venv
-    .venv/bin/python -m pip install torch==2.5.1 concord-sc==1.1.0
+    .venv/bin/python -m pip install torch==2.5.1 concord-sc==1.1.1
     .venv/bin/python -m pip check
     ```
 
@@ -43,7 +43,7 @@ install.packages(c("Seurat", "Matrix", "jsonlite"))
 
     ```powershell
     py -3.12 -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install torch==2.5.1 concord-sc==1.1.0
+    .\.venv\Scripts\python.exe -m pip install torch==2.5.1 concord-sc==1.1.1
     .\.venv\Scripts\python.exe -m pip check
     ```
 
@@ -55,7 +55,7 @@ install.packages(c("Seurat", "Matrix", "jsonlite"))
 
 === "Existing env"
 
-    Select the interpreter that has PyTorch and `concord-sc==1.1.0` installed. Replace the example path with your own. For a virtual environment, point directly to its Python executable.
+    Select the interpreter that has PyTorch and `concord-sc==1.1.1` installed. Replace the example path with your own. For a virtual environment, point directly to its Python executable.
 
     ```r
     options(concord.python = "/path/to/environment/bin/python")

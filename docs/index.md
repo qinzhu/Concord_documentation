@@ -40,13 +40,13 @@ hide:
 <div class="cc-examples">
 <div class="cc-method" id="terminal">
 <div class="cc-snippet"><div class="cc-bar"><span>Terminal</span><button data-copy="shell-code">Copy commands</button></div><pre><code id="shell-code">python -m pip install torch==2.5.1
-python -m pip install concord-sc==1.1.0
+python -m pip install concord-sc==1.1.1
 python -m pip check
 python -m concord.demo</code></pre></div>
-<p>Use a fresh Python 3.12 environment. This installs <a href="https://pypi.org/project/concord-sc/1.1.0/">CONCORD 1.1.0 from PyPI</a>. See <a href="quickstart/#installation">installation options</a>.</p>
+<p>Use a fresh Python 3.12 environment. This installs <a href="https://pypi.org/project/concord-sc/1.1.1/">CONCORD 1.1.1 from PyPI</a>. See <a href="quickstart/#installation">installation options</a>.</p>
 </div>
 <div class="cc-method" id="ai">
-<div class="cc-snippet"><div class="cc-bar"><span>Prompt</span><button data-copy="agent-code">Copy prompt</button></div><pre><code id="agent-code">Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use the supplied checkout or wheel, or the exact PyPI version if available. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.</code></pre></div>
+<div class="cc-snippet"><div class="cc-bar"><span>Prompt</span><button data-copy="agent-code">Copy prompt</button></div><pre><code id="agent-code">In a fresh Python 3.12 environment with CPU PyTorch, install Gartner Lab’s CONCORD (concord-sc==1.1.1) from PyPI or the matching local wheel. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved.</code></pre></div>
 <p>Paste in a coding assistant with local terminal access. <a href="downloads/concord.zip" download>Download the skill</a> or <a href="assistant/">see instructions</a>.</p>
 </div>
 <div class="cc-method" id="python">
@@ -54,7 +54,7 @@ python -m concord.demo</code></pre></div>
 
 result = run_demo("concord-demo")
 print(result["embedding_shape"])  # [576, 100]</code></pre></div>
-<p>After <a href="quickstart/#installation">installing 1.1.0</a>, run this in a notebook or Python session. Use a fresh output directory.</p>
+<p>After <a href="quickstart/#installation">installing 1.1.1</a>, run this in a notebook or Python session. Use a fresh output directory.</p>
 </div>
 <div class="cc-method" id="r-seurat">
 <div class="cc-snippet"><div class="cc-bar"><span>R / Seurat 5</span><button data-copy="r-code">Copy R code</button></div><pre><code id="r-code"># In the extracted R folder

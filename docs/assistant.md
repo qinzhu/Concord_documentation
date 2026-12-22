@@ -9,7 +9,7 @@ One skill covers setup, examples in Python and R, and analysis of your own data.
 [Download the CONCORD skill](downloads/concord.zip){ .md-button .md-button--primary }
 [Installation instructions](#skill){ .md-button }
 
-The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). It works with [CONCORD 1.1.0](quickstart.md) and [v1.1.1](release.md#v111). [Start with your own dataset →](#dataset)
+The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). The [CONCORD 1.1.1 wheel](quickstart.md) includes the same skill. The ZIP also works with 1.1.0. [Start with your own dataset →](#dataset)
 
 ## Copy an example prompt { #prompts }
 
@@ -20,7 +20,7 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 === "Python"
 
     ```text
-    Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use the supplied checkout or wheel, or the exact PyPI version if available. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.
+    In a fresh Python 3.12 environment with CPU PyTorch, install Gartner Lab’s CONCORD (concord-sc==1.1.1) from PyPI or the matching local wheel. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved.
     ```
 
     [Download this prompt](downloads/concord-prompt.txt) · [Run the commands yourself](quickstart.md)
@@ -28,7 +28,7 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 === "R / Seurat"
 
     ```text
-    Run the two-fit CONCORD PBMC3k tutorial in Seurat 5. Use assets/seurat in the CONCORD skill or get the ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.0. Run example.R with the public Scanpy data. Verify both 2,638 × 100 embeddings, barcode order and metadata. Show the original sample and the simulated PCA and CONCORD panels. Compare mixing within cell types with label preservation. Explain which effect was simulated.
+    Run the two-fit CONCORD PBMC3k tutorial in Seurat 5. Use assets/seurat in the CONCORD skill or get the ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.1. Run example.R with the public Scanpy data. Verify both 2,638 × 100 embeddings, barcode order and metadata. Show the original sample and the simulated PCA and CONCORD panels. Compare mixing within cell types with label preservation. Explain which effect was simulated.
     ```
 
     [Read the R tutorial](seurat.md) · [Download the example ZIP](downloads/CONCORD-Seurat.zip)
@@ -36,7 +36,7 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 === "Settings"
 
     ```text
-    Help me plan a CONCORD 1.1.0 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask for any missing details about data format, cell and gene counts, normalization, batch sizes, available RAM and the analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
+    Help me plan a CONCORD 1.1.1 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask for any missing details about data format, cell and gene counts, normalization, batch sizes, available RAM and the analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
     ```
 
     [See the parameter guide](#parameters) · [Get constructor defaults as JSON](downloads/concord-parameters.json)

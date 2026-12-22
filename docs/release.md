@@ -7,7 +7,9 @@ The Python package now includes [R support for Seurat 5](seurat.md) and [one CON
 - **R and Seurat.** Use `RunCONCORD()` to add a reduction to a Seurat object. The [R example](downloads/CONCORD-Seurat.zip) and [Python notebook](notebooks/pbmc_tutorial.ipynb) both fit the original PBMC3k sample and integrate simulated batches. They compare mixing with cell-type preservation. The 80-cell Seurat example remains available offline as `smoke_test.R`.
 - **AI workflows.** [Download the CONCORD skill](downloads/concord.zip) once. Use `$concord` to install the package, run Python and R examples, inspect counts, fit your data, check neighborhoods or project new cells.
 
-The R and skill downloads work with [v1.1.0 on PyPI](https://pypi.org/project/concord-sc/1.1.0/). The [v1.1.1 source](https://github.com/Gartner-Lab/Concord/tree/f1b2ad29b6f78b99b8b4603ca21d9c8ec0f24b21) is ready for review. Its wheel installs the same files under `share/concord-sc/`. The [CPU benchmark](#cpu-benchmark) below compares the measured v1.1.0 and v1.0.13 installations.
+[Install v1.1.1 from PyPI](https://pypi.org/project/concord-sc/1.1.1/) · [Tagged source](https://github.com/Gartner-Lab/Concord/tree/v1.1.1) · [Quickstart](quickstart.md)
+
+The wheel includes the R interface under `share/concord-sc/seurat/` and the skill under `share/concord-sc/skills/concord/`. Both downloads also work with v1.1.0. The [CPU benchmark](#cpu-benchmark) below compares the measured v1.1.0 and v1.0.13 installations.
 
 ## v1.1.0 · AI-assisted acceleration
 
