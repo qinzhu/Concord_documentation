@@ -6,21 +6,25 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Learn shared single-cell embeddings across experiments with CONCORD.">
       
       
       
-        <link rel="prev" href="../concord_Huycke/">
+        <link rel="canonical" href="https://qinzhu.github.io/Concord_documentation/notebooks/parameter_guidance/">
+      
+      
+        <link rel="prev" href="../../assistant/">
       
       
         <link rel="next" href="../seurat_anndata_conv/">
       
       
-      <link rel="icon" href="../../assets/images/favicon.png">
+      <link rel="icon" href="../../images/logo.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.5">
     
     
       
-        <title>Hyperparameter guidance - CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery</title>
+        <title>Choose training settings - CONCORD</title>
       
     
     
@@ -38,15 +42,11 @@
     
     
       
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
     
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/concord.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -57,11 +57,11 @@
       
         <meta  property="og:type"  content="website" >
       
-        <meta  property="og:title"  content="Hyperparameter guidance - CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" >
+        <meta  property="og:title"  content="Choose training settings - CONCORD" >
       
-        <meta  property="og:description"  content="None" >
+        <meta  property="og:description"  content="Learn shared single-cell embeddings across experiments with CONCORD." >
       
-        <meta  property="og:image"  content="./assets/images/social/notebooks/parameter_guidance.png" >
+        <meta  property="og:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/notebooks/parameter_guidance.png" >
       
         <meta  property="og:image:type"  content="image/png" >
       
@@ -69,15 +69,15 @@
       
         <meta  property="og:image:height"  content="630" >
       
-        <meta  property="og:url"  content="None" >
+        <meta  property="og:url"  content="https://qinzhu.github.io/Concord_documentation/notebooks/parameter_guidance/" >
       
         <meta  name="twitter:card"  content="summary_large_image" >
       
-        <meta  name="twitter:title"  content="Hyperparameter guidance - CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" >
+        <meta  name="twitter:title"  content="Choose training settings - CONCORD" >
       
-        <meta  name="twitter:description"  content="None" >
+        <meta  name="twitter:description"  content="Learn shared single-cell embeddings across experiments with CONCORD." >
       
-        <meta  name="twitter:image"  content="./assets/images/social/notebooks/parameter_guidance.png" >
+        <meta  name="twitter:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/notebooks/parameter_guidance.png" >
       
     
     
@@ -91,7 +91,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="purple">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -100,7 +100,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#general-hyperparameters" class="md-skip">
+        <a href="#choose-training-settings" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" class="md-header__button md-logo" aria-label="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" data-md-component="logo">
+    <a href="../.." title="CONCORD" class="md-header__button md-logo" aria-label="CONCORD" data-md-component="logo">
       
   <img src="../../images/logo.png" alt="logo">
 
@@ -129,13 +129,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery
+            CONCORD
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Hyperparameter guidance
+              Choose training settings
             
           </span>
         </div>
@@ -148,20 +148,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Use dark theme"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      <label class="md-header__button md-icon" title="Use dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Use light theme"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      <label class="md-header__button md-icon" title="Use light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
   
@@ -231,42 +231,7 @@
   
     
   
-  Getting started
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../galleries/cbce_show/" class="md-tabs__link">
-          
-  
-  Galleries
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../framework/" class="md-tabs__link">
-        
-  
-    
-  
-  Framework
+  Get started
 
       </a>
     </li>
@@ -310,24 +275,32 @@
   
     
     
-      
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="../simulation_clustereasy_classification_mode/" class="md-tabs__link">
+        <a href="../../api/main/" class="md-tabs__link">
           
   
-  Advanced tutorials
+  API reference
 
         </a>
       </li>
     
   
 
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../framework/" class="md-tabs__link">
+        
+  
     
+  
+  Method
+
+      </a>
+    </li>
   
 
       
@@ -338,14 +311,31 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../api/main/" class="md-tabs__link">
+        <a href="../../galleries/cbce_show/" class="md-tabs__link">
           
   
-  API
+  Gallery
 
         </a>
       </li>
     
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../release/" class="md-tabs__link">
+        
+  
+    
+  
+  Release notes
+
+      </a>
+    </li>
   
 
       
@@ -393,16 +383,14 @@
   
 
 
-  
-
-<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" class="md-nav__button md-logo" aria-label="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" data-md-component="logo">
+    <a href="../.." title="CONCORD" class="md-nav__button md-logo" aria-label="CONCORD" data-md-component="logo">
       
   <img src="../../images/logo.png" alt="logo">
 
     </a>
-    CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery
+    CONCORD
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -418,122 +406,7 @@
         
   
   <span class="md-ellipsis">
-    Getting started
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    Galleries
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            Galleries
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../galleries/cbce_show/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    C.elegans/C.briggsae Embryogenesis Atlas
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../galleries/huycke_show/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Intestine development Atlas
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../framework/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Framework
+    Get started
     
   </span>
   
@@ -567,10 +440,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   <span class="md-ellipsis">
@@ -582,8 +455,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             Tutorials
           </label>
@@ -611,16 +484,14 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
         
           
-          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="">
             
   
   <span class="md-ellipsis">
-    scRNA-seq minimal example
+    scRNA-seq examples
     
   </span>
   
@@ -628,10 +499,10 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
             <span class="md-nav__icon md-icon"></span>
-            scRNA-seq minimal example
+            scRNA-seq examples
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -646,7 +517,7 @@
         
   
   <span class="md-ellipsis">
-    PBMC3k dataset, single batch
+    Encode PBMC3k with CONCORD
     
   </span>
   
@@ -656,60 +527,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
-            
-  
-  <span class="md-ellipsis">
-    scRNA-seq batch integration
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            scRNA-seq batch integration
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -722,7 +539,7 @@
         
   
   <span class="md-ellipsis">
-    C. elegans Embryogenesis by Packer & Zhu et al.
+    Integrate C. elegans embryogenesis batches
     
   </span>
   
@@ -744,7 +561,29 @@
         
   
   <span class="md-ellipsis">
-    Intestine development by Huycke et al.
+    Integrate mouse intestine samples across sequencing lanes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pbmc_latent_explain/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inspect the genes associated with a latent coordinate
     
   </span>
   
@@ -787,14 +626,14 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
             
   
   <span class="md-ellipsis">
-    General guidance
+    Setup and guidance
     
   </span>
   
@@ -802,12 +641,56 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
-            General guidance
+            Setup and guidance
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Install and run
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assistant/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Run with AI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -822,12 +705,14 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
   
   <span class="md-ellipsis">
-    Hyperparameter guidance
+    Choose training settings
     
   </span>
   
@@ -839,7 +724,7 @@
         
   
   <span class="md-ellipsis">
-    Hyperparameter guidance
+    Choose training settings
     
   </span>
   
@@ -854,6 +739,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -862,20 +749,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#general-hyperparameters" class="md-nav__link">
+  <a href="#check-the-defaults-in-your-installation" class="md-nav__link">
     <span class="md-ellipsis">
-      General hyperparameters
+      Check the defaults in your installation
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#hcl-and-knn-mode-for-hard-negative-sampling" class="md-nav__link">
+  <a href="#override-a-small-set-of-options" class="md-nav__link">
     <span class="md-ellipsis">
-      HCL and kNN mode for hard-negative sampling
+      Override a small set of options
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-vary-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      What to vary first
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What to vary first">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#representation-and-masking" class="md-nav__link">
+    <span class="md-ellipsis">
+      Representation and masking
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-and-neighborhood-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      Domain and neighborhood sampling
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memory-and-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      Memory and reproducibility
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -899,7 +828,7 @@
         
   
   <span class="md-ellipsis">
-    Conversion between Seurat and Anndata (R and Python)
+    Move a Seurat object to AnnData and back
     
   </span>
   
@@ -918,56 +847,6 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    Advanced tutorials
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            Advanced tutorials
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
               
                 
   
@@ -980,23 +859,24 @@
       
       
         
+          
+          
+        
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
             
   
   <span class="md-ellipsis">
-    Label transfer and data projection
+    Advanced workflows
     
   </span>
   
@@ -1004,12 +884,34 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
-            Label transfer and data projection
+            Advanced workflows
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fit_and_project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fit a reference and project new cells
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1022,7 +924,7 @@
         
   
   <span class="md-ellipsis">
-    Label transfer / projection on simulated cluster dataset
+    Transfer labels to simulated cells
     
   </span>
   
@@ -1032,57 +934,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    Latent space interpretation
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            Latent space interpretation
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1091,11 +942,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../pbmc_latent_explain/" class="md-nav__link">
+      <a href="../simulation_trajectory_show/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Interpreting CONCORD latent with gradient-based attribution
+    Follow a simulated trajectory across two batches
     
   </span>
   
@@ -1140,16 +991,14 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   <span class="md-ellipsis">
-    API
+    API reference
     
   </span>
   
@@ -1157,10 +1006,10 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            API
+            API reference
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1175,7 +1024,29 @@
         
   
   <span class="md-ellipsis">
-    Concord
+    Training and prediction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Constructor options
     
   </span>
   
@@ -1197,7 +1068,7 @@
         
   
   <span class="md-ellipsis">
-    Model
+    PyTorch components
     
   </span>
   
@@ -1219,7 +1090,7 @@
         
   
   <span class="md-ellipsis">
-    Utility
+    Data utilities
     
   </span>
   
@@ -1265,6 +1136,27 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../framework/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Method
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1278,9 +1170,120 @@
       
         
         
-          
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Gallery
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Gallery
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../galleries/cbce_show/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C. elegans and C. briggsae
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../galleries/huycke_show/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Intestine development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
           <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
@@ -1313,7 +1316,7 @@
         
   
   <span class="md-ellipsis">
-    Citation & Feedback
+    Citation and feedback
     
   </span>
   
@@ -1360,6 +1363,94 @@
               </div>
             
             
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of Contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of Contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#check-the-defaults-in-your-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Check the defaults in your installation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#override-a-small-set-of-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      Override a small set of options
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-vary-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      What to vary first
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What to vary first">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#representation-and-masking" class="md-nav__link">
+    <span class="md-ellipsis">
+      Representation and masking
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-and-neighborhood-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      Domain and neighborhood sampling
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memory-and-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      Memory and reproducibility
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
           
           
             <div class="md-content" data-md-component="content">
@@ -1369,8 +1460,7 @@
 
 
 
-  <h1>Hyperparameter guidance</h1>
-
+<p><a href="parameter_guidance.ipynb" download>Download this notebook</a></p>
 <script>
 (function (global, factory) {
     typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
@@ -1532,7 +1622,6 @@
         }, 1000)
       })
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -1808,24 +1897,24 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </style>
 <!-- End of mermaid configuration --><div class="jupyter-wrapper">
 <div class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23be300a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=guide-00">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The minimalist design of CONCORD reduces the number of tunable parameters, though several hyperparameters remain critical for optimal performance. While the default settings have been validated across diverse datasets, users are encouraged to explore the following parameters to further fine-tune performance.</p>
-<p>To check the default parameters, use following code:</p>
+<h1 id="choose-training-settings">Choose training settings<a class="anchor-link" href="#choose-training-settings">¶</a></h1><p>Inspect the defaults, then fit a short two-batch CPU example with CONCORD 1.1.0. The simulated counts let you try the settings without downloading data. They cannot establish a good setting for a real study.</p>
+<h2 id="check-the-defaults-in-your-installation">Check the defaults in your installation<a class="anchor-link" href="#check-the-defaults-in-your-installation">¶</a></h2><p><code>get_default_params()</code> lists the options accepted as additional constructor keywords. The constructor also accepts <code>adata</code>, <code>save_dir</code>, <code>copy_adata</code> and <code>verbose</code>. Inspect <code>model.config</code> for resolved values on your own data.</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd49cebd">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=guide-01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
 <clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-1">
@@ -1838,20 +1927,38 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span> <span class="nn">concord</span> <span class="k">as</span> <span class="nn">ccd</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span> <span class="nn">anndata</span> <span class="k">as</span> <span class="nn">ad</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">import</span> <span class="nn">scanpy</span> <span class="k">as</span> <span class="nn">sc</span>
-<span class="n">adata</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">pbmc3k_processed</span><span class="p">()</span> <span class="c1"># Use this example data or replace this with your own anndata object</span>
-<span class="n">adata</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">raw</span><span class="o">.</span><span class="n">to_adata</span><span class="p">()</span>
+<span class="kn">import</span> <span class="nn">concord</span> <span class="k">as</span> <span class="nn">ccd</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">Concord</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">rates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">256</span><span class="p">)</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="n">rates</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">256</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)</span>
+<span class="n">adata</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">AnnData</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>
+<span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"batch"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">256</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"B"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">256</span>
+
+<span class="n">genes</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">ul</span><span class="o">.</span><span class="n">select_features</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_top_features</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">batch_key</span><span class="o">=</span><span class="s2">"batch"</span><span class="p">)</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mf">1e4</span><span class="p">)</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">Concord</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">save_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">num_workers</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">get_default_params</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-1">import concord as ccd
+<div class="clipboard-copy-txt" id="cell-1">import anndata as ad
+import numpy as np
 import scanpy as sc
-adata = sc.datasets.pbmc3k_processed() # Use this example data or replace this with your own anndata object
-adata = adata.raw.to_adata()
+import concord as ccd
 
-model = ccd.Concord(adata)
+rng = np.random.default_rng(0)
+rates = np.linspace(0.3, 8, 256)
+counts = rng.poisson(rates, size=(512, 256)).astype("float32")
+adata = ad.AnnData(counts)
+adata.obs["batch"] = ["A"] * 256 + ["B"] * 256
+
+genes = ccd.ul.select_features(adata, n_top_features=128, batch_key="batch")
+sc.pp.normalize_total(adata, target_sum=1e4)
+sc.pp.log1p(adata)
+model = ccd.Concord(adata, save_dir=None, device="cpu", num_workers=0)
 model.get_default_params()</div>
 </div>
 </div>
@@ -1861,19 +1968,11 @@ model.get_default_params()</div>
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>concord - WARNING - No input feature list provided. It is recommended to first select features using the command `concord.ul.select_features()`.
-concord - WARNING - domain/batch information not found, all samples will be treated as from single domain/batch.
-concord - WARNING - Only one domain found in the data. Setting p_intra_domain to 1.0.
-</pre>
-</div>
-</div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[1]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>{'seed': 0,
+ 'legacy_verbose_sampling': True,
  'input_feature': None,
  'normalize_total': False,
  'log1p': False,
@@ -1918,6 +2017,7 @@ concord - WARNING - Only one domain found in the data. Setting p_intra_domain to
  'ivf_nprobe': 10,
  'pretrained_model': None,
  'preload_dense': False,
+ 'compact_masks': False,
  'num_workers': None,
  'chunked': False,
  'chunk_size': 10000,
@@ -1928,23 +2028,24 @@ concord - WARNING - Only one domain found in the data. Setting p_intra_domain to
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15478a6c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=guide-02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Only a few of the above hyperparameters significantly influence the latent representation, and we recommend keeping most default hyperparameters as is. You can override default hyperparameters by supplying the argument when constructing the Concord object. For example, here's a typical workflow:</p>
+<h2 id="override-a-small-set-of-options">Override a small set of options<a class="anchor-link" href="#override-a-small-set-of-options">¶</a></h2><p>Use raw counts for Seurat v3 selection, then normalize all genes before fitting. Setting <code>batch_key</code> above asks Scanpy to rank genes within batches. If a batch has too little variation for the fit, the default warns and retries with the same cells pooled. Set <code>batch_fallback="raise"</code> to require a batch-aware ranking.</p>
+<p>The separate <code>domain_key</code> below tells the sampler which cells share a batch. The settings use a small hidden layer and a validation split so we can inspect the training history. A fit without a save directory keeps its weights only in memory.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=50aafa57">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=guide-03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
 <clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-2">
@@ -1957,250 +2058,85 @@ concord - WARNING - Only one domain found in the data. Setting p_intra_domain to
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">feature_list</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">ul</span><span class="o">.</span><span class="n">select_features</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_top_features</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s1">'seurat_v3'</span><span class="p">)</span> <span class="c1"># Loosely select features based on Seurat v3 method (so that enough information is preserved)</span>
-<span class="c1"># Make sure adata.X is log-normalized (or use your preferred normalization method) before running Concord, otherwise specify 'normalize_total': True, 'log1p': True,</span>
-<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
-<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
 
-<span class="n">concord_args</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">'adata'</span><span class="p">:</span> <span class="n">adata</span><span class="p">,</span>
-        <span class="s1">'input_feature'</span><span class="p">:</span> <span class="n">feature_list</span><span class="p">,</span>
-        <span class="s1">'batch_size'</span><span class="p">:</span><span class="mi">128</span><span class="p">,</span> <span class="c1"># Batch size for training, adjust as needed</span>
-        <span class="s1">'latent_dim'</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="c1"># Latent dimension size, adjust as needed</span>
-        <span class="s1">'encoder_dims'</span><span class="p">:[</span><span class="mi">1000</span><span class="p">],</span> <span class="c1"># Encoder dimensions, recommended to be larger than latent_dim</span>
-        <span class="s1">'element_mask_prob'</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="c1"># Probability of masking elements, recommended to be between 0.2 and 0.6</span>
-        <span class="s1">'feature_mask_prob'</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span> <span class="c1"># Probability of masking features, recommended to be between 0.0 and 0.5</span>
-        <span class="s1">'clr_temperature'</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="c1"># Temperature for contrastive loss, recommended to be between 0.1 and 0.5</span>
-        <span class="s1">'clr_beta'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="c1"># Weight for hcl sampling, recommended to be between 0.5 and 2.0</span>
-        <span class="s1">'p_intra_domain'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="c1"># Enrichment probability for intra-domain sampling, recommended to be between 0.9 and 1.0, note the lower the value, the more dataset-specific information (may contain batch effects) is preserved</span>
-        <span class="s1">'n_epochs'</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span> <span class="c1"># Number of epochs for training, adjust as needed</span>
-        <span class="s1">'domain_key'</span><span class="p">:</span> <span class="s1">'batch'</span><span class="p">,</span> <span class="c1"># Key in adata.obs for batch labels</span>
-        <span class="s1">'verbose'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="c1"># Verbosity level, set to True for more detailed output</span>
-        <span class="s1">'preload_dense'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="c1"># Whether to preload dense matrix, set to False for very large datasets or if using multi-worker data loading</span>
-        <span class="s1">'seed'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="c1"># random seed for reproducibility</span>
-        <span class="s1">'device'</span><span class="p">:</span> <span class="s1">'cpu'</span><span class="p">,</span> <span class="c1"># Device for training, can be 'cpu', 'cuda' ('cuda:0,1,...'), or 'mps'</span>
-        <span class="s1">'save_dir'</span><span class="p">:</span> <span class="s1">'../../save'</span> <span class="c1"># Directory to save the model and results</span>
-    <span class="p">}</span>
-
-<span class="n">cur_ccd</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">Concord</span><span class="p">(</span><span class="o">**</span><span class="n">concord_args</span><span class="p">)</span>
-<span class="n">cur_ccd</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">output_key</span><span class="o">=</span><span class="s1">'Concord'</span><span class="p">)</span>
+<span class="n">fit</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">Concord</span><span class="p">(</span>
+    <span class="n">adata</span><span class="p">,</span> <span class="n">input_feature</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">domain_key</span><span class="o">=</span><span class="s2">"batch"</span><span class="p">,</span>
+    <span class="n">encoder_dims</span><span class="o">=</span><span class="p">[</span><span class="mi">128</span><span class="p">],</span> <span class="n">latent_dim</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">n_epochs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">train_frac</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">legacy_verbose_sampling</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">preload_dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">num_workers</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">save_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fit</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">save_model</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">history</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">history</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="p">[[</span><span class="s2">"epoch"</span><span class="p">,</span> <span class="s2">"train_loss"</span><span class="p">,</span> <span class="s2">"val_loss"</span><span class="p">,</span> <span class="s2">"lr"</span><span class="p">,</span> <span class="s2">"train_rows"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="s2">"Concord"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="s2">"Concord"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">n_obs</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-2">feature_list = ccd.ul.select_features(adata, n_top_features=2000, flavor='seurat_v3') # Loosely select features based on Seurat v3 method (so that enough information is preserved)
-# Make sure adata.X is log-normalized (or use your preferred normalization method) before running Concord, otherwise specify 'normalize_total': True, 'log1p': True,
-sc.pp.normalize_total(adata)
-sc.pp.log1p(adata)
+<div class="clipboard-copy-txt" id="cell-2">import pandas as pd
 
-concord_args = {
-        'adata': adata,
-        'input_feature': feature_list,
-        'batch_size':128, # Batch size for training, adjust as needed
-        'latent_dim': 300, # Latent dimension size, adjust as needed
-        'encoder_dims':[1000], # Encoder dimensions, recommended to be larger than latent_dim
-        'element_mask_prob': 0.4, # Probability of masking elements, recommended to be between 0.2 and 0.6
-        'feature_mask_prob': 0.2, # Probability of masking features, recommended to be between 0.0 and 0.5
-        'clr_temperature': 0.4, # Temperature for contrastive loss, recommended to be between 0.1 and 0.5
-        'clr_beta': 1.0, # Weight for hcl sampling, recommended to be between 0.5 and 2.0
-        'p_intra_domain': 1.0, # Enrichment probability for intra-domain sampling, recommended to be between 0.9 and 1.0, note the lower the value, the more dataset-specific information (may contain batch effects) is preserved
-        'n_epochs': 15, # Number of epochs for training, adjust as needed
-        'domain_key': 'batch', # Key in adata.obs for batch labels
-        'verbose': True, # Verbosity level, set to True for more detailed output
-        'preload_dense': True, # Whether to preload dense matrix, set to False for very large datasets or if using multi-worker data loading
-        'seed': 0, # random seed for reproducibility
-        'device': 'cpu', # Device for training, can be 'cpu', 'cuda' ('cuda:0,1,...'), or 'mps'
-        'save_dir': '../../save' # Directory to save the model and results
-    }
-
-cur_ccd = ccd.Concord(**concord_args)
-cur_ccd.fit_transform(output_key='Concord')</div>
+fit = ccd.Concord(
+    adata, input_feature=genes, domain_key="batch",
+    encoder_dims=[128], latent_dim=32, batch_size=64, n_epochs=3,
+    train_frac=0.9, legacy_verbose_sampling=False,
+    preload_dense=True, device="cpu", num_workers=0, seed=0, save_dir=None,
+)
+fit.fit_transform(save_model=False)
+history = pd.DataFrame(fit.history)
+print(history[["epoch", "train_loss", "val_loss", "lr", "train_rows"]])
+print(adata.obsm["Concord"].shape)
+assert adata.obsm["Concord"].shape == (adata.n_obs, 32)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Epoch 0 Training
+Epoch 0 Validation
+Epoch 1 Training
+Epoch 1 Validation
+Epoch 2 Training
+Epoch 2 Validation
+   epoch  train_loss  val_loss        lr  train_rows
+0      1    4.872322  4.633156  0.010000         384
+1      2    4.844915  4.634109  0.009409         384
+2      3    4.844629  4.634324  0.008853         384
+(512, 32)
+</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0c057894">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=guide-04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Below are a few key hyperparameters we recommend users pay particular attention to (also check out supplemental figure in our paper for our hyperparameter benchmarking result):</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ee1ff11">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="general-hyperparameters">General hyperparameters<a class="anchor-link" href="#general-hyperparameters">¶</a></h4>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5f0afa6">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><p><strong><code>input_feature</code></strong>: As highlighted in a recent study by <a href="https://doi.org/10.1038/s41592-025-02624-3">Zappia et al.</a>, feature selection can significantly influence the performance of data integration and, more broadly, dimensionality reduction. Although <strong>CONCORD</strong> is generally less sensitive to the input feature set compared to other methods, we still recommend applying mild feature selection to enrich for informative features.</p>
-<p>Current CONCORD supports two flavors of feature selection: the Seurat method and informative feature selection (<a href="https://doi.org/10.1182/blood.2020004801">Zhu et al., 2020</a>). See the <a href="https://qinzhu.github.io/Concord_documentation/api/utils/#concord.utils.select_features"><code>select_features</code> API</a> for details.</p>
-<p>Note that you may also supply your own feature set—generated by any method—via the <code>feature_list</code> argument, which simply takes a list of feature names (strings).</p>
-</li>
+<h2 id="what-to-vary-first">What to vary first<a class="anchor-link" href="#what-to-vary-first">¶</a></h2><p>Hold the preprocessing, features, cell order, split and seed fixed. Change one setting at a time. Compare label preservation and mixing across batches on the same cells, then check whether the conclusion holds across seeds. Training loss alone cannot tell you whether distinct populations have merged.</p>
+<h3 id="representation-and-masking">Representation and masking<a class="anchor-link" href="#representation-and-masking">¶</a></h3><ul>
+<li>Start with the default <code>latent_dim=100</code> and <code>encoder_dims=[1000]</code> when memory permits. Try fewer coordinates when the output matrix is large. Check whether rare populations remain distinguishable.</li>
+<li><code>element_mask_prob</code> controls masking individual nonzero values. <code>feature_mask_prob</code> masks whole features across a view. The defaults are 0.4 and 0.3. For very sparse counts, first try less masking and inspect how much signal remains in each view.</li>
+<li><code>clr_temperature</code> rescales similarity scores. Lower values emphasize differences between highly similar cells. Keep it fixed while comparing sampling methods.</li>
 </ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b197bc74">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong><code>latent_dim</code></strong>: Sets the dimensionality of CONCORD’s latent space. This should be large enough to capture the biological heterogeneity in your dataset. In general, there's little downside to using a moderately high value (e.g., ~30-100) — especially if you have a reasonable number of cells (e.g., &gt;10,000). For instance, if your dataset contains at least 10 distinct cell types, consider setting <code>latent_dim</code> to a value above 10. In our experience, 30-50 dimensions suffice for the <a href="https://qinzhu.github.io/Concord_documentation/galleries/huycke_show/">intestinal developmental atlas</a>, while we used 300 dimensions for the <a href="https://qinzhu.github.io/Concord_documentation/galleries/cbce_show/">C. elegans and C. briggsae atlas</a> to capture variation across more than 600 lineages. Therefore, for highly heterogeneous datasets, consider increasing this value. If you do, we recommend adjusting encoder_dims to be between the input dimension (i.e., number of genes) and the latent dimension, e.g., encoder_dims = [500].</li>
+<h3 id="domain-and-neighborhood-sampling">Domain and neighborhood sampling<a class="anchor-link" href="#domain-and-neighborhood-sampling">¶</a></h3><ul>
+<li><code>p_intra_domain=1.0</code> requests training batches from one domain at a time. Reduce it to allow comparisons across domains. Check for confounding if a condition or cell type occurs in just one batch.</li>
+<li><code>clr_beta</code> changes the weight of negatives already in the contrastive loss. Set it to zero for standard NT-Xent. The default of 1.0 gives more weight to similar negatives.</li>
+<li><code>p_intra_knn</code> changes which cells enter the batch. Its default of zero skips neighbor search. To try it, set <code>train_frac=1.0</code>, choose a positive fraction such as 0.2 and supply <code>sampler_emb</code> as a key in <code>obsm</code>. Without a supplied embedding, allow the initial <code>knn_warmup_epochs</code> plus at least one further epoch. Use <code>use_faiss=False</code> for the scikit-learn path.</li>
+<li>To isolate the effect of neighborhood sampling, compare runs with the same <code>clr_beta</code>. Both mechanisms can operate together. Setting <code>train_frac</code> below 1 disables kNN sampling.</li>
 </ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1612269a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><p><strong><code>element_mask_prob</code></strong> and <strong><code>feature_mask_prob</code></strong>: Specifies the fraction of elements and features masked during contrastive learning. This parameter controls the level of corruption applied to each input view and has a direct impact on the balance between robustness and resolution in the learned embedding.</p>
-<p>Masking a larger fraction of genes encourages the model to rely on coarse-grained co-expression programs. This typically improves robustness to noise and dropout but may reduce sensitivity to finer gene-level distinctions.</p>
-<p>Conversely, masking fewer genes allows the model to focus on smaller co-expression modules and subtle signals, which can enhance resolution. However, it also increases the risk of overfitting to noise and reduces the variation between augmented views, potentially weakening the contrastive learning signal and requiring more training epochs for convergence.</p>
-<p>We recommend setting <code>element_mask_prob</code> between <strong>0.2 and 0.6</strong>, and <code>feature_mask_prob</code> between <strong>0.0 and 0.4</strong> which empirically works well for most single-cell datasets. Users are encouraged to tune this hyperparameter based on dataset sparsity and heterogeneity.</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6503c669">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><p><strong><code>clr_temperature</code></strong>: Controls the sharpness of the similarity distribution in the contrastive loss, as described by <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Wang_Understanding_the_Behaviour_of_Contrastive_Loss_CVPR_2021_paper.pdf">Wang &amp; Liu, 2021</a>.</p>
-<p>This parameter influences the geometry of the learned latent space. Lower temperatures increase the emphasis on distinguishing between samples, leading to tighter alignment of positive pairs and stronger repulsion of negatives. This often results in more distinct and compact representations — ideal for discrete clusters — but may lead to over-separation in datasets with continuous structures (e.g., differentiation trajectories).</p>
-<p>In contrast, higher temperatures yield smoother embeddings that better preserve gradual transitions or continuous trajectories, albeit potentially at the cost of reduced cluster separation.</p>
-<p>We recommend experiment <code>clr_temperature</code> within the range of <strong>0.1 to 1.0</strong>.</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef08ce6b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong><code>batch_size</code></strong>: Increasing this value above the default (256) can substantially improve training speed. However, overly large batch sizes may degrade performance on small datasets. As a rule of thumb, set batch_size to between 1/100 and 1/1000 of your total number of cells and adjust based on your GPU memory capacity.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=76b320f3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong><code>n_epochs</code></strong>: The default value of 15 is sufficient for most cases, as CONCORD generally converges quickly. Reducing this value can decrease runtime, potentially at the cost of slightly reduced resolution. To monitor the contrastive loss convergence pattern, set <code>verbose=True</code>.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fdd9397b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong><code>p_intra_domain</code></strong>: Controls the probability of sampling cells from within the same dataset or domain (e.g., batch, condition, technology, or species). The default value of <strong>1.0</strong> generally works well for most cases. If you want the latent representation to capture more batch-specific signals, you may reduce this value to allow more inter-dataset sampling and contrasting.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bdcc336d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="hcl-and-knn-mode-for-hard-negative-sampling">HCL and kNN mode for hard-negative sampling<a class="anchor-link" href="#hcl-and-knn-mode-for-hard-negative-sampling">¶</a></h4>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e370ddc">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>CONCORD supports two modes of hard-negative sampling: the <code>hcl</code> method from Robinson et al., and the <code>kNN</code> method implemented by us. For details, refer to the <strong>Methods</strong> section of our paper. The default mode is <code>hcl</code>, but you can specify <code>kNN</code> or a hybrid of the two (though the hybrid has not been benchmarked). The sections below describe how to configure each mode.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2288376f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong><code>hcl</code> mode</strong>: Enabled by setting a non-zero value for <strong><code>clr_beta</code></strong>, which acts as a concentration parameter. Larger values of <strong><code>clr_beta</code></strong> focus sampling on points whose embeddings are already close to the anchor (resulting in harder negatives), which can lead to refined resolution. Setting <strong><code>clr_beta</code> = 0</strong> reverts to uniform sampling. The default value is 1.0; we do not recommend values larger than 5, as they may obscure global structure.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06b7f1dd">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><p><strong><code>kNN</code> mode</strong>: Enabled by setting a non-zero value for <strong><code>p_intra_knn</code></strong>, which controls the probability of sampling cells from within the same k-nearest-neighbor (kNN) neighborhood. The neighborhood size is defined by <strong><code>sampler_knn</code></strong> (default: 1/10 of the total number of cells, capped at a maximum of 1000). Neighborhoods are computed using the embedding specified by <strong><code>sampler_emb</code></strong>.</p>
-<p>The default for <strong><code>sampler_emb</code></strong> is <code>None</code>, which means CONCORD first computes an initial embedding using only dataset-aware sampling (without hard-negative sampling) for <strong><code>knn_warmup_epochs</code></strong> epochs (default: 2). After this warmup, it switches to joint dataset-aware and hard-negative sampling. Alternatively, you can provide a custom embedding (like <code>sampler_emb</code> = 'X_pca') from <code>adata.obsm</code>.</p>
-<p>Higher values of <strong><code>p_intra_knn</code></strong> encourage the model to contrast cells from nearby states, helping capture subtle local differences. However, we do not recommend setting this value above <strong>0.5</strong>, as it may limit global sampling and hinder the model's ability to learn broad cell type distinctions.</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09ffefb0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong><code>hcl</code> and <code>kNN</code> hybrid mode</strong>: This can be enabled by setting non-zero values for both <strong><code>clr_beta</code></strong> and <strong><code>p_intra_knn</code></strong>. Note that this configuration has not been benchmarked.</li>
+<h3 id="memory-and-reproducibility">Memory and reproducibility<a class="anchor-link" href="#memory-and-reproducibility">¶</a></h3><ul>
+<li><code>batch_size</code> sets a target. Compare the processed row and batch counts in <code>history</code>. Reserve at least two validation cells when enabling validation.</li>
+<li>Use <code>num_workers=0</code> for a single-process example. Preload only when the dense matrix and the training workspace fit. A float32 matrix alone takes approximately <code>4 * n_cells * n_selected_genes</code> bytes.</li>
+<li>For very sparse CPU data, consider <code>compact_masks=True</code> with on-demand loading. For backed data, review the chunked workflow in the API before selecting features. Chunking changes the sampling and learning rate schedule.</li>
+<li>Keep <code>legacy_verbose_sampling=True</code> and the original verbosity to repeat an older verbose run. For new comparisons, <code>False</code> keeps the sampling sequence independent of progress reporting.</li>
 </ul>
 </div>
 </div>
@@ -2253,7 +2189,8 @@ cur_ccd.fit_transform(output_key='Concord')</div>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2025 <a href="https://github.com/Gartner-Lab"  target="_blank" rel="noopener">Gartner Lab</a>
+      &copy; 2026 <a href="https://github.com/Gartner-Lab"  target="_blank" rel="noopener">Gartner Lab</a>
+
     </div>
   
   
@@ -2289,12 +2226,10 @@ cur_ccd.fit_transform(output_key='Concord')</div>
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "toc.integrate", "navigation.top", "navigation.sticky", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "navigation.expand", "navigation.mobile", "navigation.instant", "content.full_width"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.f1b6f286.min.js"></script>
-      
-        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
       
     
   </body>

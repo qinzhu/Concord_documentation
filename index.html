@@ -6,19 +6,23 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Learn shared single-cell embeddings across experiments with CONCORD.">
       
       
       
+        <link rel="canonical" href="https://qinzhu.github.io/Concord_documentation/">
       
-        <link rel="next" href="galleries/cbce_show/">
       
       
-      <link rel="icon" href="assets/images/favicon.png">
+        <link rel="next" href="notebooks/pbmc_tutorial/">
+      
+      
+      <link rel="icon" href="images/logo.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.5">
     
     
       
-        <title>CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery</title>
+        <title>Get started - CONCORD</title>
       
     
     
@@ -36,15 +40,11 @@
     
     
       
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
     
     
       <link rel="stylesheet" href="assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="stylesheets/concord.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -55,11 +55,11 @@
       
         <meta  property="og:type"  content="website" >
       
-        <meta  property="og:title"  content="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" >
+        <meta  property="og:title"  content="CONCORD" >
       
-        <meta  property="og:description"  content="None" >
+        <meta  property="og:description"  content="Learn shared single-cell embeddings across experiments with CONCORD." >
       
-        <meta  property="og:image"  content="./assets/images/social/index.png" >
+        <meta  property="og:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/index.png" >
       
         <meta  property="og:image:type"  content="image/png" >
       
@@ -67,15 +67,15 @@
       
         <meta  property="og:image:height"  content="630" >
       
-        <meta  property="og:url"  content="None" >
+        <meta  property="og:url"  content="https://qinzhu.github.io/Concord_documentation/" >
       
         <meta  name="twitter:card"  content="summary_large_image" >
       
-        <meta  name="twitter:title"  content="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" >
+        <meta  name="twitter:title"  content="CONCORD" >
       
-        <meta  name="twitter:description"  content="None" >
+        <meta  name="twitter:description"  content="Learn shared single-cell embeddings across experiments with CONCORD." >
       
-        <meta  name="twitter:image"  content="./assets/images/social/index.png" >
+        <meta  name="twitter:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/index.png" >
       
     
     
@@ -89,18 +89,13 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="purple">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#getting-started-with-concord" class="md-skip">
-          Skip to content
-        </a>
       
     </div>
     <div data-md-component="announce">
@@ -114,7 +109,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="." title="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" class="md-header__button md-logo" aria-label="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" data-md-component="logo">
+    <a href="." title="CONCORD" class="md-header__button md-logo" aria-label="CONCORD" data-md-component="logo">
       
   <img src="images/logo.png" alt="logo">
 
@@ -127,13 +122,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery
+            CONCORD
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Getting started
+              Get started
             
           </span>
         </div>
@@ -146,20 +141,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Use dark theme"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      <label class="md-header__button md-icon" title="Use dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Use light theme"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      <label class="md-header__button md-icon" title="Use light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
   
@@ -231,42 +226,7 @@
   
     
   
-  Getting started
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="galleries/cbce_show/" class="md-tabs__link">
-          
-  
-  Galleries
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="framework/" class="md-tabs__link">
-        
-  
-    
-  
-  Framework
+  Get started
 
       </a>
     </li>
@@ -306,24 +266,32 @@
   
     
     
-      
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="notebooks/simulation_clustereasy_classification_mode/" class="md-tabs__link">
+        <a href="api/main/" class="md-tabs__link">
           
   
-  Advanced tutorials
+  API reference
 
         </a>
       </li>
     
   
 
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="framework/" class="md-tabs__link">
+        
+  
     
+  
+  Method
+
+      </a>
+    </li>
   
 
       
@@ -334,14 +302,31 @@
     
     
       <li class="md-tabs__item">
-        <a href="api/main/" class="md-tabs__link">
+        <a href="galleries/cbce_show/" class="md-tabs__link">
           
   
-  API
+  Gallery
 
         </a>
       </li>
     
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="release/" class="md-tabs__link">
+        
+  
+    
+  
+  Release notes
+
+      </a>
+    </li>
   
 
       
@@ -380,7 +365,9 @@
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -389,16 +376,14 @@
   
 
 
-  
-
-<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="." title="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" class="md-nav__button md-logo" aria-label="CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery" data-md-component="logo">
+    <a href="." title="CONCORD" class="md-nav__button md-logo" aria-label="CONCORD" data-md-component="logo">
       
   <img src="images/logo.png" alt="logo">
 
     </a>
-    CONCORD - Contrastive Learning for Cross-domain Reconciliation and Discovery
+    CONCORD
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -416,106 +401,17 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  <span class="md-ellipsis">
-    Getting started
-    
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
       
       <a href="." class="md-nav__link md-nav__link--active">
         
   
   <span class="md-ellipsis">
-    Getting started
+    Get started
     
   </span>
   
 
       </a>
-      
-        
-
-  
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of Contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of Contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
-    <span class="md-ellipsis">
-      Description
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      Installation
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#optional-installations" class="md-nav__link">
-    <span class="md-ellipsis">
-      Optional Installations
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#getting-started" class="md-nav__link">
-    <span class="md-ellipsis">
-      Getting Started
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#license" class="md-nav__link">
-    <span class="md-ellipsis">
-      License
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#citation" class="md-nav__link">
-    <span class="md-ellipsis">
-      Citation
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -540,127 +436,10 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    Galleries
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            Galleries
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="galleries/cbce_show/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    C.elegans/C.briggsae Embryogenesis Atlas
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="galleries/huycke_show/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Intestine development Atlas
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="framework/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Framework
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -672,8 +451,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             Tutorials
           </label>
@@ -698,16 +477,14 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
         
           
-          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
             
   
   <span class="md-ellipsis">
-    scRNA-seq minimal example
+    scRNA-seq examples
     
   </span>
   
@@ -715,10 +492,10 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
             <span class="md-nav__icon md-icon"></span>
-            scRNA-seq minimal example
+            scRNA-seq examples
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -733,7 +510,7 @@
         
   
   <span class="md-ellipsis">
-    PBMC3k dataset, single batch
+    Encode PBMC3k with CONCORD
     
   </span>
   
@@ -743,57 +520,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    scRNA-seq batch integration
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            scRNA-seq batch integration
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -806,7 +532,7 @@
         
   
   <span class="md-ellipsis">
-    C. elegans Embryogenesis by Packer & Zhu et al.
+    Integrate C. elegans embryogenesis batches
     
   </span>
   
@@ -828,7 +554,29 @@
         
   
   <span class="md-ellipsis">
-    Intestine development by Huycke et al.
+    Integrate mouse intestine samples across sequencing lanes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="notebooks/pbmc_latent_explain/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inspect the genes associated with a latent coordinate
     
   </span>
   
@@ -866,16 +614,14 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
         
           
-          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
             
   
   <span class="md-ellipsis">
-    General guidance
+    Setup and guidance
     
   </span>
   
@@ -883,12 +629,56 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
-            General guidance
+            Setup and guidance
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Install and run
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assistant/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Run with AI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -901,7 +691,7 @@
         
   
   <span class="md-ellipsis">
-    Hyperparameter guidance
+    Choose training settings
     
   </span>
   
@@ -923,7 +713,7 @@
         
   
   <span class="md-ellipsis">
-    Conversion between Seurat and Anndata (R and Python)
+    Move a Seurat object to AnnData and back
     
   </span>
   
@@ -941,56 +731,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    Advanced tutorials
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            Advanced tutorials
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1011,16 +751,14 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
             
   
   <span class="md-ellipsis">
-    Label transfer and data projection
+    Advanced workflows
     
   </span>
   
@@ -1028,12 +766,34 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
-            Label transfer and data projection
+            Advanced workflows
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="notebooks/fit_and_project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fit a reference and project new cells
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1046,7 +806,7 @@
         
   
   <span class="md-ellipsis">
-    Label transfer / projection on simulated cluster dataset
+    Transfer labels to simulated cells
     
   </span>
   
@@ -1056,57 +816,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    Latent space interpretation
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            Latent space interpretation
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1115,11 +824,11 @@
   
   
     <li class="md-nav__item">
-      <a href="notebooks/pbmc_latent_explain/" class="md-nav__link">
+      <a href="notebooks/simulation_trajectory_show/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Interpreting CONCORD latent with gradient-based attribution
+    Follow a simulated trajectory across two batches
     
   </span>
   
@@ -1164,16 +873,14 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   <span class="md-ellipsis">
-    API
+    API reference
     
   </span>
   
@@ -1181,10 +888,10 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            API
+            API reference
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1199,7 +906,29 @@
         
   
   <span class="md-ellipsis">
-    Concord
+    Training and prediction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Constructor options
     
   </span>
   
@@ -1221,7 +950,7 @@
         
   
   <span class="md-ellipsis">
-    Model
+    PyTorch components
     
   </span>
   
@@ -1243,7 +972,7 @@
         
   
   <span class="md-ellipsis">
-    Utility
+    Data utilities
     
   </span>
   
@@ -1289,6 +1018,27 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="framework/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Method
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1302,9 +1052,120 @@
       
         
         
-          
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Gallery
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Gallery
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="galleries/cbce_show/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C. elegans and C. briggsae
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="galleries/huycke_show/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Intestine development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="release/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
           <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
@@ -1337,7 +1198,7 @@
         
   
   <span class="md-ellipsis">
-    Citation & Feedback
+    Citation and feedback
     
   </span>
   
@@ -1384,130 +1245,101 @@
               </div>
             
             
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of Contents">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
           
           
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
                   
+  
 
 
 
-<h1 id="getting-started-with-concord">Getting started with CONCORD <img alt="Alt text" height="80" src="images/logo.png" width="80," /></h1>
-<h2 id="description">Description</h2>
-<p>Revealing the underlying cell-state landscape from single-cell data requires overcoming the critical obstacles of <strong>batch integration</strong>, <strong>denoising</strong>, and <strong>dimensionality reduction</strong>. We present <strong>CONCORD</strong>, a unified framework that simultaneously addresses these challenges within a single self-supervised model. At its core, CONCORD implements a unified probabilistic sampling strategy that corrects batch effects via dataset-aware sampling and enhances biological resolution through hard-negative sampling. Remarkably, using only a minimalist neural network with a single hidden layer and contrastive learning, CONCORD surpasses state-of-the-art performance without relying on deep architectures, auxiliary losses, or external supervision. It seamlessly integrates data across batches, technologies, and even species to generate high-resolution cell atlases. The resulting latent representations are denoised and biologically meaningful—capturing gene co-expression programs, revealing detailed lineage trajectories, and preserving both local geometric relationships and global topological structures. We demonstrate CONCORD’s broad applicability across diverse datasets, establishing it as a general-purpose framework for learning unified, high-fidelity representations of cellular identity and dynamics.</p>
-<hr />
-<h2 id="installation">Installation</h2>
-<p>It is recommended to use <a href="https://conda.io/projects/conda/en/latest/user-guide/install/index.html">conda</a> to create and set up a clean virtual environment for CONCORD.</p>
-<h3 id="1-install-pytorch"><strong>1. Install PyTorch</strong></h3>
-<p>You must install the correct version of PyTorch based on your system's CUDA setup. Follow the instructions on the <a href="https://pytorch.org/get-started/locally/">official PyTorch website</a>.</p>
-<ul>
-<li><strong>For CPU:</strong>
-  <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>torchvision<span class="w"> </span>torchaudio
-</code></pre></div></li>
-<li><strong>For CUDA (adjust based on your GPU version):</strong>
-  <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>torchvision<span class="w"> </span>torchaudio<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cu118
-</code></pre></div></li>
-</ul>
-<h3 id="2-install-concord-stable-or-development"><strong>2. Install CONCORD (Stable or Development)</strong></h3>
-<h4 id="stable-version-pypi"><strong>Stable Version (PyPI)</strong></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>concord-sc
-</code></pre></div>
-<h4 id="development-version-github"><strong>Development Version (GitHub)</strong></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/Gartner-Lab/Concord.git
-</code></pre></div>
-<hr />
-<h2 id="optional-installations"><strong>Optional Installations</strong></h2>
-<h3 id="recommended-enable-additional-functionalities">(Recommended) Enable Additional Functionalities</h3>
-<p>For <strong>GO enrichment, benchmarking, and R integration</strong>, install:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;concord-sc[optional]&quot;</span>
-</code></pre></div></p>
-<h3 id="optional-install-faiss-for-accelerated-knn-mode">(Optional) Install FAISS for Accelerated kNN mode</h3>
-<blockquote>
-<p><strong>Note:</strong> If using <strong>Mac</strong>, you may need to disable FAISS when running Concord:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">cur_ccd</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">Concord</span><span class="p">(</span><span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">,</span> <span class="n">input_feature</span><span class="o">=</span><span class="n">feature_list</span><span class="p">,</span> <span class="n">use_faiss</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
-</code></pre></div></p>
-</blockquote>
-<ul>
-<li><strong>FAISS with GPU:</strong>
-  <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>install<span class="w"> </span>faiss-gpu
-</code></pre></div></li>
-<li><strong>FAISS with CPU:</strong>
-  <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pip<span class="w"> </span>install<span class="w"> </span>faiss-cpu
-</code></pre></div></li>
-</ul>
-<h3 id="optional-integration-with-viscello">(Optional) Integration with VisCello</h3>
-<p>CONCORD integrates with the <strong>R package VisCello</strong>, a tool for interactive visualization.<br />
-To explore results interactively, visit <a href="https://github.com/kimpenn/VisCello">VisCello GitHub</a> for more details.</p>
-<hr />
-<h2 id="getting-started">Getting Started</h2>
-<p>Concord integrates seamlessly with <code>anndata</code> objects. 
-Single-cell datasets, such as 10x Genomics outputs, can easily be loaded into an <code>annData</code> object using the <a href="https://scanpy.readthedocs.io/"><code>Scanpy</code></a> package. If you're using R and have data in a <code>Seurat</code> object, you can convert it to <code>anndata</code> format by following this <a href="https://qinzhu.github.io/Concord_documentation/">tutorial</a>. 
-In this quick-start example, we'll demonstrate CONCORD using the <code>pbmc3k</code> dataset provided by the <code>scanpy</code> package.</p>
-<h3 id="load-package-and-data">Load package and data</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Load required packages</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">import</span> <span class="nn">concord</span> <span class="k">as</span> <span class="nn">ccd</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">import</span> <span class="nn">scanpy</span> <span class="k">as</span> <span class="nn">sc</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kn">import</span> <span class="nn">torch</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Load and prepare example data</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">adata</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">pbmc3k_processed</span><span class="p">()</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">adata</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">raw</span><span class="o">.</span><span class="n">to_adata</span><span class="p">()</span>  <span class="c1"># Assume starting from raw counts</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="c1"># (Optional) Select top variably expressed/accessible features for analysis (other methods besides seurat_v3 available)</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">feature_list</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">ul</span><span class="o">.</span><span class="n">select_features</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_top_features</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s1">&#39;seurat_v3&#39;</span><span class="p">)</span> <span class="c1"># For complex dataset, increase n_top_features may be necessary</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span> <span class="c1"># Normalize counts per cell</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span> <span class="c1"># Log-transform data</span>
-</code></pre></div>
-<h3 id="run-concord">Run CONCORD:</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Set device to cpu or to gpu (if your torch has been set up correctly to use GPU), for mac you can use either torch.device(&#39;mps&#39;) or torch.device(&#39;cpu&#39;)</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s1">&#39;cuda:0&#39;</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s1">&#39;cpu&#39;</span><span class="p">)</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># Initialize Concord with an AnnData object, skip input_feature to use all features, set preload_dense=False if your data is very large</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Provide &#39;domain_key&#39; if integrating across batches, see below</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">cur_ccd</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">Concord</span><span class="p">(</span><span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">,</span> <span class="n">input_feature</span><span class="o">=</span><span class="n">feature_list</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">preload_dense</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> 
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="c1"># Encode data, saving the latent embedding in adata.obsm[&#39;Concord&#39;]</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">cur_ccd</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">output_key</span><span class="o">=</span><span class="s1">&#39;Concord&#39;</span><span class="p">)</span>
-</code></pre></div>
-<p><strong>Batch Integration</strong>: To integrate data across different batches, provide the <code>domain_key</code> parameter (the column name in adata.obs containing batch labels).</p>
-<p><strong>Best Practice</strong>: Always use the most <strong>granular</strong> label available for your <code>domain_key</code>. For example, if a dataset contains multiple experiments from different labs, species or technologies, use the experiment ID rather than broad categories like lab, species or technology. This prevents the model from learning batch effects during contrasting.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a># Not run for this example
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a># cur_ccd = ccd.Concord(adata=adata, input_feature=feature_list, domain_key=&#39;batch&#39;, device=device, preload_dense=True) 
-</code></pre></div>
-<h3 id="visualization">Visualization:</h3>
-<p>CONCORD latent embeddings are designed for direct use in UMAP, t-SNE, or kNN graph construction.</p>
-<ul>
-<li>Use all dimensions: Unlike PCA, do not subset the latent space; use the full embedding for all downstream tasks.</li>
-<li>Distance: We recommend using cosine distance (metric='cosine') rather than Euclidean distance.</li>
-</ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ccd</span><span class="o">.</span><span class="n">ul</span><span class="o">.</span><span class="n">run_umap</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">source_key</span><span class="o">=</span><span class="s1">&#39;Concord&#39;</span><span class="p">,</span> <span class="n">result_key</span><span class="o">=</span><span class="s1">&#39;Concord_UMAP&#39;</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">min_dist</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;cosine&#39;</span><span class="p">)</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Plot the UMAP embeddings</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">color_by</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;n_genes&#39;</span><span class="p">,</span> <span class="s1">&#39;louvain&#39;</span><span class="p">]</span> <span class="c1"># Choose which variables you want to visualize</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">ccd</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">plot_embedding</span><span class="p">(</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">adata</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;Concord_UMAP&#39;</span><span class="p">,</span> <span class="n">color_by</span><span class="o">=</span><span class="n">color_by</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">point_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">legend_loc</span><span class="o">=</span><span class="s1">&#39;on data&#39;</span><span class="p">,</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">save_path</span><span class="o">=</span><span class="s1">&#39;Concord_UMAP.png&#39;</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="p">)</span>
-</code></pre></div>
-<p>The latent space produced by CONCORD often capture complex biological structures that may not be fully visualized in 2D projections. We recommend exploring the latent space using a 3D UMAP to more effectively capture and examine the intricacies of the data. For example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">ccd</span><span class="o">.</span><span class="n">ul</span><span class="o">.</span><span class="n">run_umap</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">source_key</span><span class="o">=</span><span class="s1">&#39;Concord&#39;</span><span class="p">,</span> <span class="n">result_key</span><span class="o">=</span><span class="s1">&#39;Concord_UMAP_3D&#39;</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">min_dist</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;cosine&#39;</span><span class="p">)</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1"># Plot the 3D UMAP embeddings</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kn">import</span> <span class="nn">plotly.io</span> <span class="k">as</span> <span class="nn">pio</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">pio</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">default</span> <span class="o">=</span> <span class="s1">&#39;notebook&#39;</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">col</span> <span class="o">=</span> <span class="s1">&#39;louvain&#39;</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">plot_embedding_3d</span><span class="p">(</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">adata</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;Concord_UMAP_3D&#39;</span><span class="p">,</span> <span class="n">color_by</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> 
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">save_path</span><span class="o">=</span><span class="s1">&#39;Concord_UMAP_3D.html&#39;</span><span class="p">,</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">point_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">1500</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">1000</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="p">)</span>
-</code></pre></div>
-<hr />
-<h2 id="license">License</h2>
-<p>This project is licensed under the <strong>MIT License</strong>.<br />
-See the <a href="https://github.com/Gartner-Lab/Concord/blob/main/LICENSE.md">LICENSE</a> file for details.</p>
-<h2 id="citation">Citation</h2>
-<p>If you use <strong>CONCORD</strong> in your research, please cite the following preprint:</p>
-<p><strong>"Revealing a coherent cell state landscape across single-cell datasets with CONCORD"</strong><br />
-<a href="https://www.biorxiv.org/content/10.1101/2025.03.13.643146v1"><em>bioRxiv</em>, 2025</a></p>
+
+<div class="cc-start">
+<section class="cc-hero" aria-labelledby="welcome">
+<div class="cc-intro">
+<a class="cc-tag" href="release/"><strong>v1.1.0</strong> AI-enhanced release <span aria-hidden="true">→</span></a>
+<h1 id="welcome">Map cell states<br><em>across datasets.</em></h1>
+<p>CONCORD brings single-cell experiments into a shared space. Integrate batches, explore cell populations and project new cells with the same encoder.</p>
+<div class="cc-actions">
+<a href="galleries/cbce_show/" class="cc-btn cc-primary">Explore the atlas <span aria-hidden="true">→</span></a>
+<a href="#demo" data-route="ai" class="cc-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c0 6-3 9-8 9 5 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9ZM19 2v6m-3-3h6"/></svg> Run with AI</a>
+</div>
+<div class="cc-links"><a href="#demo" data-route="terminal">Install CONCORD</a><span>·</span><a href="notebooks/pbmc_tutorial/">PBMC3k tutorial</a><span>·</span><a href="https://github.com/Gartner-Lab/Concord">GitHub ↗</a><span>·</span><a href="https://doi.org/10.1038/s41587-025-02950-z">Paper ↗</a></div>
+</div>
+<div class="cc-chart cc-compact" data-atlas="cbce">
+<a class="cc-fallback" href="galleries/cbce_show/"><img loading="lazy" src="galleries/cbce/cbce_hcl_embryotime.png" alt="Embryo time on the C. elegans and C. briggsae atlas"></a>
+</div>
+</section>
+<section class="cc-perf" aria-label="Preloaded CPU benchmark">
+<div class="cc-perf-label"><a href="release/#cpu-benchmark">CPU benchmark <span aria-hidden="true">↗</span></a><span>v1.1.0 vs v1.0.13</span></div>
+<div><strong>1.50×</strong><span>speedup</span></div>
+<div><strong>11.8%</strong><span>less peak memory</span></div>
+<div><strong>5/5</strong><span>identical embeddings</span></div>
+</section>
+<p class="cc-note">Median of five paired runs · 4,096 simulated cells × 2,000 features · Apple silicon · One CPU thread · Dense preload</p>
+<section class="cc-first" id="demo" aria-labelledby="start-title">
+<div class="cc-path">
+<h2 id="start-title">Run your first example</h2>
+<p>Fit 512 simulated cells, reload the encoder and project 64 more. No research data or GPU needed.</p>
+<div class="cc-picker" role="group" aria-label="Choose how to run CONCORD">
+<button aria-pressed="true" data-option="terminal" aria-controls="terminal">Terminal</button><button aria-pressed="false" data-option="ai" aria-controls="ai">AI assistant</button><button aria-pressed="false" data-option="python" aria-controls="python">Python</button>
+</div>
+</div>
+<div class="cc-examples">
+<div class="cc-method" id="terminal">
+<div class="cc-snippet"><div class="cc-bar"><span>Terminal</span><button data-copy="shell-code">Copy commands</button></div><pre><code id="shell-code">python -m pip install torch==2.5.1
+python -m pip install https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip
+python -m pip check
+python -m concord.demo</code></pre></div>
+<p>Use a fresh Python 3.12 environment. This installs the <a href="https://github.com/Gartner-Lab/Concord/tree/v1.1.0">1.1.0 release from GitHub</a>. See <a href="quickstart/#installation">installation options</a>.</p>
+</div>
+<div class="cc-method" id="ai">
+<div class="cc-snippet"><div class="cc-bar"><span>Prompt</span><button data-copy="agent-code">Copy prompt</button></div><pre><code id="agent-code">Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use a supplied checkout or wheel, or install the official tag from https://github.com/Gartner-Lab/Concord/archive/refs/tags/v1.1.0.zip (or concord-sc==1.1.0 if available on PyPI). Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.</code></pre></div>
+<p>Paste in a coding assistant with local terminal access. <a href="downloads/concord-quickstart.zip" download>Download the skill</a> or <a href="assistant/">see instructions</a>.</p>
+</div>
+<div class="cc-method" id="python">
+<div class="cc-snippet"><div class="cc-bar"><span>Python</span><button data-copy="python-code">Copy Python</button></div><pre><code id="python-code">from concord.demo import run_demo
+
+result = run_demo("concord-demo")
+print(result["embedding_shape"])  # [576, 100]</code></pre></div>
+<p>After <a href="quickstart/#installation">installing 1.1.0</a>, run this in a notebook or Python session. Use a fresh output directory.</p>
+</div>
+<div role="status" id="cc-status"></div>
+</div>
+</section>
+<section class="cc-learn" aria-labelledby="next-title">
+<h2 id="next-title">Explore scRNA-seq datasets</h2>
+<div class="cc-cards">
+<a href="notebooks/pbmc_tutorial/"><span>01 &nbsp; / &nbsp; Human blood</span><h3>PBMC3k ↗</h3><p>Start with raw counts, train an encoder and explore eight cell populations.</p></a>
+<a href="notebooks/tutorial_celegans/"><span>02 &nbsp; / &nbsp; Embryogenesis</span><h3>C. elegans ↗</h3><p>Integrate batches and compare cell type with recorded embryo time.</p></a>
+<a href="notebooks/concord_Huycke/"><span>03 &nbsp; / &nbsp; Mouse intestine</span><h3>Intestine development ↗</h3><p>Combine sequencing lanes and explore mesenchymal subtypes.</p></a>
+</div>
+<p class="cc-further">Advanced workflows<span> &nbsp; · &nbsp; </span><a href="notebooks/fit_and_project/">Fit a reference and project new cells</a><span> &nbsp; · &nbsp; </span><a href="api/main/">API reference</a></p>
+</section>
+<p class="cc-credits">CONCORD · Contrastive Learning for Cross-domain Reconciliation and Discovery<br>Qin Zhu and colleagues · Gartner Lab, UCSF · <a href="about/">Cite the paper</a> · <a href="LICENSE/">MIT license</a></p>
+</div>
 
 
 
@@ -1520,6 +1352,8 @@ See the <a href="https://github.com/Gartner-Lab/Concord/blob/main/LICENSE.md">LI
 
 
 
+
+  
 
 
 
@@ -1548,7 +1382,8 @@ See the <a href="https://github.com/Gartner-Lab/Concord/blob/main/LICENSE.md">LI
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2025 <a href="https://github.com/Gartner-Lab"  target="_blank" rel="noopener">Gartner Lab</a>
+      &copy; 2026 <a href="https://github.com/Gartner-Lab"  target="_blank" rel="noopener">Gartner Lab</a>
+
     </div>
   
   
@@ -1584,13 +1419,21 @@ See the <a href="https://github.com/Gartner-Lab/Concord/blob/main/LICENSE.md">LI
     </div>
     
     
-    <script id="__config" type="application/json">{"base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "toc.integrate", "navigation.top", "navigation.sticky", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "navigation.expand", "navigation.mobile", "navigation.instant", "content.full_width"], "search": "assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    <script id="__config" type="application/json">{"base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
     
+  
       <script src="assets/javascripts/bundle.f1b6f286.min.js"></script>
       
-        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-      
     
+  
+    <script defer src="javascripts/worm-density.js"></script>
+    <script defer src="javascripts/cbce_hcl.js"></script>
+    
+      <script defer src="javascripts/start.js"></script>
+    
+  
+  <script defer src="javascripts/atlas.js"></script>
+
   </body>
 </html>
