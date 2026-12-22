@@ -1454,24 +1454,24 @@
 <p>One skill covers setup, examples in Python and R, and analysis of your own data. Ask <code>$concord</code> for the task you want. CONCORD runs locally and requires no AI service or API key.</p>
 <p><a class="md-button md-button--primary" href="../downloads/concord.zip">Download the CONCORD skill</a>
 <a class="md-button" href="#skill">Installation instructions</a></p>
-<p>The ZIP includes the Seurat example, AnnData scripts and <a href="../downloads/concord-api.txt">parameter guide</a>. It works with <a href="../quickstart/">CONCORD 1.1.0</a> and <a href="../release/#v111">v1.1.1</a>. <a href="#dataset">Start with your own dataset →</a></p>
+<p>The ZIP includes the Seurat example, AnnData scripts and <a href="../downloads/concord-api.txt">parameter guide</a>. The <a href="../quickstart/">CONCORD 1.1.1 wheel</a> includes the same skill. The ZIP also works with 1.1.0. <a href="#dataset">Start with your own dataset →</a></p>
 <h2 id="prompts">Copy an example prompt</h2>
 <p>Choose a task and copy the prompt into your assistant. The third option asks for a plan without running a fit.</p>
 <div class="cc-prompts">
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">R / Seurat</label><label for="__tabbed_1_3">Settings</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Install Gartner Lab’s CONCORD 1.1.0 (concord-sc) in a fresh Python 3.12 environment with CPU PyTorch. Use the supplied checkout or wheel, or the exact PyPI version if available. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved. If 1.1.0 is unavailable, ask me for the checkout or wheel.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>In a fresh Python 3.12 environment with CPU PyTorch, install Gartner Lab’s CONCORD (concord-sc==1.1.1) from PyPI or the matching local wheel. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved.
 </code></pre></div>
 <p><a href="../downloads/concord-prompt.txt">Download this prompt</a> · <a href="../quickstart/">Run the commands yourself</a></p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Run the two-fit CONCORD PBMC3k tutorial in Seurat 5. Use assets/seurat in the CONCORD skill or get the ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.0. Run example.R with the public Scanpy data. Verify both 2,638 × 100 embeddings, barcode order and metadata. Show the original sample and the simulated PCA and CONCORD panels. Compare mixing within cell types with label preservation. Explain which effect was simulated.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Run the two-fit CONCORD PBMC3k tutorial in Seurat 5. Use assets/seurat in the CONCORD skill or get the ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.1. Run example.R with the public Scanpy data. Verify both 2,638 × 100 embeddings, barcode order and metadata. Show the original sample and the simulated PCA and CONCORD panels. Compare mixing within cell types with label preservation. Explain which effect was simulated.
 </code></pre></div>
 <p><a href="../seurat/">Read the R tutorial</a> · <a href="../downloads/CONCORD-Seurat.zip">Download the example ZIP</a></p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Help me plan a CONCORD 1.1.0 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask for any missing details about data format, cell and gene counts, normalization, batch sizes, available RAM and the analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Help me plan a CONCORD 1.1.1 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask for any missing details about data format, cell and gene counts, normalization, batch sizes, available RAM and the analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
 </code></pre></div>
 <p><a href="#parameters">See the parameter guide</a> · <a href="../downloads/concord-parameters.json">Get constructor defaults as JSON</a></p>
 </div>
