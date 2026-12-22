@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Copy a CONCORD prompt, download the quickstart skill and choose parameters for AnnData and Seurat.">
+        <meta name="description" content="Use one CONCORD skill for installation, Seurat, AnnData, batch choices and projection, or copy a prompt.">
       
       
       
@@ -59,7 +59,7 @@
       
         <meta  property="og:title"  content="Run with AI - CONCORD" >
       
-        <meta  property="og:description"  content="Copy a CONCORD prompt, download the quickstart skill and choose parameters for AnnData and Seurat." >
+        <meta  property="og:description"  content="Use one CONCORD skill for installation, Seurat, AnnData, batch choices and projection, or copy a prompt." >
       
         <meta  property="og:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/assistant.png" >
       
@@ -75,7 +75,7 @@
       
         <meta  name="twitter:title"  content="Run with AI - CONCORD" >
       
-        <meta  name="twitter:description"  content="Copy a CONCORD prompt, download the quickstart skill and choose parameters for AnnData and Seurat." >
+        <meta  name="twitter:description"  content="Use one CONCORD skill for installation, Seurat, AnnData, batch choices and projection, or copy a prompt." >
       
         <meta  name="twitter:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/assistant.png" >
       
@@ -936,7 +936,7 @@
         <li class="md-nav__item">
   <a href="#skill" class="md-nav__link">
     <span class="md-ellipsis">
-      Install the quickstart skill
+      Install the CONCORD skill
     </span>
   </a>
   
@@ -1401,7 +1401,7 @@
         <li class="md-nav__item">
   <a href="#skill" class="md-nav__link">
     <span class="md-ellipsis">
-      Install the quickstart skill
+      Install the CONCORD skill
     </span>
   </a>
   
@@ -1451,10 +1451,10 @@
 
 
 <h1 id="run-concord-with-ai">Run CONCORD with AI</h1>
-<p>Try CONCORD on example cells or process your own AnnData file with a coding assistant. Both skills run the Python package locally. CONCORD itself requires no AI service or API key.</p>
-<p><a class="md-button md-button--primary" href="../downloads/concord-quickstart.zip">Quickstart skill</a>
-<a class="md-button" href="../downloads/concord-process-dataset.zip">Dataset skill</a></p>
-<p>Choose <a href="#skill">Quickstart</a> for installation, a synthetic example or Seurat. Choose <a href="#dataset">Process a dataset</a> for an existing <code>.h5ad</code> file. Both work with <a href="../quickstart/">CONCORD 1.1.0</a> and the <a href="../release/#v111">v1.1.1 preview</a>. See the <a href="../downloads/concord-api.txt">API guide for assistants</a>.</p>
+<p>One skill covers setup, examples in Python and R, and analysis of your own data. Ask <code>$concord</code> for the task you want. CONCORD runs locally and requires no AI service or API key.</p>
+<p><a class="md-button md-button--primary" href="../downloads/concord.zip">Download the CONCORD skill</a>
+<a class="md-button" href="#skill">Installation instructions</a></p>
+<p>The ZIP includes the Seurat example, AnnData scripts and <a href="../downloads/concord-api.txt">parameter guide</a>. It works with <a href="../quickstart/">CONCORD 1.1.0</a> and the <a href="../release/#v111">v1.1.1 preview</a>. <a href="#dataset">Start with your own dataset →</a></p>
 <h2 id="prompts">Copy an example prompt</h2>
 <p>Choose a task and copy the prompt into your assistant. The third option asks for a plan without running a fit.</p>
 <div class="cc-prompts">
@@ -1466,7 +1466,7 @@
 <p><a href="../downloads/concord-prompt.txt">Download this prompt</a> · <a href="../quickstart/">Run the commands yourself</a></p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Run the CONCORD Seurat 5 example locally using only Seurat&#39;s built-in pbmc_small object. Use the tutorial and example ZIP at https://qinzhu.github.io/Concord_documentation/seurat/ and a Python 3.12 environment with CPU PyTorch and concord-sc==1.1.0. Set CONCORD_PYTHON to that environment&#39;s interpreter and run example.R in the extracted folder. Verify 80 cells by 16 dimensions in the original barcode order and unchanged metadata. Show the Seurat UMAP, report versions and explain what batch = &quot;groups&quot; does.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Run the CONCORD Seurat 5 example with pbmc_small. Use assets/seurat in the CONCORD skill or get the example ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.0. Run example.R in the extracted folder. Check the 80 × 16 embedding, barcode order and original metadata. Show the same UMAP by example batch and PBMC3k cell type. Explain where each label came from and which one the sampler used.
 </code></pre></div>
 <p><a href="../seurat/">Read the R tutorial</a> · <a href="../downloads/CONCORD-Seurat.zip">Download the example ZIP</a></p>
 </div>
@@ -1478,31 +1478,27 @@
 </div>
 </div>
 </div>
-<h2 id="skill">Install the quickstart skill</h2>
-<p><strong>CONCORD Quickstart</strong> bundles setup instructions, Python and R checks, and a concise reference for choosing parameters. The installation prompts use the published version.</p>
+<h2 id="skill">Install the CONCORD skill</h2>
 <ol>
-<li><a href="../downloads/concord-quickstart.zip">Download the skill ZIP</a> and unzip it.</li>
-<li>For Codex, put the <code>concord-quickstart</code> folder in your project's <code>.agents/skills/</code> directory. If the checkout already contains the updated skill, use that copy. Other assistants can read <code>SKILL.md</code> and <code>references/api.md</code> directly.</li>
-<li>Start a session in that project and ask for one of the workflows below. The assistant still needs access to the Python package and, for R, the <a href="../downloads/CONCORD-Seurat.zip">separate Seurat example</a>.</li>
+<li><a href="../downloads/concord.zip">Download the ZIP</a> and extract the <code>concord</code> folder. Keep <code>SKILL.md</code>, <code>references/</code>, <code>scripts/</code>, <code>agents/</code> and <code>assets/</code> together.</li>
+<li>For Codex, place the folder at <code>.agents/skills/concord/</code> in your project. If your checkout already has the skill, use it there. Other assistants can read <code>SKILL.md</code> directly.</li>
+<li>Start a session in that project and ask for a task. The assistant needs access to Python and, for the Seurat example, R. The skill can guide installation.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Use $concord-quickstart to run the offline Python demo and show the reload check.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Use $concord to run the offline Python demo and show the reload check.
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Use $concord-quickstart to run the Seurat example and show the UMAP in R.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Use $concord to run the Seurat example and show the UMAP by batch and cell type.
 </code></pre></div>
+<p>If you installed an earlier quickstart or dataset skill, switch to <code>$concord</code>. Both previous download links now deliver this same folder.</p>
 <h2 id="dataset">Process your own dataset</h2>
-<p>The <strong>concord-process-dataset</strong> skill includes three commands for inspection, fitting and projection. It also includes guides to batch choice, parameter settings and large datasets. Start by inspecting your file before deciding how to fit it.</p>
-<ol>
-<li><a href="../downloads/concord-process-dataset.zip">Download and unzip the dataset skill</a>. Keep the scripts and references together. For Codex, place the folder under your project's <code>.agents/skills/</code> directory. Other assistants can read its <code>SKILL.md</code> directly.</li>
-<li>Use an environment with <code>concord-sc</code> 1.1.0 or 1.1.1, PyTorch and AnnData 0.11 or newer. Start a session in your project. Replace <code>cells.h5ad</code> with the path to your local file.</li>
-<li>Ask the assistant to explain the input and design before training. Check what files your assistant can access. Avoid including private data, identifiers or credentials in prompts.</li>
-</ol>
+<p>Use the same skill to inspect a local <code>.h5ad</code> file, choose settings, fit CONCORD and project new cells. The scripts require PyTorch, <code>concord-sc</code> 1.1.0 or 1.1.1 and AnnData 0.11 or newer. Check what your assistant can access and keep private identifiers and credentials out of prompts.</p>
+<p>Start with inspection. Replace <code>cells.h5ad</code> with the path to your file.</p>
 <div class="cc-prompts">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Use $concord-process-dataset to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts, flag technical groups confounded with biology, estimate memory, and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Use $concord to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts, flag technical groups confounded with biology, estimate memory, and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
 </code></pre></div>
 </div>
 <p>After reviewing the proposed settings, ask for a fit. Substitute the correct layer and metadata names. Omit the batch field if the data come from one sample.</p>
 <div class="cc-prompts">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Use $concord-process-dataset to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Use $concord to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
 </code></pre></div>
 </div>
 <h3 id="run-the-same-workflow-from-a-terminal">Run the same workflow from a terminal</h3>
@@ -1562,7 +1558,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Expression scale.</strong> For Seurat v3 gene ranking in Python, start with counts. Normalize across the full gene set and log-transform once. The dataset skill requests up to 3,000 genes, or half the eligible genes below 6,000, and uses the median library size. To follow the PBMC3k tutorial, set <code>--n-features 2000 --target-sum 10000</code>. The R script uses normalized Seurat layers directly.</p>
+<p><strong>Expression scale.</strong> For Seurat v3 gene ranking in Python, start with counts. Normalize across the full gene set and log-transform once. The AnnData workflow requests up to 3,000 genes, or half the eligible genes below 6,000, and uses the median library size. To follow the PBMC3k tutorial, set <code>--n-features 2000 --target-sum 10000</code>. The R script uses normalized Seurat layers directly.</p>
 <p><strong>Batches.</strong> Use a complete technical batch field when appropriate. Omit the field for pooled training. Under default sampling, fewer than four distinct cells cannot form a minibatch. A pooled retry for <a href="../api/utils/#selecting-features">gene selection</a> leaves the training sampler unchanged.</p>
 <p><strong>Memory.</strong> A dense float32 input takes approximately <code>4 × cells × selected genes</code> bytes before training and outputs. One million cells and 2,000 genes would take about 8 GB just for that matrix. Start with sparse input when RAM is limited. Review <a href="../quickstart/#choosing-a-loader">loader options</a> before requesting preloading, compact masks or chunking.</p>
 <h3 id="give-an-assistant-the-api">Give an assistant the API</h3>
@@ -1574,7 +1570,7 @@
 <h2 id="results">Check the result</h2>
 <p><strong>Python demo</strong> · The fit uses 512 simulated cells and projects 64 more with reversed gene order. Check <code>summary.json</code> for a <code>[576, 100]</code> embedding, a checkpoint ID and the maximum reload error. The output folder also contains <code>cells.h5ad</code>, <code>model/</code> and <code>embedding.png</code>.</p>
 <p><img alt="Two principal components of the 576 simulated cells, colored by their three generated groups" src="../images/demo.png" width="570" /></p>
-<p><strong>R demo</strong> · Check that <code>Embeddings(pbmc, "concord")</code> has 80 rows and 16 columns and that its barcodes match the original object. The <a href="../seurat/#plot">Seurat UMAP</a> uses these coordinates. The R preview fits an embedding without saving a model checkpoint.</p>
+<p><strong>R demo</strong> · Check that <code>Embeddings(pbmc, "concord")</code> has 80 rows and 16 columns and that its barcodes match the original object. The <a href="../seurat/#plot">two Seurat panels</a> color a single UMAP by demonstration batch and by reference cell type. The R preview fits an embedding without saving a model checkpoint.</p>
 <p><strong>Public PBMC3k</strong> · For a larger example, ask for <code>python -m concord.demo --dataset pbmc3k --output pbmc-demo</code>. Scanpy may download two files. The <a href="../notebooks/pbmc_tutorial/">walkthrough</a> explains the 2,638-cell fit. These checks verify the software. Assess biological signal and batch mixing separately on your dataset.</p>
 
 

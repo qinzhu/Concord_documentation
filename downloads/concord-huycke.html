@@ -333,6 +333,17 @@ body[data-md-color-scheme=slate] {
   .md-typeset .md-button { margin-bottom:.32rem; max-width:100%; }
 }
 
+/* Keep the two views of the same UMAP aligned and the legends legible. */
+.md-typeset .cc-seurat-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .65rem;
+  align-items: start;
+  margin: 1rem 0;
+}
+.md-typeset .cc-seurat-pair a { background: white; border-radius: .45rem; overflow: hidden; }
+.md-typeset .cc-seurat-pair img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+
 * {box-sizing:border-box}
 body { --md-default-bg-color:white; margin:auto; max-width:940px; padding:16px;
   color:var(--cc-ink); font:16px/1.5 var(--md-text-font); background:var(--md-default-bg-color); }
