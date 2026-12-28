@@ -9,9 +9,9 @@ One skill covers setup, examples in Python and R, and analysis of your own data.
 [Download the CONCORD skill](downloads/concord.zip){ .md-button .md-button--primary }
 [Installation instructions](#skill){ .md-button }
 
-The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). [Start with your own dataset →](#dataset)
+**Skill v1.1** · Updated Dec 27, 2026
 
-**Updated December 27, 2026.** The skill now flags batch labels that may group several independent captures. If you use the skill bundled with CONCORD 1.1.1, [update the skill folder](#skill) to get these checks. You can keep your [CONCORD 1.1.0 or 1.1.1 installation](quickstart.md).
+The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). [Start with your own dataset →](#dataset)
 
 ## Copy an example prompt { #prompts }
 
