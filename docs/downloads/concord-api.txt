@@ -24,7 +24,7 @@ Use for the Gartner Lab Python distribution `concord-sc` 1.1.0 or 1.1.1 or the S
 | Decision | Python | R | Guidance |
 | --- | --- | --- | --- |
 | Rank genes across batches | `select_features(..., batch_key="library")` | Select features in Seurat upstream | Optional. For unstable batch-aware Seurat v3 fits, the default `batch_fallback="pooled"` warns and retries with pooled cells. Record any warning. `"raise"` requires the original ranking. |
-| Sample within technical batches | `domain_key="library"` | `batch = "library"` | Independently choose a complete label column. Omit for a single dataset. Check group sizes. With default within-domain sampling, fewer than four distinct cells cannot form an accepted minibatch. The R interface rejects undersized groups. |
+| Sample within technical batches | `domain_key="library"` | `batch = "library"` | Use the finest independent capture or library, never chemistry, platform, study, donor, tissue or condition while a finer label exists. Omit for a single capture. Check group sizes. With default within-domain sampling, fewer than four distinct cells cannot form an accepted minibatch. The R interface rejects undersized groups. |
 | Target minibatch size | `batch_size=256` | `batch.size = 256` | Reduce if the training step runs out of memory. Changing this changes the contrastive samples. 32 is used for the small R demo. |
 | Training length | `n_epochs=15` | `n.epochs = 15` | Start from the default for a first fit. The R example uses five epochs for speed. Inspect accepted batches and available loss history before increasing. |
 | Embedding width | `latent_dim=100` | `latent.dim = 100` | Keep the default for a baseline. The small R demo uses 16. Take downstream dimensions from the actual output. |

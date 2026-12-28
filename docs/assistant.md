@@ -9,7 +9,9 @@ One skill covers setup, examples in Python and R, and analysis of your own data.
 [Download the CONCORD skill](downloads/concord.zip){ .md-button .md-button--primary }
 [Installation instructions](#skill){ .md-button }
 
-The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). The [CONCORD 1.1.1 wheel](quickstart.md) includes the same skill. The ZIP also works with 1.1.0. [Start with your own dataset →](#dataset)
+The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). [Start with your own dataset →](#dataset)
+
+**Updated December 27, 2026.** The skill now flags batch labels that may group several independent captures. If you use the skill bundled with CONCORD 1.1.1, [update the skill folder](#skill) to get these checks. You can keep your [CONCORD 1.1.0 or 1.1.1 installation](quickstart.md).
 
 ## Copy an example prompt { #prompts }
 
@@ -36,7 +38,7 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 === "Settings"
 
     ```text
-    Help me plan a CONCORD 1.1.1 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask for any missing details about data format, cell and gene counts, normalization, batch sizes, available RAM and the analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
+    Help me plan a CONCORD 1.1.1 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask how the cells were captured, which libraries were prepared independently and how many cells each contains. Check the data format, gene count, normalization, available RAM and analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
     ```
 
     [See the parameter guide](#parameters) · [Get constructor defaults as JSON](downloads/concord-parameters.json)
@@ -46,7 +48,7 @@ Choose a task and copy the prompt into your assistant. The third option asks for
 ## Install the CONCORD skill { #skill }
 
 1. [Download the ZIP](downloads/concord.zip) and extract the `concord` folder. Keep `SKILL.md`, `references/`, `scripts/`, `agents/` and `assets/` together.
-2. For Codex, place the folder at `.agents/skills/concord/` in your project. If your checkout already has the skill, use it there. Other assistants can read `SKILL.md` directly.
+2. For Codex, place the folder at `.agents/skills/concord/` in your project. To update an existing copy, back up any local edits and replace the whole `concord` folder. Other assistants can read `SKILL.md` directly.
 3. Start a session in that project and ask for a task. The assistant needs access to Python and, for the Seurat example, R. The skill can guide installation.
 
 ```text
@@ -68,17 +70,21 @@ Start with inspection. Replace `cells.h5ad` with the path to your file.
 <div class="cc-prompts" markdown>
 
 ```text
-Use $concord to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts, flag technical groups confounded with biology, estimate memory, and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
+Use $concord to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts and the column that best identifies independent captures. Flag labels that may combine captures or confound technical and biological effects. Ask me about unclear labels. Estimate memory and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
 ```
 
 </div>
 
-After reviewing the proposed settings, ask for a fit. Substitute the correct layer and metadata names. Omit the batch field if the data come from one sample.
+**Use one training domain per independent capture.** For example, if you prepared ten libraries independently using two chemistries, use the ten library IDs. Keep sequencing lanes from the same library together. Tagged samples that shared a capture also share a domain. For a single capture, omit `--batch-key`.
+
+The inspection and fit scripts use column names and values to flag possible groupings. Check each warning against the experimental design. The scripts leave your choice unchanged.
+
+After reviewing the settings, ask for a fit. This example assumes that `library` identifies independent captures. Substitute your own layer and column names.
 
 <div class="cc-prompts" markdown>
 
 ```text
-Use $concord to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
+Use $concord to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling with p_intra_domain=1.0 and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing within cell types with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
 ```
 
 </div>
@@ -122,7 +128,7 @@ Start with the input format and the scientific question. Supply dimensions, the 
 
 **Expression scale.** For Seurat v3 gene ranking in Python, start with counts. Normalize across the full gene set and log-transform once. The AnnData workflow requests up to 3,000 genes, or half the eligible genes below 6,000, and uses the median library size. To follow the PBMC3k tutorial, set `--n-features 2000 --target-sum 10000`. The R script uses normalized Seurat layers directly.
 
-**Batches.** Use a complete technical batch field when appropriate. Omit the field for pooled training. Under default sampling, fewer than four distinct cells cannot form a minibatch. A pooled retry for [gene selection](api/utils.md#selecting-features) leaves the training sampler unchanged.
+**Batches.** With `--batch-key library` and the default `p_intra_domain=1.0`, each minibatch draws cells from one library. A group with fewer than four distinct cells cannot form a training minibatch. If each library contains a different condition, report that the design cannot separate condition from library effects. The optional `--feature-batch-key` controls gene ranking separately. A pooled retry for [gene selection](api/utils.md#selecting-features) leaves the training sampler unchanged.
 
 **Memory.** A dense float32 input takes approximately `4 × cells × selected genes` bytes before training and outputs. One million cells and 2,000 genes would take about 8 GB just for that matrix. Start with sparse input when RAM is limited. Review [loader options](quickstart.md#choosing-a-loader) before requesting preloading, compact masks or chunking.
 
@@ -138,6 +144,6 @@ Start with the input format and the scientific question. Supply dimensions, the 
 
 ![Two principal components of the 576 simulated cells, colored by their three generated groups](images/demo.png){width="570"}
 
-**R demo** · Check for 2,638 rows and 100 coordinates in both `pbmc` and `sim`. Compare the [batch and cell-type views](seurat.md#plot) and `scores`. The second fit uses simulated batches. For a quick offline setup check, ask for `smoke_test.R` on 80 cells.
+**R demo** · Both PBMC3k fits run for 15 epochs. Check for 2,638 rows and 100 coordinates in both `pbmc` and `sim`. Compare the [batch and cell-type views](seurat.md#plot) and `scores`. The second fit uses simulated batches. For a quick offline setup check, ask for `smoke_test.R` on 80 cells for five epochs.
 
 **Public PBMC3k** · For a larger example, ask for `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two files. The CLI runs the single-sample fit. For both runs, ask for the [Python notebook](notebooks/pbmc_tutorial.ipynb) and its simulated batch comparison. These checks verify the software. Assess biological signal and batch mixing separately on your dataset.
