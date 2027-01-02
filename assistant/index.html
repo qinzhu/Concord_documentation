@@ -1348,6 +1348,7 @@
 <label><input type="radio" name="workflow" value="r"><span>R / Seurat</span></label>
 </div>
 </fieldset>
+<label id="scfast-choice" hidden><input id="use-scfast" type="checkbox" autocomplete="off">Use scFAST for preprocessing</label>
 <label for="assistant-name">Coding assistant</label>
 <select id="assistant-name">
 <option value="auto">Auto-detect</option>
@@ -1370,7 +1371,7 @@
 <div id="setup-prompt" tabindex="0" aria-label="Setup prompt"><span data-step="archive">Download the CONCORD skill from
 https://qinzhu.github.io/Concord_documentation/downloads/concord.zip
 Extract only if the SHA-256 matches
-08cccfa4347241c6dff00dc3f8dfc82aee0933e62bb701cfadc9abcda3eb74d2</span>
+52c66a700f50102618b6a596dc3fa309140c428445e84632655206545921a4cc</span>
 
 <span data-step="location">Extract the concord folder into this project&#x27;s .agents/skills/ for Codex or Gemini CLI, .claude/skills/ for Claude Code, or a temporary directory otherwise.</span> <span data-step="read">If already present, use a fresh temporary folder. Read the verified SKILL.md and references/examples.md now and follow them in this session.</span>
 
@@ -1388,7 +1389,7 @@ Extract only if the SHA-256 matches
 <div class="cc-ai-guide">
 <details id="skill">
 <summary>Install the skill manually</summary>
-<p><a href="../downloads/concord.zip">Download the skill</a> · <strong>v1.1</strong> · Updated Dec 27, 2026</p>
+<p><a href="../downloads/concord.zip">Download the skill</a> · <strong>v1.2</strong> · Updated Jan 1, 2027</p>
 <ol>
 <li>Verify the ZIP against the SHA-256 in the <a href="#prompts">setup prompt</a>. Extract the entire <code>concord</code> folder without overwriting an existing copy.</li>
 <li>Put it in <code>.agents/skills/</code> for Codex or Gemini CLI, or <code>.claude/skills/</code> for Claude Code.</li>

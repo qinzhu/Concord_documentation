@@ -4,6 +4,7 @@
   const prompt = byId("setup-prompt");
   const save = byId("save-prompt");
   const path = byId("file-path");
+  const scfast = byId("use-scfast");
   const step = key => prompt.querySelector('[data-step="' + key + '"]');
   const location = step("location").textContent;
   const demo = step("task").textContent;
@@ -45,6 +46,19 @@
     return "Extract the concord folder into this project's " + folder + " directory.";
   }
 
+  function preprocessing(task, r) {
+    let method;
+    if (r) {
+      method = "Use the skill's scripts/scfast_seurat.R before RunCONCORD() as described in that guide.";
+    } else if (task === "pbmc") {
+      method = "Set use_scfast = True in the Python notebook before running both examples.";
+    } else {
+      method = "Pass --preprocess scfast to scripts/run_concord.py even if installation fails so the script records the fallback.";
+    }
+    return "Read references/scfast.md and use optional scFAST 0.3.1 for preprocessing. " + method +
+      " If scFAST cannot be installed, use the default preprocessing instead. Keep the same batch choices and report the actual method and reason for any fallback.";
+  }
+
   function localTask(task, r) {
     const file = path.value.trim();
     const format = r ? "Seurat .rds" : "AnnData .h5ad";
@@ -56,7 +70,7 @@
       : "Follow references/dataset.md. Use scripts/inspect_input.py read-only to identify count candidates, scale and potential batch columns.";
     const design = "Estimate memory. Identify independent captures and flag any confounding. Explain gene ranking, sampling and evaluation separately.";
     const action = task === "inspect"
-      ? "Propose settings and stop. Do not fit or modify the file."
+      ? "Propose settings. For sparse raw counts, mention whether scFAST is suitable without installing it. Do not fit or modify the file."
       : "If the input scale, capture design or available RAM is unclear, ask before training. Otherwise fit one 15-epoch CPU baseline in a new folder. Use technical captures for sampling and cell types only for evaluation. " +
         (r ? "Use RunCONCORD.R with normalized RNA and variable genes. Save a new RDS with the concord reduction and preserve metadata."
           : "Use scripts/run_concord.py with confirmed raw counts. Save the gene list, embedding, run record and checkpoint.") +
@@ -68,12 +82,20 @@
     const task = options.querySelector('[name="task"]:checked').value;
     const r = options.querySelector('[name="workflow"]:checked').value === "r";
     const local = task === "inspect" || task === "fit";
+    const canPreprocess = task === "pbmc" || task === "fit";
+    byId("scfast-choice").hidden = !canPreprocess;
     const [note, instructions] = tasks[task][r ? "r" : "python"];
     byId("file-choice").hidden = !local;
     path.placeholder = r ? "sample.rds" : "cells.h5ad";
     byId("task-note").textContent = note;
     step("location").textContent = destination(byId("assistant-name").value);
     let request = local ? localTask(task, r) : instructions;
+    if (canPreprocess && scfast.checked) {
+      if (task === "pbmc" && r) {
+        request = "Adapt example.R to apply that choice to both fits on the public PBMC3k data. Check barcode order and metadata in both Seurat objects.";
+      }
+      request = preprocessing(task, r) + "\n" + request;
+    }
     if (task === "pbmc") {
       request += " Use 15 epochs for each fit. Verify both 2,638 × 100 embeddings. Show UMAPs and compare mixing within cell types with label preservation. Explain the simulated effect.";
     }
@@ -89,8 +111,11 @@
 
   options.addEventListener("change", update);
   path.addEventListener("input", update);
-  options.querySelectorAll('[name="workflow"]').forEach(input => {
-    input.addEventListener("change", () => { path.value = ""; });
+  options.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.addEventListener("change", () => {
+      scfast.checked = false;
+      if (input.name === "workflow") path.value = "";
+    });
   });
   options.hidden = false;
   update();
