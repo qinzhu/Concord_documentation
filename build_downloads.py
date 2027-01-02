@@ -109,9 +109,10 @@ def downloads():
     skill = archive(SKILL, [
         "SKILL.md", "agents/openai.yaml", "references/api.md",
         "references/examples.md", "references/dataset.md", "references/api-recipes.md",
-        "references/choosing-the-batch.md", "references/large-datasets.md",
+        "references/choosing-the-batch.md", "references/large-datasets.md", "references/scfast.md",
         "scripts/dataset_io.py", "scripts/inspect_input.py",
         "scripts/run_concord.py", "scripts/project_cells.py",
+        "scripts/scfast_features.py", "scripts/scfast_seurat.R",
     ], prefix="concord/", assets={f"assets/seurat/{f}": R / f for f in R_FILES})
     return {
         "CONCORD-Seurat.zip": archive(R, R_FILES),

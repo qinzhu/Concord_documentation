@@ -30,6 +30,7 @@ hide:
 <label><input type="radio" name="workflow" value="r"><span>R / Seurat</span></label>
 </div>
 </fieldset>
+<label id="scfast-choice" hidden><input id="use-scfast" type="checkbox" autocomplete="off">Use scFAST for preprocessing</label>
 <label for="assistant-name">Coding assistant</label>
 <select id="assistant-name">
 <option value="auto">Auto-detect</option>
@@ -62,7 +63,7 @@ Your assistant needs file, terminal and download access. It can see the prompt a
 <details id="skill" markdown="1">
 <summary>Install the skill manually</summary>
 
-[Download the skill](downloads/concord.zip) · **v1.1** · Updated Dec 27, 2026
+[Download the skill](downloads/concord.zip) · **v1.2** · Updated Jan 1, 2027
 
 1. Verify the ZIP against the SHA-256 in the [setup prompt](#prompts). Extract the entire `concord` folder without overwriting an existing copy.
 2. Put it in `.agents/skills/` for Codex or Gemini CLI, or `.claude/skills/` for Claude Code.

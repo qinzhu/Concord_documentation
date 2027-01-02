@@ -1,7 +1,7 @@
 Download the CONCORD skill from
 https://qinzhu.github.io/Concord_documentation/downloads/concord.zip
 Extract only if the SHA-256 matches
-08cccfa4347241c6dff00dc3f8dfc82aee0933e62bb701cfadc9abcda3eb74d2
+52c66a700f50102618b6a596dc3fa309140c428445e84632655206545921a4cc
 
 Extract the concord folder into this project's .agents/skills/ for Codex or Gemini CLI, .claude/skills/ for Claude Code, or a temporary directory otherwise. If already present, use a fresh temporary folder. Read the verified SKILL.md and references/examples.md now and follow them in this session.
 
