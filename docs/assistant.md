@@ -1,65 +1,90 @@
 ---
-description: Use one CONCORD skill for installation, Seurat, AnnData, batch choices and projection, or copy a prompt.
+template: assistant.html
+description: Copy one prompt to install CONCORD and its skill, verify setup in Python or Seurat and run a local demo or analyze your own cells.
+hide:
+  - navigation
+  - toc
 ---
 
 # Run CONCORD with AI
 
-One skill covers setup, examples in Python and R, and analysis of your own data. Ask `$concord` for the task you want. CONCORD runs locally and requires no AI service or API key.
+<div class="cc-ai-lead">Paste one prompt into your coding assistant to install CONCORD, add the skill and run a demo. No dataset needed.</div>
 
-[Download the CONCORD skill](downloads/concord.zip){ .md-button .md-button--primary }
-[Installation instructions](#skill){ .md-button }
+<div id="prompts" class="cc-setup">
+<section id="setup-options" aria-labelledby="setup-title" hidden>
+<h2 id="setup-title"><span>01</span> Choose your task</h2>
+<fieldset class="cc-choices">
+<legend>What should the assistant do?</legend>
+<div>
+<label><input type="radio" name="task" value="demo" checked><span>Set up &amp; test</span></label>
+<label><input type="radio" name="task" value="pbmc"><span>Try PBMC3k</span></label>
+<label><input type="radio" name="task" value="inspect"><span>Inspect my data</span></label>
+<label><input type="radio" name="task" value="fit"><span>Analyze my data</span></label>
+</div>
+</fieldset>
+<p id="task-note" aria-live="polite">Fit 512 simulated cells, project 64 more and check the saved model.</p>
+<fieldset class="cc-choices">
+<legend>Workflow</legend>
+<div>
+<label><input type="radio" name="workflow" value="python" checked><span>Python / AnnData</span></label>
+<label><input type="radio" name="workflow" value="r"><span>R / Seurat</span></label>
+</div>
+</fieldset>
+<label for="assistant-name">Coding assistant</label>
+<select id="assistant-name">
+<option value="auto">Auto-detect</option>
+<option value="codex">Codex</option>
+<option value="claude">Claude Code</option>
+<option value="gemini">Gemini CLI</option>
+<option value="temp">This session only</option>
+</select>
+<div id="file-choice" hidden>
+<label for="file-path">Local file path <span>Optional</span></label>
+<input id="file-path" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cells.h5ad" aria-describedby="path-note">
+<small id="path-note">This path appears in the copied or saved prompt. Leave it blank to provide it later.</small>
+</div>
+</section>
+<section class="cc-paste" aria-labelledby="paste-title">
+<div class="cc-paste-head">
+<h2 id="paste-title"><span>02</span> Paste into your assistant</h2>
+<button type="button" data-copy="setup-prompt" aria-live="polite" hidden>Copy prompt</button>
+</div>
+<div id="setup-prompt" tabindex="0" aria-label="Setup prompt">{{ concord_setup }}</div>
+<div class="cc-save"><a id="save-prompt" href="../downloads/concord-prompt.txt" download="concord-prompt.txt">Save prompt ↓</a><a href="#skill">Manual setup</a></div>
+<div role="status" id="cc-status"></div>
+</section>
+</div>
+
+Use an assistant with terminal, file and download access. It may receive your prompt and command output. CONCORD runs locally without an AI service or API key. [Using a chat without file access?](#chat)
+
+<div class="cc-ai-guide" markdown>
+
+## Manual setup { #skill }
 
 **Skill v1.1** · Updated Dec 27, 2026
 
-The ZIP includes the Seurat example, AnnData scripts and [parameter guide](downloads/concord-api.txt). [Start with your own dataset →](#dataset)
+[Download the skill](downloads/concord.zip){ .md-button .md-button--primary }
+[Get the setup prompt](downloads/concord-prompt.txt){ .md-button }
 
-## Copy an example prompt { #prompts }
+1. Compare the ZIP's SHA-256 with the value in the [setup prompt](#prompts). Extract the whole `concord` folder, including its scripts, references and Seurat files. Preserve any edited copy.
+2. Place it in your project under `.agents/skills/` for Codex or Gemini CLI, or `.claude/skills/` for Claude Code. For a single session, extract it into a temporary folder.
+3. Ask your assistant to read the extracted `concord/SKILL.md` now. If needed, restart your assistant for skill discovery. To install and verify the package yourself, follow the [Python guide](quickstart.md) or [Seurat guide](seurat.md).
 
-Choose a task and copy the prompt into your assistant. The third option asks for a plan without running a fit.
+Both previous skill download links deliver the same folder. The current skill includes the [parameter guide](downloads/concord-api.txt), the [Seurat example](downloads/CONCORD-Seurat.zip) and scripts for [your own AnnData file](#dataset).
+
+## Plan in a chat without file access { #chat }
+
+Share a non-sensitive summary. This prompt asks for a plan only.
 
 <div class="cc-prompts" markdown>
 
-=== "Python"
-
-    ```text
-    In a fresh Python 3.12 environment with CPU PyTorch, install Gartner Lab’s CONCORD (concord-sc==1.1.1) from PyPI or the matching local wheel. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved.
-    ```
-
-    [Download this prompt](downloads/concord-prompt.txt) · [Run the commands yourself](quickstart.md)
-
-=== "R / Seurat"
-
-    ```text
-    Run the two-fit CONCORD PBMC3k tutorial in Seurat 5. Use assets/seurat in the CONCORD skill or get the ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.1. Run example.R with the public Scanpy data. Verify both 2,638 × 100 embeddings, barcode order and metadata. Show the original sample and the simulated PCA and CONCORD panels. Compare mixing within cell types with label preservation. Explain which effect was simulated.
-    ```
-
-    [Read the R tutorial](seurat.md) · [Download the example ZIP](downloads/CONCORD-Seurat.zip)
-
-=== "Settings"
-
-    ```text
-    Help me plan a CONCORD 1.1.1 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask how the cells were captured, which libraries were prepared independently and how many cells each contains. Check the data format, gene count, normalization, available RAM and analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
-    ```
-
-    [See the parameter guide](#parameters) · [Get constructor defaults as JSON](downloads/concord-parameters.json)
+```text
+Help me plan a CONCORD 1.1.1 analysis without installing software or training. Use https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt if available. Ask about file format, counts, normalization, independent captures, cells per capture, genes, available RAM and my goal. Explain feature selection and sampling separately. Estimate memory and suggest a minimal Python or R call with quality checks. Use a summary only.
+```
 
 </div>
 
-## Install the CONCORD skill { #skill }
-
-1. [Download the ZIP](downloads/concord.zip) and extract the `concord` folder. Keep `SKILL.md`, `references/`, `scripts/`, `agents/` and `assets/` together.
-2. For Codex, place the folder at `.agents/skills/concord/` in your project. To update an existing copy, back up any local edits and replace the whole `concord` folder. Other assistants can read `SKILL.md` directly.
-3. Start a session in that project and ask for a task. The assistant needs access to Python and, for the Seurat example, R. The skill can guide installation.
-
-```text
-Use $concord to run the offline Python demo and show the reload check.
-```
-
-```text
-Use $concord to run PBMC3k in Seurat, first on one sample and then with simulated batches. Show the plots and explain the scores.
-```
-
-If you installed an earlier quickstart or dataset skill, switch to `$concord`. Both previous download links now deliver this same folder.
+[Choose parameters](#parameters) · [Constructor defaults as JSON](downloads/concord-parameters.json) · [Check the demo](#results)
 
 ## Process your own dataset { #dataset }
 
@@ -144,6 +169,8 @@ Start with the input format and the scientific question. Supply dimensions, the 
 
 ![Two principal components of the 576 simulated cells, colored by their three generated groups](images/demo.png){width="570"}
 
-**R demo** · Both PBMC3k fits run for 15 epochs. Check for 2,638 rows and 100 coordinates in both `pbmc` and `sim`. Compare the [batch and cell-type views](seurat.md#plot) and `scores`. The second fit uses simulated batches. For a quick offline setup check, ask for `smoke_test.R` on 80 cells for five epochs.
+**R demo** · The setup check runs `smoke_test.R` on the 80 cells bundled with Seurat for five epochs. Look for 16 coordinates per cell, the original barcode order and unchanged metadata. The example groups illustrate batch sampling.
 
-**Public PBMC3k** · For a larger example, ask for `python -m concord.demo --dataset pbmc3k --output pbmc-demo`. Scanpy may download two files. The CLI runs the single-sample fit. For both runs, ask for the [Python notebook](notebooks/pbmc_tutorial.ipynb) and its simulated batch comparison. These checks verify the software. Assess biological signal and batch mixing separately on your dataset.
+**Try PBMC3k** · The [Python notebook](notebooks/pbmc_tutorial.ipynb) and [Seurat tutorial](seurat.md#plot) each fit one sample, then integrate simulated batches. Both fits use 15 epochs and return 2,638 rows with 100 coordinates each. Compare mixing within cell types and preservation of cell-type labels. Scanpy may download two public data files.
+
+</div>

@@ -59,6 +59,17 @@ class Page(HTMLParser):
 def check_site(site):
     pages = {path: Page(path) for path in site.rglob("index.html")}
     problems = []
+    # The installer prompt must identify the downloadable skill, including when
+    # a visitor has JavaScript disabled or uses the homepage's quick copy.
+    skill = (site / "downloads/concord.zip").read_bytes()
+    installer = build_downloads.setup_prompt(skill)
+    if (site / "downloads/concord-prompt.txt").read_text(encoding="utf-8").strip() != installer:
+        problems.append("Downloaded prompt does not match the packaged skill")
+    rendered = build_downloads.setup_prompt(skill, html=True)
+    for entry, element in (("index.html", "agent-code"), ("assistant/index.html", "setup-prompt")):
+        path = site / entry
+        if element not in pages[path].ids or rendered not in path.read_text(encoding="utf-8"):
+            problems.append(f"Missing or stale setup prompt in {entry}")
     for path, page in pages.items():
         for href in page.links:
             url = urlsplit(href)

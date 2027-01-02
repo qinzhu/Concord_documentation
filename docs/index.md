@@ -39,8 +39,8 @@ python -m concord.demo</code></pre></div>
 <p>Use a fresh Python 3.12 environment. This installs <a href="https://pypi.org/project/concord-sc/1.1.1/">CONCORD 1.1.1 from PyPI</a>. See <a href="quickstart/#installation">installation options</a>.</p>
 </div>
 <div class="cc-method" id="ai">
-<div class="cc-snippet"><div class="cc-bar"><span>Prompt</span><button data-copy="agent-code">Copy prompt</button></div><pre><code id="agent-code">In a fresh Python 3.12 environment with CPU PyTorch, install Gartner Lab’s CONCORD (concord-sc==1.1.1) from PyPI or the matching local wheel. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved.</code></pre></div>
-<p>Paste in a coding assistant with local terminal access. <a href="downloads/concord.zip" download>Download the skill</a> or <a href="assistant/">see instructions</a>.</p>
+<div class="cc-snippet"><div class="cc-bar"><span>Set up &amp; test</span><button data-copy="agent-code">Copy prompt</button></div><pre><code id="agent-code" tabindex="0">{{ concord_setup }}</code></pre></div>
+<p>Paste into a coding assistant with terminal and file access. It installs the skill and CONCORD, runs a local demo and checks the result. <a href="assistant/">Choose Seurat, PBMC3k or your own data</a> · <a href="downloads/concord-prompt.txt" download>Save prompt</a></p>
 </div>
 <div class="cc-method" id="python">
 <div class="cc-snippet"><div class="cc-bar"><span>Python</span><button data-copy="python-code">Copy Python</button></div><pre><code id="python-code">from concord.demo import run_demo

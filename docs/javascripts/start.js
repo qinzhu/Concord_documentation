@@ -15,17 +15,20 @@
   document.querySelectorAll("[data-route]").forEach(link => {
     link.addEventListener("click", () => showPath(link.dataset.route));
   });
-  showPath("terminal");
+  if (options.length) showPath("terminal");
 
   document.querySelectorAll("[data-copy]").forEach(button => {
+    button.hidden = false;
     const title = button.textContent;
+    let timer;
     button.addEventListener("click", async () => {
       const code = byId(button.dataset.copy);
       try {
         await navigator.clipboard.writeText(code.textContent.trim());
         button.textContent = "Copied ✓";
         status.textContent = "";
-        setTimeout(() => { button.textContent = title; }, 2100);
+        clearTimeout(timer);
+        timer = setTimeout(() => { button.textContent = title; }, 2100);
       } catch {
         const range = document.createRange();
         range.selectNodeContents(code);

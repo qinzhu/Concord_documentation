@@ -103,6 +103,7 @@ extra:
 hooks:
   - notebook_pages.py
   - gallery_downloads.py
+  - build_downloads.py
 
 markdown_extensions:
   - pymdownx.highlight:

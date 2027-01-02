@@ -1,0 +1,6 @@
+{% extends "main.html" %}
+{% block scripts %}
+  {{ super() }}
+  <script defer src="{{ 'javascripts/start.js' | url }}"></script>
+  <script defer src="{{ 'javascripts/assistant.js' | url }}"></script>
+{% endblock %}
