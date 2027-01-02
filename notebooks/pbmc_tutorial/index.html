@@ -2040,6 +2040,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="two-ways-to-run-concord-on-pbmc3k">Two ways to run CONCORD on PBMC3k<a class="anchor-link" href="#two-ways-to-run-concord-on-pbmc3k">¶</a></h1><p><strong>Run 1</strong> fits the original single sample. <strong>Run 2</strong> starts again from raw counts, simulates a technical effect and fits with a batch column. Both runs use the same 2,638 cells and the default 15 epochs. Each produces 100 coordinates per cell.</p>
 <p>Use this example to decide when to pass a batch key. A column of random labels alone would create no technical shift. Here we change the counts so we can see the effect before and after integration. For a matching R workflow, see <a href="../../seurat/">PBMC3k with Seurat</a>.</p>
+<p><strong>Optional preprocessing with <a href="https://gartner-lab.github.io/scFAST/">scFAST</a>.</strong> The figures below use the default Scanpy workflow. To try multithreaded gene selection and normalization, run <code>%pip install "scfast[loess]==0.3.1"</code> in a notebook cell, restart the kernel and set <code>use_scfast = True</code> below. Run the notebook from the top. This switch applies to both fits and saves them in a separate folder. Small numerical differences can change the plots and scores.</p>
 <h2 id="run-1-one-sample">Run 1 · One sample<a class="anchor-link" href="#run-1-one-sample">¶</a></h2><p>Scanpy supplies raw counts and a processed copy. Use the processed copy only for barcodes, detected gene counts and eight reference annotations. Its <code>.raw</code> slot already contains transformed values. The <code>louvain</code> names come from expression-based clusters. We use them only for plotting and evaluation.</p>
 <p>The first run downloads the two public datasets. Use <a href="../../quickstart/">CONCORD 1.1.x</a> or try the <a href="../fit_and_project/">offline example</a>. Start in a new working directory.</p>
 <p>Rank 2,000 variable genes on counts. Normalize each library over <strong>all</strong> genes to 10,000 before applying log1p once.</p>
@@ -2073,7 +2074,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
 
-<span class="n">save_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"pbmc_example"</span><span class="p">)</span>
+<span class="n">use_scfast</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">save_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"pbmc_scfast"</span> <span class="k">if</span> <span class="n">use_scfast</span> <span class="k">else</span> <span class="s2">"pbmc_example"</span><span class="p">)</span>
 <span class="n">save_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">counts</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">pbmc3k</span><span class="p">()</span>
 <span class="n">labels</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">pbmc3k_processed</span><span class="p">()</span><span class="o">.</span><span class="n">obs</span><span class="p">[[</span><span class="s2">"n_genes"</span><span class="p">,</span> <span class="s2">"louvain"</span><span class="p">]]</span>
@@ -2082,9 +2084,36 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="k">assert</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">labels</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
 
 <span class="n">original_counts</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">feature_list</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">ul</span><span class="o">.</span><span class="n">select_features</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_top_features</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s2">"seurat_v3"</span><span class="p">)</span>
-<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mi">10_000</span><span class="p">)</span>
-<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">prepare_rna</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">batch_key</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Select genes on raw counts and log-normalize the full matrix once."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">use_scfast</span><span class="p">:</span>
+        <span class="n">genes</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">ul</span><span class="o">.</span><span class="n">select_features</span><span class="p">(</span>
+            <span class="n">data</span><span class="p">,</span> <span class="n">n_top_features</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s2">"seurat_v3"</span><span class="p">,</span> <span class="n">batch_key</span><span class="o">=</span><span class="n">batch_key</span>
+        <span class="p">)</span>
+        <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mi">10_000</span><span class="p">)</span>
+        <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">genes</span>
+
+    <span class="kn">import</span> <span class="nn">scfast</span> <span class="k">as</span> <span class="nn">sf</span>
+    <span class="kn">from</span> <span class="nn">importlib.metadata</span> <span class="kn">import</span> <span class="n">version</span>
+    <span class="kn">from</span> <span class="nn">packaging.version</span> <span class="kn">import</span> <span class="n">Version</span>
+
+    <span class="c1"># Match CONCORD's detection filter and Scanpy's within-batch variance.</span>
+    <span class="n">keep</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">filter_genes</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">min_cells</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">candidates</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:,</span> <span class="n">keep</span><span class="p">]</span>
+    <span class="n">moments</span> <span class="o">=</span> <span class="s2">"two_pass"</span> <span class="k">if</span> <span class="n">Version</span><span class="p">(</span><span class="n">version</span><span class="p">(</span><span class="s2">"scanpy"</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">Version</span><span class="p">(</span><span class="s2">"1.12.2"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"welford"</span>
+    <span class="n">hv</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">hvg</span><span class="p">(</span>
+        <span class="n">candidates</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"seurat_v3"</span><span class="p">,</span> <span class="n">n_top</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">batch</span><span class="o">=</span><span class="n">batch_key</span><span class="p">,</span>
+        <span class="n">batch_moments</span><span class="o">=</span><span class="n">moments</span><span class="p">,</span> <span class="n">threads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">genes</span> <span class="o">=</span> <span class="n">candidates</span><span class="o">.</span><span class="n">var_names</span><span class="p">[</span><span class="n">hv</span><span class="o">.</span><span class="n">selected</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="n">data</span><span class="o">.</span><span class="n">X</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span> <span class="n">threads</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>  <span class="c1"># includes log1p</span>
+    <span class="k">return</span> <span class="n">genes</span>
+
+
+<span class="n">feature_list</span> <span class="o">=</span> <span class="n">prepare_rna</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">feature_list</span><span class="p">))</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-1">from pathlib import Path
@@ -2095,7 +2124,8 @@ import torch
 import numpy as np
 import pandas as pd
 
-save_dir = Path("pbmc_example")
+use_scfast = False
+save_dir = Path("pbmc_scfast" if use_scfast else "pbmc_example")
 save_dir.mkdir(exist_ok=True)
 counts = sc.datasets.pbmc3k()
 labels = sc.datasets.pbmc3k_processed().obs[["n_genes", "louvain"]]
@@ -2104,9 +2134,36 @@ adata.obs = labels.copy()
 assert adata.obs_names.equals(labels.index)
 
 original_counts = adata.copy()
-feature_list = ccd.ul.select_features(adata, n_top_features=2000, flavor="seurat_v3")
-sc.pp.normalize_total(adata, target_sum=10_000)
-sc.pp.log1p(adata)
+
+
+def prepare_rna(data, batch_key=None):
+    """Select genes on raw counts and log-normalize the full matrix once."""
+    if not use_scfast:
+        genes = ccd.ul.select_features(
+            data, n_top_features=2000, flavor="seurat_v3", batch_key=batch_key
+        )
+        sc.pp.normalize_total(data, target_sum=10_000)
+        sc.pp.log1p(data)
+        return genes
+
+    import scfast as sf
+    from importlib.metadata import version
+    from packaging.version import Version
+
+    # Match CONCORD's detection filter and Scanpy's within-batch variance.
+    keep, _ = sc.pp.filter_genes(data.X, min_cells=10, inplace=False)
+    candidates = data[:, keep]
+    moments = "two_pass" if Version(version("scanpy")) &lt; Version("1.12.2") else "welford"
+    hv = sf.hvg(
+        candidates, method="seurat_v3", n_top=2000, batch=batch_key,
+        batch_moments=moments, threads=4,
+    )
+    genes = candidates.var_names[hv.selected].tolist()
+    data.X = sf.normalize(data, target_sum=10_000, threads=4)  # includes log1p
+    return genes
+
+
+feature_list = prepare_rna(adata)
 print(adata.shape, len(feature_list))</div>
 </div>
 </div>
@@ -2393,7 +2450,7 @@ Megakaryocytes       9    6
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="rank-genes-and-inspect-the-effect-before-integration">Rank genes and inspect the effect before integration<a class="anchor-link" href="#rank-genes-and-inspect-the-effect-before-integration">¶</a></h3><p><code>batch_key="sim_batch"</code> ranks genes within batches on the affected raw counts. We select genes again because a real analysis would only have the affected data. Use the same selected genes, normalization and cells for PCA and CONCORD in this run. The PCA view provides a baseline without integration.</p>
+<h3 id="rank-genes-and-inspect-the-effect-before-integration">Rank genes and inspect the effect before integration<a class="anchor-link" href="#rank-genes-and-inspect-the-effect-before-integration">¶</a></h3><p><code>batch_key="sim_batch"</code> ranks genes within batches on the affected raw counts. With scFAST, the helper passes this same column name to <code>sf.hvg</code> as <code>batch</code>. We select genes again because a real analysis would only have the affected data. Use the same selected genes, normalization and cells for PCA and CONCORD in this run. The PCA view provides a baseline without integration.</p>
 </div>
 </div>
 </div>
@@ -2416,20 +2473,12 @@ Megakaryocytes       9    6
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">batch_genes</span> <span class="o">=</span> <span class="n">ccd</span><span class="o">.</span><span class="n">ul</span><span class="o">.</span><span class="n">select_features</span><span class="p">(</span>
-    <span class="n">sim</span><span class="p">,</span> <span class="n">n_top_features</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s2">"seurat_v3"</span><span class="p">,</span> <span class="n">batch_key</span><span class="o">=</span><span class="s2">"sim_batch"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mi">10_000</span><span class="p">)</span>
-<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">sim</span><span class="p">)</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">batch_genes</span> <span class="o">=</span> <span class="n">prepare_rna</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">batch_key</span><span class="o">=</span><span class="s2">"sim_batch"</span><span class="p">)</span>
 <span class="n">sim</span> <span class="o">=</span> <span class="n">sim</span><span class="p">[:,</span> <span class="n">batch_genes</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">n_comps</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">svd_solver</span><span class="o">=</span><span class="s2">"arpack"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5">batch_genes = ccd.ul.select_features(
-    sim, n_top_features=2000, flavor="seurat_v3", batch_key="sim_batch",
-)
-sc.pp.normalize_total(sim, target_sum=10_000)
-sc.pp.log1p(sim)
+<div class="clipboard-copy-txt" id="cell-5">batch_genes = prepare_rna(sim, batch_key="sim_batch")
 sim = sim[:, batch_genes].copy()
 sc.pp.pca(sim, n_comps=30, svd_solver="arpack", random_state=0)
 print(sim.shape)</div>
