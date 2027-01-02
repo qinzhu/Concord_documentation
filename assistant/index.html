@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Use one CONCORD skill for installation, Seurat, AnnData, batch choices and projection, or copy a prompt.">
+        <meta name="description" content="Copy one prompt to install CONCORD and its skill, verify setup in Python or Seurat and run a local demo or analyze your own cells.">
       
       
       
@@ -59,7 +59,7 @@
       
         <meta  property="og:title"  content="Run with AI - CONCORD" >
       
-        <meta  property="og:description"  content="Use one CONCORD skill for installation, Seurat, AnnData, batch choices and projection, or copy a prompt." >
+        <meta  property="og:description"  content="Copy one prompt to install CONCORD and its skill, verify setup in Python or Seurat and run a local demo or analyze your own cells." >
       
         <meta  property="og:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/assistant.png" >
       
@@ -75,7 +75,7 @@
       
         <meta  name="twitter:title"  content="Run with AI - CONCORD" >
       
-        <meta  name="twitter:description"  content="Use one CONCORD skill for installation, Seurat, AnnData, batch choices and projection, or copy a prompt." >
+        <meta  name="twitter:description"  content="Copy one prompt to install CONCORD and its skill, verify setup in Python or Seurat and run a local demo or analyze your own cells." >
       
         <meta  name="twitter:image"  content="https://qinzhu.github.io/Concord_documentation/assets/images/social/assistant.png" >
       
@@ -389,7 +389,9 @@
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -925,18 +927,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prompts" class="md-nav__link">
+  <a href="#skill" class="md-nav__link">
     <span class="md-ellipsis">
-      Copy an example prompt
+      Manual setup
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#skill" class="md-nav__link">
+  <a href="#chat" class="md-nav__link">
     <span class="md-ellipsis">
-      Install the CONCORD skill
+      Plan in a chat without file access
     </span>
   </a>
   
@@ -1369,7 +1371,9 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -1390,18 +1394,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prompts" class="md-nav__link">
+  <a href="#skill" class="md-nav__link">
     <span class="md-ellipsis">
-      Copy an example prompt
+      Manual setup
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#skill" class="md-nav__link">
+  <a href="#chat" class="md-nav__link">
     <span class="md-ellipsis">
-      Install the CONCORD skill
+      Plan in a chat without file access
     </span>
   </a>
   
@@ -1447,74 +1451,114 @@
               <article class="md-content__inner md-typeset">
                 
                   
+  
+
 
 
 
 <h1 id="run-concord-with-ai">Run CONCORD with AI</h1>
-<p>One skill covers setup, examples in Python and R, and analysis of your own data. Ask <code>$concord</code> for the task you want. CONCORD runs locally and requires no AI service or API key.</p>
-<p><a class="md-button md-button--primary" href="../downloads/concord.zip">Download the CONCORD skill</a>
-<a class="md-button" href="#skill">Installation instructions</a></p>
+<div class="cc-ai-lead">Paste one prompt into your coding assistant to install CONCORD, add the skill and run a demo. No dataset needed.</div>
+
+<div id="prompts" class="cc-setup">
+<section id="setup-options" aria-labelledby="setup-title" hidden>
+<h2 id="setup-title"><span>01</span> Choose your task</h2>
+<fieldset class="cc-choices">
+<legend>What should the assistant do?</legend>
+<div>
+<label><input type="radio" name="task" value="demo" checked><span>Set up &amp; test</span></label>
+<label><input type="radio" name="task" value="pbmc"><span>Try PBMC3k</span></label>
+<label><input type="radio" name="task" value="inspect"><span>Inspect my data</span></label>
+<label><input type="radio" name="task" value="fit"><span>Analyze my data</span></label>
+</div>
+</fieldset>
+<p id="task-note" aria-live="polite">Fit 512 simulated cells, project 64 more and check the saved model.</p>
+<fieldset class="cc-choices">
+<legend>Workflow</legend>
+<div>
+<label><input type="radio" name="workflow" value="python" checked><span>Python / AnnData</span></label>
+<label><input type="radio" name="workflow" value="r"><span>R / Seurat</span></label>
+</div>
+</fieldset>
+<label for="assistant-name">Coding assistant</label>
+<select id="assistant-name">
+<option value="auto">Auto-detect</option>
+<option value="codex">Codex</option>
+<option value="claude">Claude Code</option>
+<option value="gemini">Gemini CLI</option>
+<option value="temp">This session only</option>
+</select>
+<div id="file-choice" hidden>
+<label for="file-path">Local file path <span>Optional</span></label>
+<input id="file-path" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cells.h5ad" aria-describedby="path-note">
+<small id="path-note">This path appears in the copied or saved prompt. Leave it blank to provide it later.</small>
+</div>
+</section>
+<section class="cc-paste" aria-labelledby="paste-title">
+<div class="cc-paste-head">
+<h2 id="paste-title"><span>02</span> Paste into your assistant</h2>
+<button type="button" data-copy="setup-prompt" aria-live="polite" hidden>Copy prompt</button>
+</div>
+<div id="setup-prompt" tabindex="0" aria-label="Setup prompt"><span data-step="archive">Download the CONCORD skill from
+https://qinzhu.github.io/Concord_documentation/downloads/concord.zip
+Extract only if the SHA-256 matches
+08cccfa4347241c6dff00dc3f8dfc82aee0933e62bb701cfadc9abcda3eb74d2</span>
+
+<span data-step="location">Extract the concord folder into this project&#x27;s .agents/skills/ for Codex or Gemini CLI, .claude/skills/ for Claude Code, or a temporary directory otherwise.</span> <span data-step="read">If already present, use a fresh temporary folder. Read the verified SKILL.md and references/examples.md now and follow them in this session.</span>
+
+<span data-step="python">In a fresh Python 3.12 environment, install CPU PyTorch 2.5.1 for this platform and concord-sc==1.1.1 from PyPI. Run python -m pip check and verify the imported concord version.</span>
+
+<span data-step="task">Run python -m concord.demo --output concord-demo in a new directory using only generated data. Check summary.json and cells.h5ad for a finite 576 × 100 embedding. Show embedding.png and report the checkpoint reload error.</span>
+
+<span data-step="report">Keep data local. Report versions, output paths and any failed checks.</span></div>
+<div class="cc-save"><a id="save-prompt" href="../downloads/concord-prompt.txt" download="concord-prompt.txt">Save prompt ↓</a><a href="#skill">Manual setup</a></div>
+<div role="status" id="cc-status"></div>
+</section>
+</div>
+
+<p>Use an assistant with terminal, file and download access. It may receive your prompt and command output. CONCORD runs locally without an AI service or API key. <a href="#chat">Using a chat without file access?</a></p>
+<div class="cc-ai-guide">
+<h2 id="skill">Manual setup</h2>
 <p><strong>Skill v1.1</strong> · Updated Dec 27, 2026</p>
-<p>The ZIP includes the Seurat example, AnnData scripts and <a href="../downloads/concord-api.txt">parameter guide</a>. <a href="#dataset">Start with your own dataset →</a></p>
-<h2 id="prompts">Copy an example prompt</h2>
-<p>Choose a task and copy the prompt into your assistant. The third option asks for a plan without running a fit.</p>
-<div class="cc-prompts">
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">R / Seurat</label><label for="__tabbed_1_3">Settings</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>In a fresh Python 3.12 environment with CPU PyTorch, install Gartner Lab’s CONCORD (concord-sc==1.1.1) from PyPI or the matching local wheel. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved.
-</code></pre></div>
-<p><a href="../downloads/concord-prompt.txt">Download this prompt</a> · <a href="../quickstart/">Run the commands yourself</a></p>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Run the two-fit CONCORD PBMC3k tutorial in Seurat 5. Use assets/seurat in the CONCORD skill or get the ZIP from https://qinzhu.github.io/Concord_documentation/seurat/. Set CONCORD_PYTHON to a Python 3.12 interpreter with CPU PyTorch and concord-sc==1.1.1. Run example.R with the public Scanpy data. Verify both 2,638 × 100 embeddings, barcode order and metadata. Show the original sample and the simulated PCA and CONCORD panels. Compare mixing within cell types with label preservation. Explain which effect was simulated.
-</code></pre></div>
-<p><a href="../seurat/">Read the R tutorial</a> · <a href="../downloads/CONCORD-Seurat.zip">Download the example ZIP</a></p>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Help me plan a CONCORD 1.1.1 analysis without starting training. Read https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt. Ask how the cells were captured, which libraries were prepared independently and how many cells each contains. Check the data format, gene count, normalization, available RAM and analysis goal. Explain feature selection and sampling separately. Estimate dense input memory and propose a minimal Python or R call, quality checks and any assumptions. Use a summary of my data only.
-</code></pre></div>
-<p><a href="#parameters">See the parameter guide</a> · <a href="../downloads/concord-parameters.json">Get constructor defaults as JSON</a></p>
-</div>
-</div>
-</div>
-</div>
-<h2 id="skill">Install the CONCORD skill</h2>
+<p><a class="md-button md-button--primary" href="../downloads/concord.zip">Download the skill</a>
+<a class="md-button" href="../downloads/concord-prompt.txt">Get the setup prompt</a></p>
 <ol>
-<li><a href="../downloads/concord.zip">Download the ZIP</a> and extract the <code>concord</code> folder. Keep <code>SKILL.md</code>, <code>references/</code>, <code>scripts/</code>, <code>agents/</code> and <code>assets/</code> together.</li>
-<li>For Codex, place the folder at <code>.agents/skills/concord/</code> in your project. To update an existing copy, back up any local edits and replace the whole <code>concord</code> folder. Other assistants can read <code>SKILL.md</code> directly.</li>
-<li>Start a session in that project and ask for a task. The assistant needs access to Python and, for the Seurat example, R. The skill can guide installation.</li>
+<li>Compare the ZIP's SHA-256 with the value in the <a href="#prompts">setup prompt</a>. Extract the whole <code>concord</code> folder, including its scripts, references and Seurat files. Preserve any edited copy.</li>
+<li>Place it in your project under <code>.agents/skills/</code> for Codex or Gemini CLI, or <code>.claude/skills/</code> for Claude Code. For a single session, extract it into a temporary folder.</li>
+<li>Ask your assistant to read the extracted <code>concord/SKILL.md</code> now. If needed, restart your assistant for skill discovery. To install and verify the package yourself, follow the <a href="../quickstart/">Python guide</a> or <a href="../seurat/">Seurat guide</a>.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Use $concord to run the offline Python demo and show the reload check.
+<p>Both previous skill download links deliver the same folder. The current skill includes the <a href="../downloads/concord-api.txt">parameter guide</a>, the <a href="../downloads/CONCORD-Seurat.zip">Seurat example</a> and scripts for <a href="#dataset">your own AnnData file</a>.</p>
+<h2 id="chat">Plan in a chat without file access</h2>
+<p>Share a non-sensitive summary. This prompt asks for a plan only.</p>
+<div class="cc-prompts">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Help me plan a CONCORD 1.1.1 analysis without installing software or training. Use https://qinzhu.github.io/Concord_documentation/downloads/concord-api.txt if available. Ask about file format, counts, normalization, independent captures, cells per capture, genes, available RAM and my goal. Explain feature selection and sampling separately. Estimate memory and suggest a minimal Python or R call with quality checks. Use a summary only.
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Use $concord to run PBMC3k in Seurat, first on one sample and then with simulated batches. Show the plots and explain the scores.
-</code></pre></div>
-<p>If you installed an earlier quickstart or dataset skill, switch to <code>$concord</code>. Both previous download links now deliver this same folder.</p>
+</div>
+<p><a href="#parameters">Choose parameters</a> · <a href="../downloads/concord-parameters.json">Constructor defaults as JSON</a> · <a href="#results">Check the demo</a></p>
 <h2 id="dataset">Process your own dataset</h2>
 <p>Use the same skill to inspect a local <code>.h5ad</code> file, choose settings, fit CONCORD and project new cells. The scripts require PyTorch, <code>concord-sc</code> 1.1.0 or 1.1.1 and AnnData 0.11 or newer. Check what your assistant can access and keep private identifiers and credentials out of prompts.</p>
 <p>Start with inspection. Replace <code>cells.h5ad</code> with the path to your file.</p>
 <div class="cc-prompts">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Use $concord to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts and the column that best identifies independent captures. Flag labels that may combine captures or confound technical and biological effects. Ask me about unclear labels. Estimate memory and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Use $concord to inspect cells.h5ad locally. Do not train yet. Identify possible raw counts and the column that best identifies independent captures. Flag labels that may combine captures or confound technical and biological effects. Ask me about unclear labels. Estimate memory and propose a 15-epoch baseline. Explain which columns you would use for feature selection, sampling and evaluation.
 </code></pre></div>
 </div>
 <p><strong>Use one training domain per independent capture.</strong> For example, if you prepared ten libraries independently using two chemistries, use the ten library IDs. Keep sequencing lanes from the same library together. Tagged samples that shared a capture also share a domain. For a single capture, omit <code>--batch-key</code>.</p>
 <p>The inspection and fit scripts use column names and values to flag possible groupings. Check each warning against the experimental design. The scripts leave your choice unchanged.</p>
 <p>After reviewing the settings, ask for a fit. This example assumes that <code>library</code> identifies independent captures. Substitute your own layer and column names.</p>
 <div class="cc-prompts">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Use $concord to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling with p_intra_domain=1.0 and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing within cell types with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Use $concord to fit the agreed baseline in a new folder. Use the counts layer, library for technical sampling with p_intra_domain=1.0 and cell_type only for evaluation. Save the prepared input, check cell order and training updates, compare mixing within cell types with label preservation, and show the UMAP. Report warnings, output paths and the checkpoint ID. Ask before additional fits.
 </code></pre></div>
 </div>
 <h3 id="run-the-same-workflow-from-a-terminal">Run the same workflow from a terminal</h3>
 <p>Run from the extracted skill directory. Supply full paths to your files if they live elsewhere. Each output directory must be new.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>scripts/inspect_input.py<span class="w"> </span>cells.h5ad<span class="w"> </span>--json<span class="w"> </span>inspect.json
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python<span class="w"> </span>scripts/run_concord.py<span class="w"> </span>--input<span class="w"> </span>cells.h5ad<span class="w"> </span>--counts<span class="w"> </span>counts<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span>--batch-key<span class="w"> </span>library<span class="w"> </span>--color-by<span class="w"> </span>cell_type<span class="w"> </span>--device<span class="w"> </span>cpu<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span>--keep-input<span class="w"> </span>--output<span class="w"> </span>baseline
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>scripts/inspect_input.py<span class="w"> </span>cells.h5ad<span class="w"> </span>--json<span class="w"> </span>inspect.json
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>scripts/run_concord.py<span class="w"> </span>--input<span class="w"> </span>cells.h5ad<span class="w"> </span>--counts<span class="w"> </span>counts<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--batch-key<span class="w"> </span>library<span class="w"> </span>--color-by<span class="w"> </span>cell_type<span class="w"> </span>--device<span class="w"> </span>cpu<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>--keep-input<span class="w"> </span>--output<span class="w"> </span>baseline
 </code></pre></div>
 <p>Open <code>run.json</code> for the number of selected genes, training history, optimizer steps, mixing checks and warnings. The script saves coordinates to <code>embedding.h5ad</code> under <code>obsm["X_concord"]</code>. This lightweight file includes the requested annotations and omits expression values. Keep the original input, <code>features.txt</code>, <code>run.json</code> and <code>model/</code> for reproducibility.</p>
 <p>For a trusted fit, project a query containing the fitted genes with the same count scale. The script uses the checkpoint ID, ordered genes and normalization target from the run. Missing fitted genes stop projection by default.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>scripts/project_cells.py<span class="w"> </span>--run<span class="w"> </span>baseline<span class="w"> </span>--input<span class="w"> </span>query.h5ad<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span>--counts<span class="w"> </span>counts<span class="w"> </span>--output<span class="w"> </span>projected
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>scripts/project_cells.py<span class="w"> </span>--run<span class="w"> </span>baseline<span class="w"> </span>--input<span class="w"> </span>query.h5ad<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--counts<span class="w"> </span>counts<span class="w"> </span>--output<span class="w"> </span>projected
 </code></pre></div>
 <p><strong>Why 15 epochs?</strong> This matches the Python default. Small datasets can benefit from longer fits, but cell count alone cannot determine training length. If technical separation remains within shared cell types, compare a longer fit across the same seeds and check rare populations and continuous structure. Use the observed update counts. The sampler allocates batches by domain and removes duplicate cells.</p>
 <p><strong>Scope.</strong> The scripts were checked on CPU with small simulations and a PBMC3k fit. Fitting and projection load the chosen count matrix into RAM. See <a href="../quickstart/#choosing-a-loader">loader choices</a> for disk-backed data. GPU and cluster execution remain unverified for this workflow.</p>
@@ -1573,8 +1617,9 @@
 <h2 id="results">Check the result</h2>
 <p><strong>Python demo</strong> · The fit uses 512 simulated cells and projects 64 more with reversed gene order. Check <code>summary.json</code> for a <code>[576, 100]</code> embedding, a checkpoint ID and the maximum reload error. The output folder also contains <code>cells.h5ad</code>, <code>model/</code> and <code>embedding.png</code>.</p>
 <p><img alt="Two principal components of the 576 simulated cells, colored by their three generated groups" src="../images/demo.png" width="570" /></p>
-<p><strong>R demo</strong> · Both PBMC3k fits run for 15 epochs. Check for 2,638 rows and 100 coordinates in both <code>pbmc</code> and <code>sim</code>. Compare the <a href="../seurat/#plot">batch and cell-type views</a> and <code>scores</code>. The second fit uses simulated batches. For a quick offline setup check, ask for <code>smoke_test.R</code> on 80 cells for five epochs.</p>
-<p><strong>Public PBMC3k</strong> · For a larger example, ask for <code>python -m concord.demo --dataset pbmc3k --output pbmc-demo</code>. Scanpy may download two files. The CLI runs the single-sample fit. For both runs, ask for the <a href="../notebooks/pbmc_tutorial/">Python notebook</a> and its simulated batch comparison. These checks verify the software. Assess biological signal and batch mixing separately on your dataset.</p>
+<p><strong>R demo</strong> · The setup check runs <code>smoke_test.R</code> on the 80 cells bundled with Seurat for five epochs. Look for 16 coordinates per cell, the original barcode order and unchanged metadata. The example groups illustrate batch sampling.</p>
+<p><strong>Try PBMC3k</strong> · The <a href="../notebooks/pbmc_tutorial/">Python notebook</a> and <a href="../seurat/#plot">Seurat tutorial</a> each fit one sample, then integrate simulated batches. Both fits use 15 epochs and return 2,638 rows with 100 coordinates each. Compare mixing within cell types and preservation of cell-type labels. Scanpy may download two public data files.</p>
+</div>
 
 
 
@@ -1587,6 +1632,8 @@
 
 
 
+
+  
 
 
 
@@ -1655,8 +1702,12 @@
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
     
+  
       <script src="../assets/javascripts/bundle.f1b6f286.min.js"></script>
       
     
+  <script defer src="../javascripts/start.js"></script>
+  <script defer src="../javascripts/assistant.js"></script>
+
   </body>
 </html>

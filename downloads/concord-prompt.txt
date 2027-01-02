@@ -1,1 +1,12 @@
-In a fresh Python 3.12 environment with CPU PyTorch, install Gartner Lab’s CONCORD (concord-sc==1.1.1) from PyPI or the matching local wheel. Verify the installed version. Run python -m concord.demo in a fresh folder using only generated data. Show me embedding.png, confirm the 576 × 100 embedding and checkpoint reload, and tell me where the results are saved.
+Download the CONCORD skill from
+https://qinzhu.github.io/Concord_documentation/downloads/concord.zip
+Extract only if the SHA-256 matches
+08cccfa4347241c6dff00dc3f8dfc82aee0933e62bb701cfadc9abcda3eb74d2
+
+Extract the concord folder into this project's .agents/skills/ for Codex or Gemini CLI, .claude/skills/ for Claude Code, or a temporary directory otherwise. If already present, use a fresh temporary folder. Read the verified SKILL.md and references/examples.md now and follow them in this session.
+
+In a fresh Python 3.12 environment, install CPU PyTorch 2.5.1 for this platform and concord-sc==1.1.1 from PyPI. Run python -m pip check and verify the imported concord version.
+
+Run python -m concord.demo --output concord-demo in a new directory using only generated data. Check summary.json and cells.h5ad for a finite 576 × 100 embedding. Show embedding.png and report the checkpoint reload error.
+
+Keep data local. Report versions, output paths and any failed checks.
