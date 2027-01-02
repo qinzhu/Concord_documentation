@@ -4,7 +4,7 @@ description: Fit PBMC3k in Seurat 5, then integrate two simulated batches. Compa
 
 # Run CONCORD in R with Seurat
 
-Fit **2,638 PBMCs** from one sample, then see what changes when a technical effect separates the same cells into two batches. Both runs use 2,000 genes and 15 epochs. Follow along in R or open the [matching Python notebook](notebooks/pbmc_tutorial.ipynb).
+Fit **2,638 PBMCs** from one sample, then see what changes when a technical effect separates the same cells into two batches. Both runs use 2,000 genes and 15 epochs. Follow along in R, try [optional preprocessing with scFAST](#scfast) or open the [matching Python notebook](notebooks/pbmc_tutorial.ipynb).
 
 [Download the R example](downloads/CONCORD-Seurat.zip){ .md-button .md-button--primary }
 [Get RunCONCORD.R only](downloads/RunCONCORD.R){ .md-button download }
@@ -172,6 +172,53 @@ print(round(100 * scores, 2))
 | Simulated batches · CONCORD | 88.0% | 55.9% |
 
 In this CPU run the batches mixed more, while agreement with the reference labels fell by about 1.8 percentage points relative to PCA. Inspect rare populations separately because the overall scores favor abundant cell types. Both the representation and the use of batch information change between PCA and CONCORD. To isolate the batch argument, compare otherwise identical CONCORD fits on the same simulated matrix. This example demonstrates one artificial effect. It cannot predict performance on real batches.
+
+## Optional preprocessing with scFAST { #scfast }
+
+[scFAST](https://gartner-lab.github.io/scFAST/) can select variable genes and normalize sparse counts in R. The default examples above work without it. To try it, install the [R package](https://github.com/Gartner-Lab/scFAST/tree/v0.3.1/r) once. Building from source requires a C++17 compiler.
+
+```r
+install.packages("remotes")  # if needed
+remotes::install_github("Gartner-Lab/scFAST", ref = "v0.3.1", subdir = "r")
+```
+
+### Try it on PBMC3k
+
+Start after [`inputs <- LoadPBMC3k()`](#fit). These objects already have normalized RNA data. Use raw counts to recalculate the 2,000 genes and pass them to `RunCONCORD()` with `features`. The helper below expects one RNA counts layer with genes in rows.
+
+```r
+scfast_genes <- function(obj, batch = NULL) {
+    x <- LayerData(obj, assay = "RNA", layer = "counts")
+    candidates <- x[Matrix::rowSums(x > 0) >= 10, , drop = FALSE]
+    hv <- scFAST::hvg(candidates, method = "seurat_v3", n_top = 2000,
+                      batch = batch, threads = 4)
+    rownames(candidates)[hv$selected]
+}
+
+one <- inputs$original
+one_fit <- RunCONCORD(one, features = scfast_genes(one),
+                      n.epochs = 15, seed = 0)
+
+two <- inputs$simulated
+genes <- scfast_genes(two, batch = two$sim_batch)
+two_fit <- RunCONCORD(two, features = genes, batch = "sim_batch",
+                      n.epochs = 15, seed = 0)
+dim(Embeddings(two_fit, "concord"))  # 2638 100
+```
+
+For the second run, scFAST takes a **vector of batch labels** for ranking. `RunCONCORD()` takes the **column name** for sampling. A few selected genes can differ from the default example, so the plots and neighbor scores may change.
+
+### Start from your own raw counts
+
+For a single sample with one RNA counts layer and no normalized data, use the helper above and run the following in place of `NormalizeData()` and `FindVariableFeatures()`. Only the ranking step filters genes. `scFAST::normalize()` uses the full count matrix and already applies `log1p`.
+
+```r
+x <- LayerData(obj, assay = "RNA", layer = "counts")
+genes <- scfast_genes(obj)
+LayerData(obj, assay = "RNA", layer = "data") <-
+    scFAST::normalize(x, target_sum = 10000, threads = 4)
+obj <- RunCONCORD(obj, features = genes, n.epochs = 15, seed = 0)
+```
 
 ## Use your own Seurat object { #your-data }
 

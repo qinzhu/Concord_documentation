@@ -71,7 +71,28 @@ print(round(100 * scores, 2))</code></pre></div>
 <a href="notebooks/tutorial_celegans/"><span>02 &nbsp; / &nbsp; Embryogenesis</span><h3>C. elegans ↗</h3><p>Integrate batches and compare cell type with recorded embryo time.</p></a>
 <a href="notebooks/concord_Huycke/"><span>03 &nbsp; / &nbsp; Mouse intestine</span><h3>Intestine development ↗</h3><p>Combine sequencing lanes and explore mesenchymal subtypes.</p></a>
 </div>
+<p class="cc-further">Optional preprocessing with scFAST<span> &nbsp; · &nbsp; </span><a href="quickstart/#scfast">Python and AnnData</a><span> &nbsp; · &nbsp; </span><a href="seurat/#scfast">R and Seurat</a></p>
 <p class="cc-further">Advanced workflows<span> &nbsp; · &nbsp; </span><a href="notebooks/fit_and_project/">Fit a reference and project new cells</a><span> &nbsp; · &nbsp; </span><a href="api/main/">API reference</a></p>
+</section>
+<section class="cc-lab" id="gartner-lab-tools" aria-labelledby="lab-title">
+<h2 id="lab-title">More from the Gartner Lab</h2>
+<div class="cc-lab-links">
+<a href="https://gartner-lab.github.io/deMULTIplex2/">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8l10 10-7 7L3 10Z"/><circle cx="7.5" cy="8" r="1.2"/></svg>
+<h3>deMULTIplex2 <span aria-hidden="true">↗</span></h3>
+<p>Use sample tags to match pooled cells to their original samples.</p>
+</a>
+<a href="https://github.com/chris-mcginnis-ucsf/DoubletFinder">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="6.5"/><circle cx="15" cy="14" r="6.5"/></svg>
+<h3>DoubletFinder <span aria-hidden="true">↗</span></h3>
+<p>Detect likely doublets from single-cell RNA expression profiles.</p>
+</a>
+<a href="https://gartner-lab.github.io/scFAST/">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-8Z"/></svg>
+<h3>scFAST <span aria-hidden="true">↗</span></h3>
+<p>Speed up gene selection and normalization for sparse counts in Python or R.</p>
+</a>
+</div>
 </section>
 <p class="cc-credits">CONCORD · Contrastive Learning for Cross-domain Reconciliation and Discovery<br>Qin Zhu and colleagues · Gartner Lab, UCSF · <a href="about/">Cite the paper</a> · <a href="LICENSE/">MIT license</a></p>
 </div>

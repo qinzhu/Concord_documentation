@@ -2,7 +2,7 @@
 
 CONCORD now supports **R and Seurat 5** through the downloadable [RunCONCORD() interface](seurat.md). Start with the [R tutorial](seurat.md#setup) to keep your Seurat object and fit PBMC3k with and without a simulated technical effect. The [Python notebook](notebooks/pbmc_tutorial.ipynb) follows the same two runs.
 
-For Python and AnnData, follow the steps below. To delegate either workflow, [copy a prompt or download the CONCORD skill](assistant.md). The [v1.1.1 wheel](release.md#v111) includes the skill and the R interface.
+For Python and AnnData, follow the steps below. You can optionally use [scFAST for preprocessing](#scfast). To delegate either workflow, [copy a prompt or download the CONCORD skill](assistant.md). The [v1.1.1 wheel](release.md#v111) includes the skill and the R interface.
 
 ## Installation
 
@@ -37,11 +37,47 @@ counts = sc.datasets.pbmc3k()
 labels = sc.datasets.pbmc3k_processed().obs[["n_genes", "louvain"]]
 adata = counts[labels.index].copy()
 adata.obs = labels.copy()
+```
 
-genes = ccd.ul.select_features(adata, n_top_features=2000, flavor="seurat_v3")
-sc.pp.normalize_total(adata, target_sum=10_000)
-sc.pp.log1p(adata)
+### Choose Scanpy or scFAST { #scfast }
 
+Run **one** of the two tabs on the raw counts above. Both select 2,000 genes and normalize each cell over all genes. The model code below is the same for both.
+
+=== "Scanpy (default)"
+
+    Use the packages you already installed.
+
+    ```python
+    genes = ccd.ul.select_features(adata, n_top_features=2000, flavor="seurat_v3")
+    sc.pp.normalize_total(adata, target_sum=10_000)
+    sc.pp.log1p(adata)
+    ```
+
+=== "scFAST (optional)"
+
+    [scFAST](https://gartner-lab.github.io/scFAST/) can use multiple CPU threads to preprocess sparse counts. Install the Python core with its Seurat v3 support in your CONCORD environment.
+
+    ```sh
+    python -m pip install "scfast[loess]==0.3.1"
+    ```
+
+    Rank genes detected in at least 10 cells, matching CONCORD's default filter. Keep the full matrix for normalization.
+
+    ```python
+    import scfast as sf
+
+    keep, _ = sc.pp.filter_genes(adata.X, min_cells=10, inplace=False)
+    candidates = adata[:, keep]
+    hv = sf.hvg(candidates, method="seurat_v3", n_top=2000, threads=4)
+    genes = candidates.var_names[hv.selected].tolist()
+    adata.X = sf.normalize(adata, target_sum=10_000, threads=4)
+    ```
+
+    `sf.normalize` includes `log1p`. Skip any further normalization or log transform. Small numerical differences can change the final coordinates. To compare both options, start again from `counts` and use a fresh model directory.
+
+### Fit and plot
+
+```python
 model = ccd.Concord(
     adata, input_feature=genes, device="cpu", preload_dense=True,
     num_workers=0, seed=0, save_dir="pbmc_model",
@@ -54,12 +90,14 @@ ccd.pl.plot_embedding(adata, basis="Concord_UMAP", color_by=["louvain"], ncols=1
 
 ## Integrate multiple batches
 
+In the [PBMC3k notebook](notebooks/pbmc_tutorial.ipynb), set `use_scfast = True` to try scFAST on the original counts and the simulated batches. For the second run, the notebook passes `batch="sim_batch"` to `sf.hvg` and `domain_key="sim_batch"` to the model. For [Seurat](seurat.md#scfast), the same two choices are available in R.
+
 For a reference with a complete `obs["batch"]` column, make two independent choices.
 
 - Pass `batch_key="batch"` to `select_features` to combine within-batch gene rankings. CONCORD 1.1.x pools cells by default and accepts an optional batch key. Version 1.0.13 always uses pooled ranking.
 - Pass `domain_key="batch"` to `Concord` to control which cells the model samples together during training. This still applies if gene selection falls back to pooling.
 
-If a small or nearly constant batch prevents a Seurat v3 variance fit, CONCORD 1.1.x warns and retries once on the same filtered sample with pooled cells. Set `batch_fallback="raise"` to require batch-aware ranking. Check the warning and save the returned feature list for reproducibility.
+If a small or nearly constant batch prevents a Seurat v3 variance fit, `ccd.ul.select_features` in CONCORD 1.1.x warns and retries once on the same filtered sample with pooled cells. Set `batch_fallback="raise"` to require batch-aware ranking. This retry applies only to the CONCORD selector. If `sf.hvg` fails on a small batch, review the labels and omit `batch` to rank pooled counts when appropriate. Save the selected genes for reproducibility.
 
 CONCORD 1.1.x also filters genes detected in fewer than ten sampled cells by default. Set `min_cells=0` to disable this filter. For inputs above 100,000 cells 1.0.13 automatically samples 50,000. CONCORD 1.1.x uses all cells unless you set `subsample_frac`. The published positional argument order is preserved. Pass the new options by keyword.
 
